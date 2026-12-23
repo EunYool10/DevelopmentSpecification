@@ -1,0 +1,1157 @@
+{
+  "updated": "2026-12-24",
+  "projects": [
+    {
+      "id": "golmokclaw",
+      "featured": true,
+      "name": { "ko": "골목 뽑기방", "en": "Golmok Claw" },
+      "kind": { "ko": "1인칭 3D 인형뽑기 게임", "en": "First-person 3D claw machine game" },
+      "summary": {
+        "ko": "늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 인형을 뽑고, 모은 인형으로 잠긴 층을 하나씩 여는 3D 게임이에요.",
+        "en": "Walk around a late-night alley claw shop, win plushies, and use your collection to unlock the building floor by floor."
+      },
+      "description": {
+        "ko": "늦은 밤 골목의 작은 인형뽑기 가게를 1인칭으로 걸어 다니는 게임이에요. 다섯 대의 뽑기 기계에서 인형을 뽑고, 도감이 늘면 STAFF 문 너머 지하 창고와 2층 놀이방, 3층 상황실, 3.5층 회의실이 차례로 열려요. 가게 문을 나서면 포장마차와 슈퍼가 있는 골목, 차가 다니는 큰길과 골목 문화회관까지 이어져요.",
+        "en": "A first-person walk through a small claw-machine shop in a late-night alley. Win plushies from five machines; as your collection grows, the basement storage, the second-floor playroom, the third-floor control room and the 3.5-floor meeting rooms open one by one. Step outside and the alley continues to food stalls, a corner store, a main road and the Golmok Culture Hall."
+      },
+      "purpose": {
+        "ko": "인형뽑기 가게 한 곳을 실제로 걸어 다니는 공간으로 만들고, 뽑은 인형이 다음 공간을 여는 열쇠가 되게 하는 것.",
+        "en": "To turn a single claw shop into a place you can actually walk around, where every plushie you win opens the next space."
+      },
+      "categories": ["game", "android"],
+      "status": "released",
+      "version": "1.24.1",
+      "startedAt": "2026-11-29",
+      "addedAt": "2026-11-30",
+      "updatedAt": "2026-12-23",
+      "platforms": ["windows", "android"],
+      "technologies": ["Godot 4.7", "GDScript", "Node.js", "WebSocket", "Render"],
+      "environment": [
+        { "ko": "Godot 4.7 (Forward+) 엔진으로 Windows 설치 프로그램 · 압축 파일 · Android APK를 만들어요", "en": "Built with Godot 4.7 (Forward+) into a Windows installer, a portable zip and an Android APK" },
+        { "ko": "같이 놀기는 Node.js(ws) 중계 서버가 Render에서 이어 줘요", "en": "Multiplayer runs through a Node.js (ws) relay server on Render" },
+        { "ko": "새 버전은 GitHub 릴리스로 내고, 게임이 파일 크기와 SHA-256을 확인한 뒤 바로 업데이트해요", "en": "New versions ship as GitHub releases; the game checks file size and SHA-256 before updating itself" }
+      ],
+      "highlights": [
+        { "ko": "뽑기 기계 5대와 캡슐 뽑기", "en": "Five claw machines plus capsule toys" },
+        { "ko": "도감을 모으면 열리는 지하~3.5층", "en": "Floors from basement to 3.5F unlock with your collection" },
+        { "ko": "골목 · 큰길 · 문화회관까지 이어진 동네", "en": "An alley, a main road and a culture hall to explore" }
+      ],
+      "features": [
+        { "ko": "1번 골목 친구들 · 2번 계란이 · 3번 에그 302종 · 4번 바다 친구들 · 5번 2층 한정 기계와 캡슐 뽑기", "en": "Machines for alley friends, Gyerani, 302 eggs, sea friends and a rotating limited machine, plus capsule toys" },
+        { "ko": "도감 8종이면 STAFF 문, 15종이면 지하 창고, 25종이면 2층 · 3층 · 3.5층이 열려요", "en": "8 kinds open the STAFF door, 15 the basement, 25 the 2nd, 3rd and 3.5th floors" },
+        { "ko": "코인은 20초마다 1개씩 15개까지 모이고, 오늘의 기계와 행운 램프가 있어요", "en": "A coin every 20 seconds (up to 15), a daily lucky machine and luck lamps" },
+        { "ko": "2층 쉼터 · 놀이방 · 골목 네컷 · 경품 교환소 · 펀치와 박자 맞추기", "en": "2F lounge, playroom, photo booth, prize counter, punch and rhythm games" },
+        { "ko": "3층 상황실에서 CCTV · 냉난방 · 날씨 12가지 · 비상 방송 · 무전기를 다뤄요", "en": "Run CCTV, climate, 12 weather types, emergency broadcasts and radios from the 3F control room" },
+        { "ko": "골목 포장마차 · 슈퍼 · 세탁소와 큰길의 빵집 · 화원 · 모퉁이 국수, 문화회관 공연", "en": "Alley food stall, store and laundry; bakery, florist and noodle shop on the main road; shows at the culture hall" },
+        { "ko": "같이 놀기 방에서 채팅 · 음성 · 같은 날씨를 함께 봐요", "en": "Shared rooms with chat, voice and the same weather" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "층별 구성", "en": "Floors" },
+          "body": {
+            "ko": "처음에는 1층 가게와 골목만 열려 있어요. 지하 창고(도감 15종, 안쪽 문은 40종), 2층 한정 기계와 쉼터 · 놀이방, 3층 상황실과 서버실, 3.5층 회의실 · 프로젝트실이 도감 수에 따라 열리고, 열린 층은 1층 안쪽 엘리베이터로 오가요.",
+            "en": "Only the 1F shop and the alley are open at first. The basement (15 kinds; the inner door at 40), the 2F limited machine, lounge and playroom, the 3F control room and server room, and the 3.5F meeting rooms open as your collection grows. Unlocked floors connect through the elevator."
+          }
+        },
+        {
+          "title": { "ko": "잘 뽑는 규칙", "en": "Fair-play rules" },
+          "body": {
+            "ko": "날마다 기계 하나는 집게 힘이 조금 세고 문 옆 칠판에 적혀 있어요. 한 기계에서 다섯 번 연속으로 놓치면 행운 램프가 다 켜지고 다음 판은 집게 힘이 세져요. 연습 모드에서는 코인 없이 집게를 연습해요.",
+            "en": "Each day one machine has a slightly stronger claw, written on the board by the door. Miss five times in a row on one machine and the luck lamps light up for a stronger next try. Practice mode needs no coins."
+          }
+        },
+        {
+          "title": { "ko": "설치와 업데이트", "en": "Install and updates" },
+          "body": {
+            "ko": "Windows 설치 프로그램, 설치 없이 쓰는 압축 파일, 안드로이드 APK로 받아요. 새 버전이 나오면 메뉴의 '새 버전 받기'로 게임 안에서 바로 바꿔요.",
+            "en": "Available as a Windows installer, a portable zip and an Android APK. When a new version is out, “Get new version” in the menu updates the game in place."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "5", "label": { "ko": "뽑기 기계", "en": "Claw machines" } },
+        { "value": "302", "label": { "ko": "에그 종류", "en": "Egg designs" } },
+        { "value": "5", "label": { "ko": "층 (지하~3.5층)", "en": "Floors (B1–3.5F)" } },
+        { "value": "41", "label": { "ko": "GitHub 릴리스", "en": "GitHub releases" } }
+      ],
+      "icon": "assets/icons/golmokclaw.webp",
+      "screenshots": [
+        { "src": "assets/shots/golmokclaw/front", "w": 1280, "h": 720, "alt": { "ko": "눈 내리는 밤, 간판에 불이 켜진 골목 뽑기방 입구", "en": "The shop entrance on a snowy night, sign lit" } },
+        { "src": "assets/shots/golmokclaw/shop", "w": 1280, "h": 720, "alt": { "ko": "가게 안. 빨간 인형뽑기, 노란 계란이, 보라색 에그 뽑기 기계가 나란히 서 있어요", "en": "Inside the shop: the red claw machine, the yellow Gyerani machine and the purple egg machine" } },
+        { "src": "assets/shots/golmokclaw/claw", "w": 1200, "h": 675, "alt": { "ko": "빨간 1번 기계 앞. 유리 안에 인형이 쌓여 있고 아래에 조이스틱과 버튼이 있어요", "en": "In front of machine 1, plushies behind the glass and a joystick below" } },
+        { "src": "assets/shots/golmokclaw/prize", "w": 1200, "h": 675, "alt": { "ko": "2층 놀이방의 골목 네컷 부스와 경품 교환 카운터", "en": "The photo booth and prize counter in the 2F playroom" } },
+        { "src": "assets/shots/golmokclaw/f3", "w": 1280, "h": 720, "alt": { "ko": "3층 상황실. 휘어진 CCTV 영상 벽 앞에 책상 줄이 있어요", "en": "The 3F control room with a curved CCTV wall" } },
+        { "src": "assets/shots/golmokclaw/alley", "w": 1280, "h": 720, "alt": { "ko": "해 질 녘의 골목. 포장마차와 문화회관 간판, 골목 뽑기방 입구가 보여요", "en": "The alley at dusk: a food stall, the culture hall sign and the shop entrance" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/GolmokClaw/",
+      "demoType": "download",
+      "embed": false,
+      "githubUrl": "https://github.com/EunYool10/GolmokClaw",
+      "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
+      "specificationUrl": "golmokclaw.html",
+      "specVersion": "v1.24.1",
+      "historyUrl": "golmokclaw.html#gc-history",
+      "apk": {
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.1/GolmokClaw-1.24.1.apk",
+        "size": 64330489,
+        "minAndroid": "7.0",
+        "version": "1.24.1",
+        "updatedAt": "2026-12-23",
+        "type": "game"
+      },
+      "changelog": [
+        {
+          "version": "1.24.1", "date": "2026-12-23",
+          "added": [
+            { "ko": "골목 문화회관에 날마다 공연 일정(이야기 마당 · 낮 음악회 · 현악 사중주 · 토요일 영화제)", "en": "Daily shows at the culture hall: talks, a daytime recital, a string quartet and a Saturday film night" },
+            { "ko": "모퉁이 국수 개장: 잔치국수 · 비빔국수 · 칼국수 · 김밥 · 찐만두", "en": "The corner noodle shop opens with noodles, gimbap and dumplings" }
+          ],
+          "fixed": [
+            { "ko": "브라우저에 로그인 성공이 떠도 게임으로 돌아오지 않던 문제 (긴급 수정)", "en": "Hotfix: sign-in succeeded in the browser but never returned to the game" }
+          ],
+          "improved": [
+            { "ko": "휴대폰에서 지금 있는 층만 그려 화면 그리는 횟수를 절반 가까이 줄임", "en": "Phones draw only the current floor, cutting draw calls nearly in half" },
+            { "ko": "새 버전 받기 화면에 막대 · 퍼센트 · 남은 시간 · 속도 표시", "en": "The update screen shows a bar, percent, time left and speed" }
+          ]
+        },
+        {
+          "version": "1.24.0", "date": "2026-12-23",
+          "added": [
+            { "ko": "누구나 들어가는 골목 문화회관 (대강당 · 소강당 · 부조종실 · 무대 뒤 공간)", "en": "The Golmok Culture Hall: main and small halls, a control booth and backstage rooms" },
+            { "ko": "큰길 가게 안, 새 자동차, 우체통, 3.5층 회의실, Shift 달리기", "en": "Shop interiors on the main road, new cars, a mailbox, 3.5F meeting rooms and Shift to run" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "상황실 앞쪽에 업무 구역을 만들고 메뉴에 사진을 넣음", "en": "A front work area in the control room and photos in the menu" }
+          ]
+        },
+        {
+          "version": "1.23.0", "date": "2026-12-22",
+          "added": [
+            { "ko": "골목 서쪽 끝을 왕복 찻길과 인도가 있는 큰길로 연결, 손님이 큰길에서 걸어 들어와요", "en": "The alley now meets a two-way main road; customers walk in from it" },
+            { "ko": "운영진 대화에 끝말잇기 · 넌센스 퀴즈 · 밸런스 게임 · 메뉴 추천", "en": "Staff chat gains word chains, riddles, would-you-rather and menu picks" },
+            { "ko": "관전 모드와 반사경", "en": "Spectator mode and convex mirrors" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "층마다 다른 화장실, 거울 성능 개선", "en": "Different restrooms on each floor and faster mirrors" }
+          ]
+        },
+        {
+          "version": "1.22.0", "date": "2026-12-21",
+          "added": [
+            { "ko": "내 방과 2층 손질, 이용자가 알려 준 골목 문제 36건 반영", "en": "My-room and 2F polish, plus 36 alley fixes reported by players" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "3층 상황실 앞쪽 벽을 터서 홀과 하나로", "en": "Opened the 3F control room to the hall" },
+            { "ko": "Esc 메뉴 두 줄 타일, 밝은 알림 카드, 내선 전화기 새 그림, 태블릿 11개 탭을 6개 묶음으로", "en": "Two-row Esc menu, lighter notifications, a redrawn desk phone and the tablet's 11 tabs grouped into 6" }
+          ]
+        },
+        {
+          "version": "1.21.0", "date": "2026-12-16",
+          "added": [
+            { "ko": "지하부터 3.5층까지 잇는 엘리베이터", "en": "An elevator from the basement to 3.5F" },
+            { "ko": "부스 카메라를 실시간으로 보며 찍는 골목 네컷과 새 펀치 기계", "en": "A live-view photo booth and a new punch machine" },
+            { "ko": "태블릿 도면 지도와 새 시작 장면", "en": "A blueprint map on the tablet and a new opening scene" }
+          ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": "1.20.0", "date": "2026-12-16",
+          "added": [
+            { "ko": "넓어진 3층 상황실과 층고 4.6m 홀, 유리벽 서버실(랙 17대), 3.5층", "en": "A larger 3F control room, a 4.6 m hall, a glass server room with 17 racks and the 3.5th floor" },
+            { "ko": "학교 시설 신고 현황을 1분마다 보여 주는 화면", "en": "A screen showing school facility reports, refreshed every minute" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "서버 랙을 한 번에 그려 화면 부담을 줄임", "en": "Server racks drawn in one batch to keep frame rates up" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lastroom",
+      "featured": true,
+      "name": { "ko": "마지막 방 — 특수청소부의 기록", "en": "The Last Room — A Trauma Cleaner's Record" },
+      "kind": { "ko": "1인칭 3D 추리 게임", "en": "First-person 3D mystery game" },
+      "summary": {
+        "ko": "고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 1인칭 추리 게임이에요.",
+        "en": "Clean the rooms people left behind and piece together their last stories from what remains."
+      },
+      "description": {
+        "ko": "특수청소부가 되어 고인이 남긴 방을 정리하는 1인칭 3D 추리 게임이에요. 방 한 칸이 이야기 하나인 다섯 장 구성이고, 장마다 현장 정리 → 유품 조사 → 사건 재구성 순서로 진행해요. 마지막에는 전하지 못한 편지를 유족에게 전할지, 태워 없앨지 골라요.",
+        "en": "A first-person 3D mystery in which you work as a trauma cleaner. Five chapters, one room each, each played as cleanup, examining belongings and reconstructing what happened. At the end you decide whether to deliver an unsent letter to the family or burn it."
+      },
+      "purpose": {
+        "ko": "남겨진 물건을 하나씩 살피며 한 사람의 마지막 이야기를 직접 맞춰 가는 경험을 만드는 것.",
+        "en": "To let players reconstruct a person's final story themselves, one belonging at a time."
+      },
+      "notice": {
+        "ko": "죽음, 고독사, 과로, 약물 오남용 같은 무거운 이야기를 다뤄요. 게임 속 인물과 사건은 모두 지어낸 이야기예요.",
+        "en": "Deals with death, dying alone, overwork and substance misuse. All characters and events are fictional."
+      },
+      "categories": ["game", "android"],
+      "status": "released",
+      "statusNote": { "ko": "Windows 정식 · Android · Mac · 웹은 테스트 베타", "en": "Windows stable · Android, Mac and web in beta" },
+      "version": "1.5.2",
+      "startedAt": "2026-11-02",
+      "addedAt": "2026-11-02",
+      "updatedAt": "2026-12-13",
+      "platforms": ["windows", "android", "mac", "web"],
+      "technologies": ["Godot 4.7", "GDScript"],
+      "environment": [
+        { "ko": "Godot 4.7 (Forward+) 엔진으로 Windows · Android · Mac · 웹 버전을 만들어요", "en": "Built with Godot 4.7 (Forward+) for Windows, Android, Mac and the web" },
+        { "ko": "새 버전은 GitHub 릴리스로 내고, 게임을 켤 때 확인해 알려 줘요", "en": "Releases ship on GitHub; the game checks for new versions at launch" }
+      ],
+      "highlights": [
+        { "ko": "다섯 개의 방, 다섯 개의 이야기", "en": "Five rooms, five stories" },
+        { "ko": "현장 정리 → 유품 조사 → 사건 재구성", "en": "Clean up → examine → reconstruct" },
+        { "ko": "키보드 · 게임패드 · 터치 조작", "en": "Keyboard, gamepad and touch" }
+      ],
+      "features": [
+        { "ko": "1장 고시원 307호부터 5장 아파트 9층까지 다섯 장의 이야기", "en": "Five chapters, from a gosiwon room to a ninth-floor apartment" },
+        { "ko": "현장 정리: 손전등과 도구로 얼룩을 닦고, 물건마다 돌려줄지 버릴지 정해요", "en": "Cleanup: scrub stains and decide what to return and what to discard" },
+        { "ko": "유품 조사: 휴대폰 잠금 · 숫자 자물쇠 · 이중 바닥 · UV 라이트로만 보이는 흔적", "en": "Examination: phone locks, number padlocks, false bottoms and UV-only traces" },
+        { "ko": "사건 재구성: 단서를 보드에 맞추고 편지를 전할지 태울지 골라요", "en": "Reconstruction: arrange clues on a board and choose the letter's fate" },
+        { "ko": "자동 저장 이어 하기, 기록 보관소, 백업 코드", "en": "Auto-save and resume, a records archive and backup codes" },
+        { "ko": "키 바꾸기, 글자 크기 · 자막 · 밝기 · 시야 · 깜빡임 줄이기 설정", "en": "Key remapping plus text size, subtitles, brightness, FOV and flicker settings" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "한 장의 흐름", "en": "How a chapter plays" },
+          "body": {
+            "ko": "현장 정리에서 방을 치우며 물건을 분류하고, 유품 조사에서 가져온 물건을 돌려 보며 숨은 단서를 찾고, 사건 재구성에서 단서를 모아 고인의 사연을 밝혀요. 끝낸 의뢰는 기록 보관소에서 다시 읽고 추리와 편지 선택만 다시 해 볼 수 있어요.",
+            "en": "Clean the room and sort its belongings, turn the items over to find hidden clues, then assemble the clues into the person's story. Finished cases stay in the archive, where you can replay just the deduction and the letter choice."
+          }
+        },
+        {
+          "title": { "ko": "기기별 단계", "en": "Platforms" },
+          "body": {
+            "ko": "Windows 설치 파일은 정식, Android APK(7.0 이상) · Mac 앱(Apple 칩 · Intel) · 브라우저 웹 버전은 테스트 베타예요. Windows는 게임 안에서 바로 업데이트하고, 웹 버전은 늘 새 버전으로 열려요.",
+            "en": "The Windows installer is stable; the Android APK (7.0+), the Mac app (Apple silicon and Intel) and the browser version are in beta. Windows updates in place and the web version always opens the latest build."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "5", "label": { "ko": "이야기(장)", "en": "Chapters" } },
+        { "value": "110", "label": { "ko": "현장 물건", "en": "Scene items" } },
+        { "value": "60", "label": { "ko": "단서", "en": "Clues" } },
+        { "value": "10", "label": { "ko": "결말", "en": "Endings" } }
+      ],
+      "icon": "assets/icons/lastroom.webp",
+      "screenshots": [
+        { "src": "assets/shots/lastroom/hero", "w": 1280, "h": 800, "alt": { "ko": "손전등 불빛이 비친 고시원 방. 책상 위에 빈 캔과 약통이 놓여 있어요", "en": "A gosiwon room in flashlight, empty cans and a pill bottle on the desk" } },
+        { "src": "assets/shots/lastroom/clean", "w": 1280, "h": 800, "alt": { "ko": "어두운 방에서 얼룩을 닦는 1인칭 화면", "en": "Scrubbing a stain in a dark room" } },
+        { "src": "assets/shots/lastroom/inspect", "w": 1280, "h": 800, "alt": { "ko": "작업실 책상 위에 펼쳐 놓은 폴더폰", "en": "A flip phone laid open on the workshop desk" } },
+        { "src": "assets/shots/lastroom/board", "w": 1280, "h": 800, "alt": { "ko": "코르크 보드에 단서 쪽지를 붙여 사건을 맞추는 화면", "en": "Pinning clue notes to a corkboard" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/LastRoom/",
+      "demoType": "download",
+      "playUrl": "https://eunyool10.github.io/LastRoom/play/",
+      "embed": false,
+      "githubUrl": "https://github.com/EunYool10/LastRoom",
+      "releasesUrl": "https://github.com/EunYool10/LastRoom/releases",
+      "specificationUrl": "lastroom.html",
+      "specVersion": "v1.5.2",
+      "historyUrl": "lastroom.html#lr-history",
+      "apk": {
+        "url": "https://github.com/EunYool10/LastRoom/releases/download/v1.5.2/LastRoom-1.5.2-android.apk",
+        "size": 65207874,
+        "minAndroid": "7.0",
+        "version": "1.5.2",
+        "beta": true,
+        "updatedAt": "2026-12-13",
+        "type": "game"
+      },
+      "changelog": [
+        {
+          "version": "1.5.2", "date": "2026-12-13",
+          "added": [
+            { "ko": "2장 방에 이불 · 핫팩 껍질 · 고지서 · 반찬통 · 양초 · 종량제 봉투", "en": "Chapter 2 gains a folded quilt, heat-pack wrappers, bills, food containers, candles and trash bags" }
+          ],
+          "fixed": [
+            { "ko": "2장 글에는 있는데 물건에는 없던 부분을 모두 맞춤", "en": "Chapter 2 objects now match every detail written in the text" },
+            { "ko": "2 · 3 · 4장 액자 사진이 옆으로 누워 있던 문제", "en": "Picture frames in chapters 2–4 lay on their side" },
+            { "ko": "휴대폰과 노트북 화면이 하얗게 번지던 문제", "en": "Phone and laptop screens washed out to white" }
+          ],
+          "improved": []
+        },
+        {
+          "version": "1.5.1", "date": "2026-11-30",
+          "added": [],
+          "fixed": [
+            { "ko": "원피스 가격표와 위생복 이름표 글자가 옷감에 파묻혀 잘리던 문제", "en": "Clothing tags clipped into the fabric" }
+          ],
+          "improved": [
+            { "ko": "원피스 · 위생복 · 위생모 모델을 더 자세하게", "en": "More detailed dress, work uniform and cap models" }
+          ]
+        },
+        {
+          "version": "1.5.0", "date": "2026-11-29",
+          "added": [
+            { "ko": "하던 의뢰 자동 저장과 이어 하기", "en": "Auto-save and resume for the case in progress" },
+            { "ko": "게임패드 조작, 키 바꾸기, 글자 설정", "en": "Gamepad support, key remapping and text settings" },
+            { "ko": "끝낸 의뢰를 다시 읽는 기록 보관소", "en": "A records archive for finished cases" }
+          ],
+          "fixed": [
+            { "ko": "침대가 벽에 묻히거나 물건이 이불에 파묻히던 곳", "en": "Beds clipping into walls and items sinking into bedding" }
+          ],
+          "improved": [
+            { "ko": "5장 벽 그림을 진짜 종이로, 2장 물 자국을 자연스럽게", "en": "Real paper drawings on the chapter 5 wall and natural water stains in chapter 2" }
+          ]
+        },
+        {
+          "version": "1.4.0", "date": "2026-11-09",
+          "added": [
+            { "ko": "방마다 문 손잡이 · 스위치 · 콘센트 · 화재 감지기", "en": "Door handles, switches, outlets and smoke detectors in every room" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "가구와 유품을 전부 새로 만들고 버튼 있는 물건은 버튼까지", "en": "All furniture and belongings remodelled, down to individual buttons" },
+            { "ko": "시야를 사람 눈에 가깝게 고침", "en": "A field of view closer to the human eye" }
+          ]
+        },
+        {
+          "version": "1.3.0", "date": "2026-11-03",
+          "added": [
+            { "ko": "시작 화면, 클립보드 점검표 모양 설정, 백업 코드", "en": "A title screen, clipboard-style settings and backup codes" },
+            { "ko": "서랍 · 자개장 문 · 상자 뚜껑 · 이중 바닥 열고 닫기", "en": "Drawers, cabinet doors, lids and false bottoms open and close" }
+          ],
+          "fixed": [
+            { "ko": "3장 다이어리를 집을 수 없던 문제, 4장에 들어가지 못하던 문제", "en": "The chapter 3 diary could not be picked up; chapter 4 would not open" },
+            { "ko": "Android에서 새 버전 알림이 오지 않던 문제", "en": "Update notices never arrived on Android" }
+          ],
+          "improved": [
+            { "ko": "업데이트 파일을 확인한 뒤 설치하고, 저장 중 꺼져도 기록이 망가지지 않게", "en": "Updates verified before install; saves survive a power-off" }
+          ]
+        },
+        {
+          "version": "1.0.0", "date": "2026-11-02",
+          "added": [
+            { "ko": "첫 공개", "en": "First release" }
+          ],
+          "fixed": [],
+          "improved": []
+        }
+      ]
+    },
+    {
+      "id": "fruitarcade",
+      "featured": true,
+      "name": { "ko": "상큼 과일 아케이드 존", "en": "Fruit Arcade Zone" },
+      "kind": { "ko": "웹 게임 아케이드", "en": "Web game arcade" },
+      "summary": {
+        "ko": "과일 미니게임 9종에 레벨, 오늘의 미션, 업적, 랭킹, 친구 대결을 더한 웹 아케이드예요.",
+        "en": "Nine fruit mini-games with levels, daily missions, achievements, rankings and friend challenges."
+      },
+      "description": {
+        "ko": "과일 미니게임 아홉 가지를 모아 둔 웹 아케이드예요. 레벨과 오늘의 미션, 업적, 랭킹, 친구 대결이 있고, 로그인하지 않아도 모든 게임을 할 수 있어요. 무료이고 광고와 결제가 없어요. 휴대폰 홈 화면에 설치하면 인터넷 없이도 게임이 돼요.",
+        "en": "A web arcade of nine fruit mini-games with levels, daily missions, achievements, rankings and friend challenges. Every game works without signing in, and it is free with no ads or payments. Installed to a phone's home screen, it also plays offline."
+      },
+      "purpose": {
+        "ko": "로그인 없이 바로 여는 짧은 미니게임을 광고와 결제 없이 한곳에 모으고, 레벨과 친구 대결로 다시 찾게 만드는 것.",
+        "en": "To gather quick, sign-in-free mini-games in one ad-free place and give players reasons to come back."
+      },
+      "categories": ["game", "web", "android"],
+      "status": "live",
+      "version": "3.41.1",
+      "startedAt": "2026-06-02",
+      "addedAt": "2026-10-27",
+      "updatedAt": "2026-11-30",
+      "platforms": ["web", "android"],
+      "technologies": ["PWA"],
+      "techNote": { "ko": "세부 기술 구성은 공개하지 않아요.", "en": "The detailed stack is not disclosed." },
+      "environment": [
+        { "ko": "GitHub Pages로 서비스하고, 점수 검증 서버를 따로 운영해요", "en": "Served from GitHub Pages with a separate score-verification server" },
+        { "ko": "홈 화면 설치와 오프라인 플레이를 지원하는 웹 앱이에요", "en": "An installable web app that plays offline" }
+      ],
+      "highlights": [
+        { "ko": "미니게임 9종", "en": "Nine mini-games" },
+        { "ko": "레벨 · 오늘의 미션 · 업적 58개", "en": "Levels, daily missions, 58 achievements" },
+        { "ko": "랭킹과 친구 대결 링크", "en": "Rankings and challenge links" }
+      ],
+      "features": [
+        { "ko": "과일 메모리 · 수박 게임 · FRUIT DASH · 과일 퍼즐 · 과일 자르기 · 과일 피아노 · 과일 주스 가게 · 과일 그리기 · 과일 점프", "en": "Memory, Watermelon, Fruit Dash, Puzzle, Slice, Piano, Juice Shop, Drawing and Jump" },
+        { "ko": "레벨(새싹 → 수박 마스터), 오늘의 미션 세 가지, 연속 출석", "en": "Levels from Sprout to Watermelon Master, three daily missions and streaks" },
+        { "ko": "코인 상점: 프로필 테두리 · 아바타 · 칭호 · 카드 뒷면 · 칼날 · 러너 · 과일 스킨", "en": "Coin shop: frames, avatars, titles, card backs, blades, runners and fruit skins" },
+        { "ko": "게임마다 오늘 · 이번 주 · 전체 랭킹, 서버가 점수를 확인한 뒤 올려요", "en": "Daily, weekly and all-time rankings per game, verified by the server" },
+        { "ko": "친구 대결 링크, 8자리 친구 코드, 코인 선물(하루 5번, 한 번에 300개까지)", "en": "Challenge links, 8-digit friend codes and coin gifts (5 a day, up to 300 each)" },
+        { "ko": "과일 그리기 다섯 모드와 그림 도구 8가지 · 48색 팔레트", "en": "Five drawing modes with eight brushes and a 48-colour palette" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "과일 그리기", "en": "Fruit Drawing" },
+          "body": {
+            "ko": "제시어 과일을 그려 얼마나 닮았는지 싱크율로 겨뤄요(1~6명). 뉴비 · 중수 · 고수 · 전문가 · FREE 모드가 있고, FREE에서는 시간과 점수 없이 그린 그림을 파일로 저장해요. 두 손가락이나 휠로 800%까지 확대해요.",
+            "en": "Draw the prompted fruit and compete on similarity (1–6 players). Modes run from Newbie to Expert plus FREE, where there is no timer or score and drawings can be saved. Zoom to 800% with two fingers or the wheel."
+          }
+        },
+        {
+          "title": { "ko": "기록과 개인정보", "en": "Records and privacy" },
+          "body": {
+            "ko": "로그인하지 않으면 기록은 브라우저에만 남고, Google로 로그인하면 여러 기기에서 이어서 해요. 랭킹과 친구에게는 닉네임, 아바타, 칭호, 테두리, 점수, 레벨만 보여요.",
+            "en": "Without signing in, progress stays in the browser; with Google sign-in it follows you across devices. Rankings and friends only see nickname, avatar, title, frame, score and level."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "9", "label": { "ko": "미니게임", "en": "Mini-games" } },
+        { "value": "58", "label": { "ko": "업적", "en": "Achievements" } },
+        { "value": "145", "label": { "ko": "상점 아이템", "en": "Shop items" } },
+        { "value": "100", "label": { "ko": "최대 레벨", "en": "Max level" } }
+      ],
+      "icon": "assets/icons/fruitarcade.webp",
+      "screenshots": [
+        { "src": "assets/shots/fruitarcade/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 첫 화면. 게임 목록과 내 정보가 나란히 나와요", "en": "Desktop home: game list beside the player panel" } },
+        { "src": "assets/shots/fruitarcade/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 첫 화면", "en": "Mobile home screen" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/FruitArcade/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/FruitArcade",
+      "releasesUrl": "https://github.com/EunYool10/FruitArcade/releases",
+      "specificationUrl": "fruitarcade.html",
+      "specVersion": "v3.40.2",
+      "historyUrl": "fruitarcade.html#fa-history",
+      "apk": {
+        "url": "apk/fruitarcade.apk",
+        "size": 453796,
+        "minAndroid": "7.0",
+        "version": "1.0.0",
+        "updatedAt": "2026-11-10",
+        "type": "webview"
+      },
+      "changelog": [
+        {
+          "version": "3.41.1", "date": "2026-11-30",
+          "added": [],
+          "fixed": [
+            { "ko": "그라데이션 붓으로 빠르게 그으면 색이 바뀌는 곳마다 마디가 보이던 문제", "en": "Visible joints in fast gradient-brush strokes" },
+            { "ko": "FREE에서 다른 모드로 바꾸면 FREE 그림이 비쳐 보이던 문제", "en": "The FREE drawing showing through after switching modes" }
+          ],
+          "improved": []
+        },
+        {
+          "version": "3.41.0", "date": "2026-11-29",
+          "added": [
+            { "ko": "과일 그리기 뉴비 · 중수 · 고수 · 전문가 · FREE 모드", "en": "Newbie, Intermediate, Advanced, Expert and FREE drawing modes" },
+            { "ko": "그림 도구 8가지, 48색 팔레트, 800% 확대, 대칭 · 격자 · 스포이트", "en": "Eight brushes, 48 colours, 800% zoom, symmetry, grid and eyedropper" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "게임 목록을 작은 칸으로 정리하고 오늘의 미션 · 최근 플레이 · 위쪽 메뉴를 글자로", "en": "Compact game tiles and text-based missions, recent plays and top menu" }
+          ]
+        },
+        {
+          "version": "3.40.4", "date": "2026-11-29",
+          "added": [
+            { "ko": "링크 공유 미리보기 그림", "en": "A link-share preview image" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "로비 아래쪽 링크의 누르는 영역을 44px로", "en": "44 px touch targets for lobby footer links" }
+          ]
+        },
+        {
+          "version": "3.40.0", "date": "2026-11-10",
+          "added": [
+            { "ko": "과일 피아노 스테이지", "en": "Piano stages" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "수박 게임 아이템 안내를 게임판 밖으로", "en": "Watermelon item notices moved off the board" }
+          ]
+        },
+        {
+          "version": "3.39.3", "date": "2026-11-09",
+          "added": [],
+          "fixed": [
+            { "ko": "수박 게임 과일이 병과 겹치던 문제", "en": "Watermelon fruit overlapping the jar" }
+          ],
+          "improved": []
+        },
+        {
+          "version": "3.38.0", "date": "2026-11-09",
+          "added": [
+            { "ko": "다른 앱 목록에 마지막 방", "en": "The Last Room in the other-apps list" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "\"동네 과일가게\" 모습으로 화면 새 단장", "en": "A neighbourhood fruit-shop redesign" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schoolfix",
+      "featured": false,
+      "name": { "ko": "SchoolFix AI", "en": "SchoolFix AI" },
+      "kind": { "ko": "학교 시설 신고 서비스", "en": "School facility reporting service" },
+      "summary": {
+        "ko": "학생이 로그인 없이 교내 시설 문제를 신고하면 AI가 위험도를 매기고, 고치는 과정을 누구나 보는 서비스예요.",
+        "en": "Students report broken or unsafe spots without an account; AI rates the risk and anyone can follow the repair."
+      },
+      "description": {
+        "ko": "학교에서 고장 나거나 위험한 곳을 본 학생이 로그인 없이 익명으로 신고하고, 학교가 고치는 과정을 누구나 볼 수 있는 웹 서비스예요. 신고가 들어오면 AI가 다섯 항목을 채점하고 서버가 위험도와 처리 기한을 정하며, 선생님과 운영진은 담당자 배정부터 고친 뒤 사진까지 한 화면에서 관리해요.",
+        "en": "A web service where students anonymously report broken or dangerous spots at school, and anyone can follow how the school fixes them. AI scores each report on five criteria, the server sets the risk grade and deadline, and staff manage everything from assignment to after-repair photos on one screen."
+      },
+      "purpose": {
+        "ko": "학생이 부담 없이 학교의 위험한 곳을 알리고, 학교가 고치는 과정을 투명하게 보여 주는 것.",
+        "en": "To make it easy for students to flag hazards and to make the repair process transparent."
+      },
+      "categories": ["web", "ai", "android"],
+      "status": "live",
+      "version": null,
+      "startedAt": "2026-09-19",
+      "addedAt": "2026-10-27",
+      "updatedAt": "2026-12-21",
+      "platforms": ["web", "android"],
+      "technologies": ["React 19", "TypeScript", "Tailwind CSS 4", "Vite 8", "Express 4", "Supabase", "OpenAI API", "Web Push", "Render"],
+      "environment": [
+        { "ko": "Node.js 22.12 이상, Vite로 화면을 빌드하고 Express 서버가 API를 맡아요", "en": "Node.js 22.12+, a Vite-built front end and an Express API server" },
+        { "ko": "Render에 배포하고, 데이터는 Supabase 또는 로컬 JSON 파일에 저장해요", "en": "Deployed on Render, storing data in Supabase or local JSON files" },
+        { "ko": "AI 호출은 서버에서만 해요", "en": "AI calls are made only from the server" }
+      ],
+      "highlights": [
+        { "ko": "로그인 없는 익명 신고", "en": "Anonymous reports, no account" },
+        { "ko": "AI 위험도 4단계와 처리 기한", "en": "Four AI risk grades with deadlines" },
+        { "ko": "학교 현황판과 PDF 보고서", "en": "Status boards and PDF reports" }
+      ],
+      "features": [
+        { "ko": "초 · 중 · 고 54곳 지원(2026년 12월 기준), 사진 6장까지, 접수번호와 확인 코드로 다른 기기에서 다시 불러오기", "en": "54 schools (as of Dec 2026), up to 6 photos, and a receipt number plus code to reopen reports on any device" },
+        { "ko": "AI가 다섯 항목을 0~4점으로 채점하고 서버가 공식으로 점수와 등급을 계산", "en": "AI scores five criteria 0–4; the server computes the score and grade by formula" },
+        { "ko": "위험도별 처리 기한: 긴급 1일 · 높음 3일 · 중간 7일 · 낮음 14일", "en": "Deadlines by grade: urgent 1 day, high 3, medium 7, low 14" },
+        { "ko": "처리 소식 알림, 나도 겪었어요, 진짜 고쳐졌나요?, 소음 재기", "en": "Status notifications, “me too”, “really fixed?” checks and a noise meter" },
+        { "ko": "현관 TV용 현황판, 장소별 통계, AI 요약, PDF 보고서", "en": "A lobby-TV status board, stats by location, AI summaries and PDF reports" },
+        { "ko": "운영진: 담당자 배정 · 중복 합치기 · 여러 건 한 번에 처리 · 정기 점검 · 작업 요청서", "en": "Staff tools: assignment, merging duplicates, bulk updates, scheduled inspections and work orders" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "위험도", "en": "Risk grades" },
+          "body": {
+            "ko": "긴급 75~100점(1일), 높음 50~74점(3일), 중간 25~49점(7일), 낮음 0~24점(14일). 불꽃이 튀는 전선처럼 바로 위험한 일은 점수와 상관없이 긴급으로 올려요.",
+            "en": "Urgent 75–100 (1 day), high 50–74 (3 days), medium 25–49 (7 days), low 0–24 (14 days). Immediate dangers such as sparking wires go straight to urgent regardless of score."
+          }
+        },
+        {
+          "title": { "ko": "개인정보", "en": "Privacy" },
+          "body": {
+            "ko": "학생 계정이 없어요. 내 신고는 브라우저에 저장된 토큰으로 구분하고 서버에는 토큰의 해시만 둬요. 신고 글과 사진은 공개 전에 자동으로 검사하고, 사진 속 얼굴이나 이름표는 올리기 전에 가릴 수 있어요.",
+            "en": "There are no student accounts. Reports are tied to a browser token and the server stores only its hash. Text and photos are checked before publishing, and faces or name tags can be blurred before upload."
+          }
+        },
+        {
+          "title": { "ko": "운영진 역할", "en": "Staff roles" },
+          "body": {
+            "ko": "총괄 · 관리자 · 운영진 · 교사로 권한을 나누고, 누가 무엇을 바꿨는지 남기며 매일 백업해요. 고친 지 30일 안에 같은 곳이 또 고장 나면 지난 신고와 이어 줘요.",
+            "en": "Permissions split into owner, admin, staff and teacher; every change is logged and data is backed up daily. A repeat failure within 30 days links back to the earlier report."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "54", "label": { "ko": "지원 학교", "en": "Schools" } },
+        { "value": "4", "label": { "ko": "위험도 등급", "en": "Risk grades" } },
+        { "value": "6", "label": { "ko": "신고당 사진", "en": "Photos per report" } },
+        { "value": "4", "label": { "ko": "운영 역할", "en": "Staff roles" } }
+      ],
+      "icon": "assets/icons/schoolfix.webp",
+      "screenshots": [
+        { "src": "assets/shots/schoolfix/board", "w": 1280, "h": 820, "alt": { "ko": "학교 현황판 (예시 학교와 예시 신고)", "en": "School status board (sample school and reports)" } },
+        { "src": "assets/shots/schoolfix/form", "w": 1280, "h": 820, "alt": { "ko": "신고하기 화면 (예시 학교와 예시 신고)", "en": "Report form (sample school and report)" } }
+      ],
+      "demoUrl": "https://schoolfix.onrender.com/",
+      "demoType": "web",
+      "embed": false,
+      "embedBlocked": true,
+      "githubUrl": "https://github.com/EunYool10/schoolfix",
+      "specificationUrl": "schoolfix.html",
+      "specVersion": "main 110befc",
+      "apk": {
+        "url": "apk/schoolfix.apk",
+        "size": 418944,
+        "minAndroid": "7.0",
+        "version": "1.0.0",
+        "updatedAt": "2026-11-10",
+        "type": "webview"
+      },
+      "changelog": [
+        {
+          "version": null, "date": "2026-12-21",
+          "added": [],
+          "fixed": [
+            { "ko": "학교만 보는 신고와 가린 표현이 새던 문제", "en": "School-only reports and masked text leaking" },
+            { "ko": "정상 문장이 가려지던 문제, 동시 저장, 알림 설정 유지", "en": "Normal sentences being masked, concurrent saves and notification settings" }
+          ],
+          "improved": [
+            { "ko": "로그인 시도를 몰아서 하는 것을 막음", "en": "Blocks rapid-fire sign-in attempts" }
+          ]
+        },
+        {
+          "version": null, "date": "2026-12-15",
+          "added": [
+            { "ko": "전체 학교 현황판", "en": "An all-schools status board" }
+          ],
+          "fixed": [
+            { "ko": "학교 로고가 흐려지던 문제", "en": "Blurry school logos" }
+          ],
+          "improved": [
+            { "ko": "비슷한 신고 안내는 문제 종류를 고른 뒤에만 표시", "en": "Similar-report hints appear only after choosing a problem type" },
+            { "ko": "교사 화면에서 공개 전 검토 탭 숨김", "en": "The pre-publish review tab is hidden for teachers" }
+          ]
+        },
+        {
+          "version": null, "date": "2026-12-01",
+          "added": [
+            { "ko": "학교만 보는 신고, 공개 현황판, 내부 메모, 아침 요약, 정기 점검", "en": "School-only reports, a public board, internal notes, a morning digest and scheduled inspections" },
+            { "ko": "내 담당, 다시 고장 표시, 담당 알림, 조치 예정일, 고친 뒤 사진", "en": "My assignments, repeat-failure flags, assignee alerts, planned dates and after photos" }
+          ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": null, "date": "2026-11-30",
+          "added": [
+            { "ko": "중복 신고 합치기, 여러 건 한 번에 처리, 자주 쓰는 문구", "en": "Merge duplicates, bulk updates and reply templates" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "운영진 신고 관리를 한 줄 목록과 오른쪽 상세 패널로", "en": "Staff report list redesigned as rows with a detail panel" }
+          ]
+        },
+        {
+          "version": null, "date": "2026-11-27",
+          "added": [
+            { "ko": "신고 한 건 작업 요청서 (인쇄 · PDF)", "en": "Per-report work orders (print and PDF)" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "화면 전체를 부드러운 모습으로 다시 짬", "en": "A softer redesign of every screen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aihub",
+      "featured": false,
+      "name": { "ko": "AI Hub", "en": "AI Hub" },
+      "kind": { "ko": "AI 도구 모음", "en": "AI tool directory" },
+      "summary": {
+        "ko": "분야별로 고른 AI 도구 102개를 하고 싶은 일로 검색하고 비교하는 모음이에요.",
+        "en": "A directory of 102 hand-picked AI tools you can search by what you want to do."
+      },
+      "description": {
+        "ko": "글쓰기, 디자인, 영상, 개발까지 분야별로 고른 AI 도구를 하고 싶은 일로 검색하고 비교하는 곳이에요. 도구 102개가 17개 분야로 나뉘어 있고, 도구마다 할 수 있는 일과 가격, 공식 사이트 주소, 설명을 마지막으로 확인한 날짜가 있어요.",
+        "en": "Search and compare AI tools for writing, design, video and development by the task you have in mind. 102 tools in 17 categories, each with what it does, pricing, the official site and the date its description was last checked."
+      },
+      "purpose": {
+        "ko": "도구 이름을 몰라도 '그림', 'PPT', '무료 번역'처럼 하고 싶은 일로 알맞은 AI 도구를 찾게 하는 것.",
+        "en": "To let people find the right AI tool by describing the task, without knowing any tool names."
+      },
+      "categories": ["web", "ai", "android"],
+      "status": "live",
+      "version": null,
+      "startedAt": "2026-08-23",
+      "addedAt": "2026-10-28",
+      "updatedAt": "2026-12-23",
+      "platforms": ["web", "android"],
+      "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "Firebase", "GitHub Pages"],
+      "environment": [
+        { "ko": "Vite로 빌드해 GitHub Pages에 배포해요", "en": "Built with Vite and deployed to GitHub Pages" },
+        { "ko": "로그인 · 즐겨찾기 · 문의는 Firebase에 저장해요", "en": "Sign-in, bookmarks and inquiries are stored in Firebase" },
+        { "ko": "모든 도구 주소를 매주 자동으로 점검해요", "en": "Every tool link is checked automatically each week" }
+      ],
+      "highlights": [
+        { "ko": "도구 102개 · 분야 17개", "en": "102 tools in 17 categories" },
+        { "ko": "하고 싶은 일로 찾는 검색", "en": "Search by task" },
+        { "ko": "즐겨찾기 계정 동기화", "en": "Bookmarks synced to your account" }
+      ],
+      "features": [
+        { "ko": "'자료 조사', '영상 자막'처럼 하고 싶은 일로 찾는 생활어 검색", "en": "Everyday-language search such as “research” or “video subtitles”" },
+        { "ko": "AI 챗봇부터 에이전트까지 17개 분야와 무료 · 부분 무료 · 유료 필터", "en": "17 categories from chatbots to agents, with free, freemium and paid filters" },
+        { "ko": "도구 상세: 할 수 있는 일 · 가격 · 비슷한 도구 · 확인 날짜", "en": "Tool details: capabilities, pricing, similar tools and check date" },
+        { "ko": "도구별 공유 링크, 최근 본 도구, 랜덤 뽑기", "en": "Per-tool share links, recently viewed and a random pick" },
+        { "ko": "Google · 카카오 로그인과 즐겨찾기 동기화, 회원 탈퇴", "en": "Google and Kakao sign-in, synced bookmarks and self-service deletion" },
+        { "ko": "문의하기: 한 계정에서 1분에 한 건, 하루 다섯 건까지", "en": "Inquiries: one per minute, five per day per account" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "목록 관리", "en": "Keeping the list current" },
+          "body": {
+            "ko": "문을 닫은 서비스는 목록에서 내리고, 모든 도구의 주소는 매주 점검해요. 도구마다 설명을 마지막으로 확인한 날짜가 함께 적혀 있어요.",
+            "en": "Discontinued services are removed and every link is checked weekly. Each tool shows when its description was last verified."
+          }
+        },
+        {
+          "title": { "ko": "개인정보", "en": "Privacy" },
+          "body": {
+            "ko": "로그인하지 않으면 모으는 개인정보가 없어요. 최근 본 도구와 검색어, 화면 설정은 브라우저에만 남아요. 로그인하면 이름, 이메일, 프로필 사진 주소, 즐겨찾기를 저장하고, 회원 탈퇴를 누르면 바로 지워져요.",
+            "en": "Without signing in, no personal data is collected; recent tools, searches and settings stay in the browser. Signed-in accounts store name, email, avatar URL and bookmarks, deleted immediately on account removal."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "102", "label": { "ko": "AI 도구", "en": "AI tools" } },
+        { "value": "17", "label": { "ko": "분야", "en": "Categories" } },
+        { "value": "3", "label": { "ko": "가격 구분", "en": "Price tiers" } },
+        { "value": "2", "label": { "ko": "로그인 방법", "en": "Sign-in options" } }
+      ],
+      "icon": "assets/icons/aihub.webp",
+      "screenshots": [
+        { "src": "assets/shots/aihub/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 첫 화면. 왼쪽에 분야 목록, 가운데에 도구 목록이 나와요", "en": "Desktop: categories on the left, tools in the middle" } },
+        { "src": "assets/shots/aihub/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 첫 화면", "en": "Mobile home screen" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/AI-Hub-By-EunYool/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/AI-Hub-By-EunYool",
+      "specificationUrl": "aihub.html",
+      "specVersion": "main 11edd94",
+      "historyUrl": "aihub.html#hub-history",
+      "apk": {
+        "url": "apk/aihub.apk",
+        "size": 473916,
+        "minAndroid": "7.0",
+        "version": "1.0.0",
+        "updatedAt": "2026-11-10",
+        "type": "webview"
+      },
+      "changelog": [
+        {
+          "version": null, "date": "2026-12-23",
+          "added": [],
+          "fixed": [
+            { "ko": "보안 업데이트 (의존성 버전 올림)", "en": "Security updates to dependencies" }
+          ],
+          "improved": []
+        },
+        {
+          "version": null, "date": "2026-12-16",
+          "added": [],
+          "fixed": [
+            { "ko": "링크 점검에서 찾은 바뀐 도구 주소", "en": "A tool URL flagged by the weekly link check" }
+          ],
+          "improved": []
+        },
+        {
+          "version": null, "date": "2026-11-29",
+          "added": [
+            { "ko": "목록 24개씩 더 보기, 새 아이콘, 공유 미리보기", "en": "Load 24 more at a time, a new icon and share previews" }
+          ],
+          "fixed": [
+            { "ko": "좁은 화면에서 위쪽 메뉴가 줄바꿈되던 문제", "en": "Top menu wrapping on narrow screens" }
+          ],
+          "improved": [
+            { "ko": "밝은 화면 기본, 파란색 하나로 정리, 분야 아이콘 회색 통일", "en": "Light theme by default, a single blue accent and grey category icons" }
+          ]
+        },
+        {
+          "version": null, "date": "2026-11-03",
+          "added": [
+            { "ko": "문의 횟수 제한, 회원 탈퇴, 링크 미리보기, 홈 화면 설치", "en": "Inquiry limits, account deletion, link previews and home-screen install" }
+          ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": null, "date": "2026-10-28",
+          "added": [
+            { "ko": "로그인, 관리자 센터, 계정 북마크, 도구별 공유 링크, 비슷한 도구, 최근 본 도구", "en": "Sign-in, an admin center, account bookmarks, share links, similar tools and recently viewed" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "분야를 하고 싶은 일 기준으로 다시 나누고 모든 도구 설명을 다시 씀", "en": "Categories reorganised by task and every description rewritten" }
+          ]
+        },
+        {
+          "version": null, "date": "2026-10-27",
+          "added": [
+            { "ko": "GitHub Pages 배포", "en": "GitHub Pages deployment" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "화면 새 디자인과 새 파비콘", "en": "A new UI design and favicon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "egggame",
+      "featured": false,
+      "name": { "ko": "계란이의 모험", "en": "Gyerani's Adventure" },
+      "kind": { "ko": "선택형 텍스트 어드벤처", "en": "Choice-based text adventure" },
+      "summary": {
+        "ko": "현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A · B · C 선택형 이야기 게임이에요.",
+        "en": "Three eggs from three eras look for their mother in an A/B/C choice-based story game."
+      },
+      "description": {
+        "ko": "현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 선택형 이야기 게임이에요. 상황을 읽고 A · B · C 가운데 하나를 고르면, 고른 길에 따라 다른 엔딩에 도착해요. 모험을 시작할 때마다 지나가는 장소와 선택지 순서, 길 위에서 생기는 일이 달라져요.",
+        "en": "A choice-based story game in which eggs from the present, the ancient past and the future set out to find their mother. Read each situation, pick A, B or C, and the path you take leads to a different ending. Places, option order and events change on every run."
+      },
+      "purpose": {
+        "ko": "짧은 선택이 쌓여 매번 다른 결말에 닿는 이야기를 PC와 휴대폰에서 똑같이 즐기게 하는 것.",
+        "en": "To tell stories where small choices add up to different endings, playable the same way on PC and phone."
+      },
+      "categories": ["game", "web", "android"],
+      "status": "live",
+      "version": "4.1.1",
+      "startedAt": "2026-10-12",
+      "addedAt": "2026-10-27",
+      "updatedAt": "2026-12-13",
+      "platforms": ["web", "android"],
+      "technologies": ["JavaScript", "HTML", "CSS", "Firebase", "PWA", "GitHub Pages"],
+      "environment": [
+        { "ko": "프레임워크 없이 HTML · CSS · JavaScript로 만들고 GitHub Actions로 GitHub Pages에 배포해요", "en": "Plain HTML, CSS and JavaScript, deployed to GitHub Pages with GitHub Actions" },
+        { "ko": "Google 로그인과 계정 저장은 Firebase를 써요", "en": "Google sign-in and cloud saves use Firebase" }
+      ],
+      "highlights": [
+        { "ko": "이야기 3편 · 엔딩 49가지", "en": "3 stories, 49 endings" },
+        { "ko": "미니게임 6종", "en": "Six mini-game types" },
+        { "ko": "계란 스킨 199종", "en": "199 egg skins" }
+      ],
+      "features": [
+        { "ko": "냉장고 대탈출(현대, 엔딩 22) · 구지봉의 일곱째 알(고대, 14) · 화성으로 간 마지막 계란(미래, 13)", "en": "Fridge Escape (present, 22 endings), The Seventh Egg of Gujibong (ancient, 14), The Last Egg to Mars (future, 13)" },
+        { "ko": "온기 · 껍질 · 가방 · 친구 규칙으로 엔딩이 갈려요", "en": "Warmth, shell, bag and friends decide the ending" },
+        { "ko": "타이밍 · 연타 · 균형 · 피하기 · 순서 기억 · 수수께끼 미니게임", "en": "Timing, mashing, balance, dodging, memory and riddle mini-games" },
+        { "ko": "엔딩 도감, 계란 옷장 199종, 지난 모험 20번", "en": "An ending gallery, 199 egg skins and the last 20 runs" },
+        { "ko": "자동 저장, 한 걸음 되돌리기, Google 로그인으로 기기 간 이어 하기", "en": "Auto-save, one-step undo and cross-device play with Google sign-in" },
+        { "ko": "홈 화면 설치, 오프라인 플레이, 글자 크기 · 속도 · 화면 · 소리 설정", "en": "Home-screen install, offline play and text, speed, theme and sound settings" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "게임 방법", "en": "How to play" },
+          "body": {
+            "ko": "차가운 곳에서 시작해 둥지까지 20℃ 넘게 데워 오고 마지막 밤을 잘 버티면 진엔딩에 가까워져요. 떨어지거나 부딪혀 금이 세 개가 되면 '와장창' 엔딩이고, 한 모험에서 친구를 셋 이상 사귀면 마지막 밤에 숨은 엔딩이 열려요.",
+            "en": "Start somewhere cold, bring more than 20 °C of warmth to the nest and survive the last night to approach the true ending. Three cracks from falls or bumps mean a broken ending; befriend three or more creatures to unlock a hidden one."
+          }
+        },
+        {
+          "title": { "ko": "저장과 개인정보", "en": "Saves and privacy" },
+          "body": {
+            "ko": "로그인한 계정에는 엔딩 도감, 플레이 기록, 이어하기, 입은 스킨만 저장하고 이름과 이메일은 저장하지 않아요.",
+            "en": "Signed-in accounts store only the ending gallery, play history, resume point and worn skin, never name or email."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "3", "label": { "ko": "이야기", "en": "Stories" } },
+        { "value": "49", "label": { "ko": "엔딩", "en": "Endings" } },
+        { "value": "6", "label": { "ko": "미니게임 종류", "en": "Mini-game types" } },
+        { "value": "199", "label": { "ko": "계란 스킨", "en": "Egg skins" } }
+      ],
+      "icon": "assets/icons/egggame.webp",
+      "screenshots": [
+        { "src": "assets/shots/egggame/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 첫 화면", "en": "Desktop title screen" } },
+        { "src": "assets/shots/egggame/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 첫 화면", "en": "Mobile title screen" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/Egggame/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/Egggame",
+      "releasesUrl": "https://github.com/EunYool10/Egggame/releases",
+      "specificationUrl": "egggame.html",
+      "specVersion": "v4.0.3",
+      "historyUrl": "egggame.html#eg-history",
+      "apk": {
+        "url": "apk/egggame.apk",
+        "size": 357248,
+        "minAndroid": "7.0",
+        "version": "1.0.1",
+        "updatedAt": "2026-11-26",
+        "type": "webview"
+      },
+      "changelog": [
+        {
+          "version": "4.1.1", "date": "2026-12-13",
+          "added": [
+            { "ko": "만든 사람들 화면을 길게 누르면 4배속", "en": "Hold on the credits to play them at 4×" }
+          ],
+          "fixed": [
+            { "ko": "만든 사람들 맨 아래에 옛 버전 번호가 보이던 문제", "en": "An old version number at the end of the credits" }
+          ],
+          "improved": []
+        },
+        {
+          "version": "4.1.0", "date": "2026-11-29",
+          "added": [
+            { "ko": "로그인하면 프로필 사진과 '내 계정' 창(저장 시각, 지금 저장, 로그아웃)", "en": "Profile photo and a My Account window (last save, save now, sign out)" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "Google 로고 버튼, 팝업이 막히면 다시 열기, 앱 안 브라우저 안내", "en": "Google-logo button, reopen when pop-ups are blocked and in-app browser guidance" }
+          ]
+        },
+        {
+          "version": "4.0.3", "date": "2026-11-29",
+          "added": [],
+          "fixed": [
+            { "ko": "업데이트 직후 옛 스크립트가 섞여 시작 화면이 비던 문제", "en": "A blank title screen when old scripts mixed in after an update" }
+          ],
+          "improved": []
+        },
+        {
+          "version": "4.0.0", "date": "2026-11-29",
+          "added": [
+            { "ko": "GitHub Pages로 서비스 재개", "en": "Service resumed on GitHub Pages" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "그림책 스타일로 화면 전체 새 단장", "en": "A picture-book redesign of every screen" }
+          ]
+        },
+        {
+          "version": "3.8", "date": "2026-10-25",
+          "added": [
+            { "ko": "앱으로 설치, 오프라인 플레이, 새 소식, 지난 모험, 읽은 글 건너뛰기", "en": "Install as an app, offline play, news, run history and skip-read-text" }
+          ],
+          "fixed": [],
+          "improved": []
+        }
+      ]
+    },
+    {
+      "id": "logicmaze",
+      "featured": false,
+      "name": { "ko": "논리 미궁: 대우의 열쇠", "en": "Logic Maze: The Contrapositive Key" },
+      "kind": { "ko": "명제 논리 퀴즈 게임", "en": "Propositional logic quiz game" },
+      "summary": {
+        "ko": "명제의 올바른 대우를 골라 다섯 개의 방을 탈출하는, 고1 공통수학 범위의 논리 퀴즈 게임이에요.",
+        "en": "Escape five rooms by choosing the correct contrapositive, using only first-year high-school math."
+      },
+      "description": {
+        "ko": "원래 명제(p → q)의 올바른 대우(~q → ~p)를 골라 다섯 개의 방을 탈출하는 논리 퀴즈 게임이에요. 고등학교 1학년 공통수학에 나오는 내용으로만 문제를 냈고, 답을 고르면 보기마다 해설이 나와요.",
+        "en": "A logic quiz in which you escape five rooms by choosing the correct contrapositive (¬q → ¬p) of a statement (p → q). Every question stays within first-year high-school common math, and each option comes with an explanation."
+      },
+      "purpose": {
+        "ko": "공통수학의 명제 단원을 방 탈출 형식으로 반복해서 연습하게 하는 것.",
+        "en": "To turn the propositions unit of high-school math into repeatable escape-room practice."
+      },
+      "categories": ["game", "web", "android"],
+      "status": "live",
+      "version": "4.3.2",
+      "startedAt": "2026-10-18",
+      "addedAt": "2026-10-27",
+      "updatedAt": "2026-11-29",
+      "platforms": ["web", "android"],
+      "technologies": ["HTML", "CSS", "JavaScript", "Firebase", "PWA", "GitHub Pages"],
+      "environment": [
+        { "ko": "빌드 없이 index.html 한 파일로 동작하고 GitHub Pages로 배포해요", "en": "A single index.html with no build step, deployed on GitHub Pages" },
+        { "ko": "계정 저장 · 친구 · 운영자 화면은 Firebase를 쓰고, 보안 규칙을 먼저 배포해요", "en": "Accounts, friends and admin tools use Firebase; security rules ship first" }
+      ],
+      "highlights": [
+        { "ko": "방 유형 7가지", "en": "Seven room types" },
+        { "ko": "오늘의 미궁 · 오답 노트", "en": "Daily maze and wrong-answer notes" },
+        { "ko": "공통수학 단원 7개", "en": "Seven math units" }
+      ],
+      "features": [
+        { "ko": "대우 · 역 · 부정 · 필요충분조건 · 반례 · 참거짓 · 진리집합 방, 마지막 방은 '그리고' · '또는' 명제", "en": "Contrapositive, converse, negation, necessary/sufficient, counterexample, truth and truth-set rooms; the last mixes AND and OR" },
+        { "ko": "다항식 · 방정식과 부등식 · 경우의 수 · 행렬 · 도형의 방정식 · 집합과 명제 · 함수와 그래프", "en": "Polynomials, equations, counting, matrices, coordinate geometry, sets and propositions, functions" },
+        { "ko": "오늘의 미궁: 날마다 모두에게 같은 다섯 방, 결과 공유", "en": "Daily maze: the same five rooms for everyone, shareable results" },
+        { "ko": "유형별 연습과 첫 시도 정답률, 오답 노트 다시 풀기", "en": "Practice by type with first-try accuracy and a retry-able wrong-answer notebook" },
+        { "ko": "금화 상점: 여분의 열쇠 · 통찰의 렌즈 · 보호의 인장 · 불사조 깃털 · 지혜의 촛대, 테마 5가지", "en": "Gold shop with five items and five themes" },
+        { "ko": "친구 코드 · 초대 링크, 금화 선물(하루 300개까지)", "en": "Friend codes, invite links and gold gifts (up to 300 a day)" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "한 도전의 흐름", "en": "One run" },
+          "body": {
+            "ko": "열쇠를 들고 다섯 개의 방을 차례로 지나요. 방마다 문제가 나온 단원을 보여 주고, 답을 고르면 보기마다 해설이 나와요. 방을 풀면 금화가 쌓여요.",
+            "en": "Carry your keys through five rooms in a row. Each room shows its math unit, every option has an explanation, and solved rooms earn gold."
+          }
+        },
+        {
+          "title": { "ko": "저장과 개인정보", "en": "Saves and privacy" },
+          "body": {
+            "ko": "로그인하지 않아도 모든 문제를 풀 수 있고 기록은 브라우저에만 남아요. Google로 로그인하면 금화와 기록이 계정에 저장되고, 이메일과 Google 이름은 기록에 넣지 않아요.",
+            "en": "Every question works without an account and progress stays in the browser. With Google sign-in, gold and records are saved to the account without email or Google name."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "5", "label": { "ko": "한 도전의 방", "en": "Rooms per run" } },
+        { "value": "7", "label": { "ko": "방 유형", "en": "Room types" } },
+        { "value": "7", "label": { "ko": "공통수학 단원", "en": "Math units" } },
+        { "value": "5", "label": { "ko": "테마", "en": "Themes" } }
+      ],
+      "icon": "assets/icons/logicmaze.webp",
+      "screenshots": [
+        { "src": "assets/shots/logicmaze/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 첫 화면. 제목과 메뉴가 나란히 나와요", "en": "Desktop: title beside the menu" } },
+        { "src": "assets/shots/logicmaze/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 첫 화면", "en": "Mobile home screen" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/LogicMaze/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/LogicMaze",
+      "releasesUrl": "https://github.com/EunYool10/LogicMaze/releases",
+      "specificationUrl": "logicmaze.html",
+      "specVersion": "v4.2.1",
+      "historyUrl": "logicmaze.html#lm-history",
+      "apk": {
+        "url": "apk/logicmaze.apk",
+        "size": 361456,
+        "minAndroid": "7.0",
+        "version": "1.0.0",
+        "updatedAt": "2026-11-10",
+        "type": "webview"
+      },
+      "changelog": [
+        {
+          "version": "4.3.2", "date": "2026-11-29",
+          "added": [],
+          "fixed": [],
+          "improved": [
+            { "ko": "메뉴 아래 다른 앱 목록과 크레딧의 다른 작품 목록을 뺌", "en": "Removed the other-apps lists from the menu and credits" }
+          ]
+        },
+        {
+          "version": "4.3.1", "date": "2026-11-29",
+          "added": [
+            { "ko": "링크 공유 미리보기", "en": "Link-share previews" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "약관 링크와 아래쪽 링크의 누르는 영역을 넓힘", "en": "Larger touch targets for policy and footer links" }
+          ]
+        },
+        {
+          "version": "4.3.0", "date": "2026-11-29",
+          "added": [
+            { "ko": "오늘의 미궁", "en": "Daily maze" },
+            { "ko": "오답 노트 다시 풀기, 유형별 오답 보기", "en": "Retry from the wrong-answer notebook, filter by type" },
+            { "ko": "유형별 첫 시도 정답률과 가장 약한 유형", "en": "First-try accuracy per type and the weakest type" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "약관의 '모으는 정보와 쓰는 곳' 정리", "en": "Clearer data-use section in the terms" }
+          ]
+        },
+        {
+          "version": "4.2.0", "date": "2026-10-26",
+          "added": [
+            { "ko": "친구끼리 금화 선물", "en": "Gold gifts between friends" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "친구 기능을 기본으로 켬", "en": "Friends enabled by default" }
+          ]
+        },
+        {
+          "version": "4.1.0", "date": "2026-10-26",
+          "added": [
+            { "ko": "운영자 화면(문의 처리 · 사용자 관리), 보낸 의견과 답변 보기", "en": "Admin screen for inquiries and users; players can read replies" }
+          ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": "4.0.0", "date": "2026-10-25",
+          "added": [
+            { "ko": "참거짓 · 진리집합 방, 유형별 연습, 오답 노트, 친구", "en": "Truth and truth-set rooms, practice by type, wrong-answer notes and friends" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "공통수학 범위로 모든 문제를 다시 검토", "en": "Every question reviewed against the common-math curriculum" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-year-diary",
+      "featured": false,
+      "name": { "ko": "한 해 뒤의 나에게", "en": "To Me, One Year Later" },
+      "kind": { "ko": "하루 한 문장 일기", "en": "One-sentence diary" },
+      "summary": {
+        "ko": "오늘의 한 문장을 적어 두면 꼭 1년 뒤에 다시 읽을 수 있는 일기예요.",
+        "en": "Write one sentence today and read it again exactly one year later."
+      },
+      "description": {
+        "ko": "오늘의 한 문장을 적어 두면 꼭 1년 뒤에 다시 읽을 수 있는 일기예요. 적은 문장은 그날이 올 때까지 잠겨 있어서 나도 볼 수 없고, 잠긴 문장은 적은 날짜와 열리는 날짜만 보여요. 같은 Google 계정으로 로그인하면 다른 기기에서도 같은 기록이 나와요.",
+        "en": "A diary where today's sentence opens again exactly one year later. Until then it stays locked, even to you, showing only the date written and the date it opens. Sign in with the same Google account to see it on any device."
+      },
+      "purpose": {
+        "ko": "지금의 나와 1년 뒤의 나를 짧은 문장 하나로 잇는 것.",
+        "en": "To connect today's self with the one a year from now through a single sentence."
+      },
+      "categories": ["web"],
+      "status": "live",
+      "version": null,
+      "startedAt": "2026-11-10",
+      "addedAt": "2026-11-10",
+      "updatedAt": "2026-11-29",
+      "platforms": ["web"],
+      "technologies": ["HTML", "CSS", "JavaScript", "Firebase Authentication", "Cloud Firestore", "GitHub Pages"],
+      "environment": [
+        { "ko": "빌드 없이 HTML · CSS · JavaScript로 만들고 GitHub Pages로 배포해요", "en": "Plain HTML, CSS and JavaScript with no build step, deployed on GitHub Pages" },
+        { "ko": "1년 잠금은 화면이 아니라 Firestore 보안 규칙이 지켜요", "en": "The one-year lock is enforced by Firestore security rules, not the UI" }
+      ],
+      "highlights": [
+        { "ko": "하루 한 문장, 180자", "en": "One sentence a day, 180 characters" },
+        { "ko": "1년 뒤에 열리는 잠금", "en": "Unlocks after one year" },
+        { "ko": "Google 로그인 동기화", "en": "Google sign-in sync" }
+      ],
+      "features": [
+        { "ko": "Google 계정으로 로그인해요", "en": "Sign in with a Google account" },
+        { "ko": "떠오르는 문장을 180자 안에서 하루에 한 번 남겨요", "en": "Leave one sentence of up to 180 characters a day" },
+        { "ko": "1년이 지나면 '시간이 건네준 문장'에 그날의 글이 열려요", "en": "After a year, the entry opens under “Sentences time returned”" },
+        { "ko": "잠긴 문장은 적은 날짜와 열리는 날짜만 보여요", "en": "Locked entries show only their written and opening dates" },
+        { "ko": "저장한 문장은 고치거나 지울 수 없어요", "en": "Saved sentences cannot be edited or deleted" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "저장과 공개 기준", "en": "Storage and unlocking" },
+          "body": {
+            "ko": "문장과 날짜는 로그인한 계정에만 저장되고 다른 이용자에게는 보이지 않아요. 열리는 날짜는 적은 날로부터 365~367일 뒤로 정해지고, 그 전에는 서버 규칙이 본문 읽기를 막아요.",
+            "en": "Sentences and dates are stored only in the signed-in account and are invisible to others. The opening date is set 365–367 days after writing, and server rules block reading the text until then."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "1", "label": { "ko": "하루 문장 수", "en": "Sentence a day" } },
+        { "value": "180", "label": { "ko": "최대 글자 수", "en": "Max characters" } },
+        { "value": "1년", "valueEn": "1 yr", "label": { "ko": "다시 읽기까지", "en": "Until it opens" } },
+        { "value": "Google", "label": { "ko": "계정 로그인", "en": "Account sign-in" } }
+      ],
+      "icon": "assets/icons/one-year-diary.webp",
+      "screenshots": [
+        { "src": "assets/shots/one-year-diary/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 첫 화면. 오늘의 문장과 1년 전 문장이 나란히 나와요", "en": "Desktop: today's sentence beside last year's" } },
+        { "src": "assets/shots/one-year-diary/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 첫 화면", "en": "Mobile home screen" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/one-year-diary/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/one-year-diary",
+      "specificationUrl": "one-year-diary-spec.html",
+      "specVersion": null,
+      "apk": null,
+      "changelog": [
+        {
+          "version": null, "date": "2026-11-29",
+          "added": [
+            { "ko": "링크 공유 미리보기와 소개 문구", "en": "Link-share preview and description" }
+          ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": null, "date": "2026-11-16",
+          "added": [
+            { "ko": "새 버전 안내", "en": "An update notice" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "저장 위치 안내 문구를 분명하게", "en": "Clearer wording about where entries are stored" }
+          ]
+        },
+        {
+          "version": null, "date": "2026-11-10",
+          "added": [
+            { "ko": "첫 공개: Google 로그인과 계정 저장, 1년 잠금 규칙", "en": "First release: Google sign-in, cloud saves and the one-year lock rules" }
+          ],
+          "fixed": [],
+          "improved": []
+        }
+      ]
+    }
+  ]
+}
