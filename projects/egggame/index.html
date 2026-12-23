@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계란이의 모험 — 선택형 텍스트 어드벤처 | Development Specification</title>
+<meta name="description" content="현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A · B · C 선택형 이야기 게임이에요.">
+<link rel="canonical" href="https://eunyool10.github.io/DevelopmentSpecification/projects/egggame/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Development Specification">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="계란이의 모험 — 선택형 텍스트 어드벤처 | Development Specification">
+<meta property="og:description" content="현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A · B · C 선택형 이야기 게임이에요.">
+<meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/projects/egggame/">
+<meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/egggame.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="계란이의 모험 — 선택형 텍스트 어드벤처">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="계란이의 모험 — 선택형 텍스트 어드벤처 | Development Specification">
+<meta name="twitter:description" content="현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A · B · C 선택형 이야기 게임이에요.">
+<meta name="twitter:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/egggame.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/site.css?v=d6fd7c456d">
+<link rel="preload" href="../../data/projects.json?v=d6fd7c456d" as="fetch" crossorigin>
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('devspec:lang')||'null');if(l==='en'){d.lang='en';d.classList.add('lang-pending')}}catch(e){}})();</script>
+<script type="importmap">{"imports":{"../../assets/js/view.js":"../../assets/js/view.js?v=d6fd7c456d","../../assets/js/i18n.js":"../../assets/js/i18n.js?v=d6fd7c456d"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"계란이의 모험","alternateName":"Gyerani's Adventure","description":"현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A · B · C 선택형 이야기 게임이에요.","url":"https://eunyool10.github.io/Egggame/","applicationCategory":"GameApplication","operatingSystem":"Web, Android","softwareVersion":"4.1.1","dateModified":"2026-12-13","image":"https://eunyool10.github.io/DevelopmentSpecification/assets/shots/egggame/pc.webp","author":{"@type":"Person","name":"은율"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head>
+<body data-page="project" data-root="../../" data-build="d6fd7c456d" data-project="egggame">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div id="hdr"><header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="Development Specification — 홈">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <span class="brand-text">Development<span class="brand-break"> </span>Specification</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+      <ul><li><a href="../../" data-nav="home">홈</a></li><li><a href="../../?cat=all#projects" data-nav="all" data-cat="all">전체 프로젝트</a></li><li><a href="../../?cat=game#projects" data-nav="game" data-cat="game">게임</a></li><li><a href="../../?cat=web#projects" data-nav="web" data-cat="web">웹 서비스</a></li><li><a href="../../?cat=ai#projects" data-nav="ai" data-cat="ai">AI 프로젝트</a></li><li><a href="../../#android" data-nav="android">Android 앱</a></li><li><a href="../../#about" data-nav="about">소개</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" type="button" data-action="toggle-lang" aria-label="Switch to English" title="Switch to English"><span>EN</span></button>
+      <button class="icon-btn theme-btn" type="button" data-action="toggle-theme" aria-label="어두운 화면으로" data-label-dark="어두운 화면으로" data-label-light="밝은 화면으로"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="mainNav" aria-label="메뉴" data-label-open="메뉴" data-label-close="메뉴 닫기"><svg class="ico i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</header></div>
+<div id="page"><main id="main" class="project-page" tabindex="-1">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="breadcrumb"><ol>
+      <li><a href="../../">홈</a></li>
+      <li><a href="../../?cat=all#projects">전체 프로젝트</a></li>
+      <li aria-current="page">계란이의 모험</li>
+    </ol></nav>
+    <header class="p-head" id="top">
+      <img class="p-icon" src="../../assets/icons/egggame.webp" width="72" height="72" alt="">
+      <div class="p-head-text">
+        <p class="p-kind">선택형 텍스트 어드벤처 · 게임 · 웹 서비스 · Android 앱</p>
+        <h1>계란이의 모험</h1>
+        <p class="p-summary">현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A · B · C 선택형 이야기 게임이에요.</p>
+        <p class="p-meta"><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span><span class="mono">v4.1.1</span><span>업데이트 <time datetime="2026-12-13">2026. 12. 13.</time></span></p>
+      </div>
+      <div class="p-actions">
+        <div class="p-actions-main">
+          <a class="btn btn-primary" href="https://eunyool10.github.io/Egggame/" target="_blank" rel="noopener">사이트 열기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          <a class="btn" href="../../egggame.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>개발 명세서 보기</a>
+          <a class="btn" href="https://github.com/EunYool10/Egggame" target="_blank" rel="noopener" aria-label="GitHub 저장소"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+          <a class="btn" href="#android-app"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK</a>
+        </div>
+        <div class="p-actions-sub">
+          <button type="button" class="btn btn-quiet fav-btn" data-action="fav" data-id="egggame" aria-pressed="false" aria-label="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg><span>즐겨찾기</span></button>
+          <button type="button" class="btn btn-quiet cmp-btn" data-action="compare" data-id="egggame" aria-pressed="false" aria-label="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span>비교하기</span></button>
+          <div class="share" role="group" aria-label="공유">
+    <button type="button" class="icon-btn" data-action="copy-link" data-url="https://eunyool10.github.io/DevelopmentSpecification/projects/egggame/" aria-label="링크 복사" title="링크 복사"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+    <a class="icon-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Feunyool10.github.io%2FDevelopmentSpecification%2Fprojects%2Fegggame%2F&amp;text=%EA%B3%84%EB%9E%80%EC%9D%B4%EC%9D%98%20%EB%AA%A8%ED%97%98%20%E2%80%94%20%ED%98%84%EB%8C%80%20%C2%B7%20%EA%B3%A0%EB%8C%80%20%C2%B7%20%EB%AF%B8%EB%9E%98%2C%20%EC%84%B8%20%EC%8B%9C%EB%8C%80%EC%9D%98%20%EA%B3%84%EB%9E%80%EC%9D%B4%EA%B0%80%20%EC%97%84%EB%A7%88%20%ED%92%88%EC%9D%84%20%EC%B0%BE%EC%95%84%20%EB%96%A0%EB%82%98%EB%8A%94%20A%20%C2%B7%20B%20%C2%B7%20C%20%EC%84%A0%ED%83%9D%ED%98%95%20%EC%9D%B4%EC%95%BC%EA%B8%B0%20%EA%B2%8C%EC%9E%84%EC%9D%B4%EC%97%90%EC%9A%94." target="_blank" rel="noopener" aria-label="X에 공유" title="X에 공유"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feunyool10.github.io%2FDevelopmentSpecification%2Fprojects%2Fegggame%2F" target="_blank" rel="noopener" aria-label="Facebook에 공유" title="Facebook에 공유"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <button type="button" class="icon-btn native-share" data-action="native-share" data-url="https://eunyool10.github.io/DevelopmentSpecification/projects/egggame/" data-title="계란이의 모험" data-text="현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A · B · C 선택형 이야기 게임이에요." aria-label="다른 앱으로 공유" title="다른 앱으로 공유" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+  </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="wrap p-layout">
+    <div class="p-main">
+      <figure class="p-hero-shot"><img src="../../assets/shots/egggame/pc.webp" width="1280" height="800" alt="PC로 연 첫 화면" fetchpriority="high"></figure>
+      
+
+      <section class="p-sec" id="overview" aria-labelledby="h-overview">
+        <h2 id="h-overview">개요</h2>
+        <p class="lead-text">현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 선택형 이야기 게임이에요. 상황을 읽고 A · B · C 가운데 하나를 고르면, 고른 길에 따라 다른 엔딩에 도착해요. 모험을 시작할 때마다 지나가는 장소와 선택지 순서, 길 위에서 생기는 일이 달라져요.</p>
+        <h3 class="sub-title">만든 목적</h3>
+        <p>짧은 선택이 쌓여 매번 다른 결말에 닿는 이야기를 PC와 휴대폰에서 똑같이 즐기게 하는 것.</p>
+        <ul class="p-stats"><li><span class="stat-value">3</span><span class="stat-label">이야기</span></li><li><span class="stat-value">49</span><span class="stat-label">엔딩</span></li><li><span class="stat-value">6</span><span class="stat-label">미니게임 종류</span></li><li><span class="stat-value">199</span><span class="stat-label">계란 스킨</span></li></ul>
+      </section>
+
+      <section class="p-sec" id="features" aria-labelledby="h-features">
+        <h2 id="h-features">주요 기능</h2>
+        <ol class="feature-list"><li>냉장고 대탈출(현대, 엔딩 22) · 구지봉의 일곱째 알(고대, 14) · 화성으로 간 마지막 계란(미래, 13)</li><li>온기 · 껍질 · 가방 · 친구 규칙으로 엔딩이 갈려요</li><li>타이밍 · 연타 · 균형 · 피하기 · 순서 기억 · 수수께끼 미니게임</li><li>엔딩 도감, 계란 옷장 199종, 지난 모험 20번</li><li>자동 저장, 한 걸음 되돌리기, Google 로그인으로 기기 간 이어 하기</li><li>홈 화면 설치, 오프라인 플레이, 글자 크기 · 속도 · 화면 · 소리 설정</li></ol>
+      </section>
+
+      <section class="p-sec" id="details" aria-labelledby="h-details">
+        <h2 id="h-details">상세 기능 설명</h2>
+        <div class="detail"><h3>게임 방법</h3><p>차가운 곳에서 시작해 둥지까지 20℃ 넘게 데워 오고 마지막 밤을 잘 버티면 진엔딩에 가까워져요. 떨어지거나 부딪혀 금이 세 개가 되면 &#39;와장창&#39; 엔딩이고, 한 모험에서 친구를 셋 이상 사귀면 마지막 밤에 숨은 엔딩이 열려요.</p></div><div class="detail"><h3>저장과 개인정보</h3><p>로그인한 계정에는 엔딩 도감, 플레이 기록, 이어하기, 입은 스킨만 저장하고 이름과 이메일은 저장하지 않아요.</p></div>
+      </section>
+
+      <section class="p-sec" id="lab" aria-labelledby="h-lab">
+        <h2 id="h-lab">체험실</h2>
+        <h3 class="sub-title">스크린샷 <span class="count">2</span></h3>
+    <ul class="gallery gallery-mixed"><li class=""><button type="button" class="shot" data-action="open-shot" data-index="0" aria-label="크게 보기: PC로 연 첫 화면"><img src="../../assets/shots/egggame/pc-sm.webp" width="640" height="400" loading="lazy" decoding="async" alt="PC로 연 첫 화면"></button><p class="shot-caption">PC로 연 첫 화면</p></li><li class="shot-mobile"><button type="button" class="shot" data-action="open-shot" data-index="1" aria-label="크게 보기: 휴대폰으로 연 첫 화면"><img src="../../assets/shots/egggame/mobile-sm.webp" width="240" height="519" loading="lazy" decoding="async" alt="휴대폰으로 연 첫 화면"></button><p class="shot-caption">휴대폰으로 연 첫 화면</p></li></ul>
+    <h3 class="sub-title">미리보기</h3>
+    <div class="preview" id="preview" data-src="https://eunyool10.github.io/Egggame/" data-size="pc">
+      <div class="preview-bar">
+        <div class="seg" role="group" aria-label="미리보기 크기">
+          <button type="button" data-action="preview-size" data-size="pc" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>PC</button>
+          <button type="button" data-action="preview-size" data-size="mobile" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>휴대폰</button>
+        </div>
+        <a class="btn btn-sm" href="https://eunyool10.github.io/Egggame/" target="_blank" rel="noopener">새 창에서 열기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-placeholder">
+          <img src="../../assets/shots/egggame/pc-sm.webp" alt="" loading="lazy" width="640" height="400">
+          <div class="preview-cta"><button type="button" class="btn btn-primary" data-action="load-preview"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg>미리보기 불러오기</button><p>실제 사이트를 이 화면 안에 띄워요. 로그인과 설치는 새 창에서 열어 쓸 수 있어요.</p></div>
+        </div>
+      </div>
+    </div>
+      </section>
+
+      <section class="p-sec" id="tech" aria-labelledby="h-tech">
+        <h2 id="h-tech">기술 스택 · 개발 환경</h2>
+        <p class="tag-row"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Firebase</span><span class="tag">PWA</span><span class="tag">GitHub Pages</span></p>
+        
+        <h3 class="sub-title">개발 환경</h3>
+        <ul class="plain-list"><li>프레임워크 없이 HTML · CSS · JavaScript로 만들고 GitHub Actions로 GitHub Pages에 배포해요</li><li>Google 로그인과 계정 저장은 Firebase를 써요</li></ul>
+        <h3 class="sub-title">지원 플랫폼</h3>
+        <p>웹 · Android</p>
+      </section>
+
+      <section class="p-sec" id="changelog" aria-labelledby="h-changelog">
+        <h2 id="h-changelog">업데이트 이력</h2>
+        <ol class="timeline"><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v4.1.1</span><time datetime="2026-12-13">2026. 12. 13.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>만든 사람들 화면을 길게 누르면 4배속</li></ul></div><div class="tl-group tl-fixed"><p class="tl-label">수정</p><ul><li>만든 사람들 맨 아래에 옛 버전 번호가 보이던 문제</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v4.1.0</span><time datetime="2026-11-29">2026. 11. 29.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>로그인하면 프로필 사진과 &#39;내 계정&#39; 창(저장 시각, 지금 저장, 로그아웃)</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>Google 로고 버튼, 팝업이 막히면 다시 열기, 앱 안 브라우저 안내</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v4.0.3</span><time datetime="2026-11-29">2026. 11. 29.</time></div>
+      <div class="tl-body"><div class="tl-group tl-fixed"><p class="tl-label">수정</p><ul><li>업데이트 직후 옛 스크립트가 섞여 시작 화면이 비던 문제</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v4.0.0</span><time datetime="2026-11-29">2026. 11. 29.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>GitHub Pages로 서비스 재개</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>그림책 스타일로 화면 전체 새 단장</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v3.8</span><time datetime="2026-10-25">2026. 10. 25.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>앱으로 설치, 오프라인 플레이, 새 소식, 지난 모험, 읽은 글 건너뛰기</li></ul></div></div>
+    </li></ol><p class="more-links"><a href="../../egggame.html#eg-history"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서의 전체 업데이트 기록</a><a class="" href="https://github.com/EunYool10/Egggame/releases" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub 릴리스</a></p>
+      </section>
+
+      <section class="p-sec" id="android-app" aria-labelledby="h-android">
+        <h2 id="h-android">Android 앱</h2>
+        <p class="muted">주소창 없이 사이트를 열어요. 사이트가 바뀌면 앱에서도 바로 바뀌어서 다시 받을 필요가 없어요.</p>
+        <ul class="apk-list"><li class="apk-row">
+    <img class="apk-icon" src="../../assets/icons/egggame.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name">계란이의 모험</p>
+      <p class="apk-type">웹 앱</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.0.1</dd></div>
+      <div><dt>파일 크기</dt><dd title="357,248 바이트">349 KB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-26">2026. 11. 26.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="../../apk/egggame.apk" download aria-label="APK 받기: 계란이의 모험 (349 KB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li></ul>
+        <details class="install-steps">
+    <summary>설치 방법</summary>
+    <ol><li>휴대폰에서 [APK 받기]를 눌러 파일을 내려받아요.</li><li>알림이나 다운로드 목록에서 받은 파일을 열어요.</li><li>처음이라면 휴대폰이 묻는 ‘출처를 알 수 없는 앱 설치’를 이 브라우저에 허용해요.</li><li>[설치]를 누르면 홈 화면에 앱이 생겨요.</li></ol>
+  </details>
+      </section>
+
+      <section class="p-sec" id="spec" aria-labelledby="h-spec">
+        <h2 id="h-spec">개발 명세서</h2>
+        <a class="spec-card" href="../../egggame.html">
+          <svg class="ico spec-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span class="spec-card-text"><strong>계란이의 모험 개발 명세서</strong><span>기능 · 화면 · 데이터 · 운영 방식까지 항목별로 정리한 명세서예요. 목차와 검색, 인쇄를 지원해요.</span><small>명세서 기준 v4.0.3</small></span>
+          <svg class="ico spec-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </section>
+    </div>
+
+    <aside class="p-aside" aria-labelledby="h-info">
+      <div class="info-box">
+        <h2 id="h-info">프로젝트 정보</h2>
+        <dl class="info-list"><div><dt>종류</dt><dd>선택형 텍스트 어드벤처</dd></div><div><dt>분류</dt><dd>게임 · 웹 서비스 · Android 앱</dd></div><div><dt>상태</dt><dd><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span></dd></div><div><dt>버전</dt><dd><span class="mono">v4.1.1</span></dd></div><div><dt>지원 플랫폼</dt><dd>웹 · Android</dd></div><div><dt>최근 업데이트</dt><dd><time datetime="2026-12-13">2026. 12. 13.</time></dd></div><div><dt>저장소 만든 날</dt><dd><time datetime="2026-10-12">2026. 10. 12.</time></dd></div><div><dt>명세서 등록</dt><dd><time datetime="2026-10-27">2026. 10. 27.</time></dd></div></dl>
+        <ul class="info-links">
+          <li><a class="" href="https://eunyool10.github.io/Egggame/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>사이트 열기</a></li>
+          
+          <li><a href="../../egggame.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>개발 명세서 보기</a></li>
+          <li><a class="" href="https://github.com/EunYool10/Egggame" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub 저장소</a></li>
+          <li><a href="../../apk/egggame.apk" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK · 349 KB</a></li>
+        </ul>
+      </div>
+      <nav class="toc" aria-label="개요">
+        <ul><li><a href="#overview" data-toc="overview">개요</a></li><li><a href="#features" data-toc="features">주요 기능</a></li><li><a href="#details" data-toc="details">상세 기능 설명</a></li><li><a href="#lab" data-toc="lab">체험실</a></li><li><a href="#tech" data-toc="tech">기술 스택 · 개발 환경</a></li><li><a href="#changelog" data-toc="changelog">업데이트 이력</a></li><li><a href="#android-app" data-toc="android-app">Android 앱</a></li><li><a href="#spec" data-toc="spec">개발 명세서</a></li></ul>
+      </nav>
+    </aside>
+  </div>
+
+  <nav class="wrap pager" aria-label="다음 프로젝트">
+    <a class="pager-link" href="../../projects/aihub/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span><small>이전 프로젝트</small>AI Hub</span></a>
+    <a class="pager-link pager-next" href="../../projects/logicmaze/"><span><small>다음 프로젝트</small>논리 미궁: 대우의 열쇠</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </nav>
+</main>
+<dialog class="lightbox" id="lightbox" aria-label="스크린샷">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-bar">
+      <p id="lightboxCaption"></p>
+      <span class="mono" id="lightboxCount"></span>
+      <button type="button" class="icon-btn" data-action="shot-prev" aria-label="이전 사진"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button type="button" class="icon-btn" data-action="shot-next" aria-label="다음 사진"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <button type="button" class="icon-btn" data-action="close-lightbox" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<div class="compare-tray" id="compareTray" hidden role="region" aria-label="비교할 프로젝트">
+  <div class="wrap tray-inner">
+    <p class="tray-title">비교할 프로젝트 <span class="mono">0/2</span></p>
+    <ul class="tray-list"></ul>
+    <div class="tray-actions">
+      <button type="button" class="btn btn-sm btn-quiet" data-action="compare-clear">비우기</button>
+      <a class="btn btn-sm btn-primary is-disabled" href="../../compare.html" aria-disabled="true" tabindex="-1">비교하기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</div></div>
+<div id="ftr"><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-sm" href="../../"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-text">Development Specification</span></a>
+      <p>은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오</p>
+    </div>
+    <nav class="footer-nav" aria-label="전체 프로젝트">
+      <h2>전체 프로젝트</h2>
+      <ul><li><a href="../../projects/golmokclaw/">골목 뽑기방</a></li><li><a href="../../projects/lastroom/">마지막 방 — 특수청소부의 기록</a></li><li><a href="../../projects/fruitarcade/">상큼 과일 아케이드 존</a></li><li><a href="../../projects/schoolfix/">SchoolFix AI</a></li><li><a href="../../projects/aihub/">AI Hub</a></li><li><a href="../../projects/egggame/">계란이의 모험</a></li><li><a href="../../projects/logicmaze/">논리 미궁: 대우의 열쇠</a></li><li><a href="../../projects/one-year-diary/">한 해 뒤의 나에게</a></li></ul>
+    </nav>
+    <nav class="footer-nav" aria-label="문의">
+      <h2>문의</h2>
+      <ul>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/issues" target="_blank" rel="noopener">잘못된 내용 · 열리지 않는 링크</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/security/advisories/new" target="_blank" rel="noopener">보안 문제 비공개 신고</a></li>
+        <li><a href="../../compare.html">프로젝트 비교</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><p>© 2026 은율 · Development Specification</p></div>
+</footer></div>
+<div id="chrome"><button class="to-top" type="button" data-action="to-top" aria-label="맨 위로" title="맨 위로"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script type="module" src="../../assets/js/app.js?v=d6fd7c456d"></script>
+</body>
+</html>

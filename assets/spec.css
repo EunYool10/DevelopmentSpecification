@@ -19,7 +19,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #121417;
     --surface: #1a1d21;
     --subtle: #20242a;
@@ -35,6 +35,22 @@
     color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #121417;
+  --surface: #1a1d21;
+  --subtle: #20242a;
+  --code-bg: #15181c;
+  --text: #e6e8eb;
+  --sub: #a8afb8;
+  --muted: #7c848e;
+  --line: #2b3038;
+  --line-strong: #3a414b;
+  --focus: #7ea6e8;
+  --shadow: none;
+  --page-accent: #c9ced6;
+  color-scheme: dark;
+}
+
 
 /* 페이지 대표색 (진행률 막대) */
 .page-schoolfix { --page-accent: #1a7f5a; }
@@ -56,23 +72,40 @@
 .tone-amber  { --accent: #8c6b00; --accent-rgb: 140, 107, 0; }
 .tone-indigo { --accent: #4f52c9; --accent-rgb: 79, 82, 201; }
 @media (prefers-color-scheme: dark) {
-  .page-schoolfix { --page-accent: #5bb894; }
-  .page-fruit     { --page-accent: #e0954f; }
-  .page-egg       { --page-accent: #d9a93f; }
-  .page-maze      { --page-accent: #9ea2ef; }
-  .page-hub       { --page-accent: #7ea6e8; }
-  .page-room      { --page-accent: #5cb4bc; }
-  .page-claw      { --page-accent: #ec7b83; }
-  .tone-amber  { --accent: #d9a93f; --accent-rgb: 217, 169, 63; }
-  .tone-indigo { --accent: #9ea2ef; --accent-rgb: 158, 162, 239; }
-  .tone-green  { --accent: #5bb894; --accent-rgb: 91, 184, 148; }
-  .tone-blue   { --accent: #7ea6e8; --accent-rgb: 126, 166, 232; }
-  .tone-violet { --accent: #a493e6; --accent-rgb: 164, 147, 230; }
-  .tone-cyan   { --accent: #5cb4bc; --accent-rgb: 92, 180, 188; }
-  .tone-orange { --accent: #e0954f; --accent-rgb: 224, 149, 79; }
-  .tone-pink   { --accent: #e07a9f; --accent-rgb: 224, 122, 159; }
-  .tone-lime   { --accent: #82b77c; --accent-rgb: 130, 183, 124; }
+  :root:not([data-theme]) .page-schoolfix { --page-accent: #5bb894; }
+  :root:not([data-theme]) .page-fruit { --page-accent: #e0954f; }
+  :root:not([data-theme]) .page-egg { --page-accent: #d9a93f; }
+  :root:not([data-theme]) .page-maze { --page-accent: #9ea2ef; }
+  :root:not([data-theme]) .page-hub { --page-accent: #7ea6e8; }
+  :root:not([data-theme]) .page-room { --page-accent: #5cb4bc; }
+  :root:not([data-theme]) .page-claw { --page-accent: #ec7b83; }
+  :root:not([data-theme]) .tone-amber { --accent: #d9a93f; --accent-rgb: 217, 169, 63; }
+  :root:not([data-theme]) .tone-indigo { --accent: #9ea2ef; --accent-rgb: 158, 162, 239; }
+  :root:not([data-theme]) .tone-green { --accent: #5bb894; --accent-rgb: 91, 184, 148; }
+  :root:not([data-theme]) .tone-blue { --accent: #7ea6e8; --accent-rgb: 126, 166, 232; }
+  :root:not([data-theme]) .tone-violet { --accent: #a493e6; --accent-rgb: 164, 147, 230; }
+  :root:not([data-theme]) .tone-cyan { --accent: #5cb4bc; --accent-rgb: 92, 180, 188; }
+  :root:not([data-theme]) .tone-orange { --accent: #e0954f; --accent-rgb: 224, 149, 79; }
+  :root:not([data-theme]) .tone-pink { --accent: #e07a9f; --accent-rgb: 224, 122, 159; }
+  :root:not([data-theme]) .tone-lime { --accent: #82b77c; --accent-rgb: 130, 183, 124; }
 }
+:root[data-theme="dark"] .page-schoolfix { --page-accent: #5bb894; }
+:root[data-theme="dark"] .page-fruit { --page-accent: #e0954f; }
+:root[data-theme="dark"] .page-egg { --page-accent: #d9a93f; }
+:root[data-theme="dark"] .page-maze { --page-accent: #9ea2ef; }
+:root[data-theme="dark"] .page-hub { --page-accent: #7ea6e8; }
+:root[data-theme="dark"] .page-room { --page-accent: #5cb4bc; }
+:root[data-theme="dark"] .page-claw { --page-accent: #ec7b83; }
+:root[data-theme="dark"] .tone-amber { --accent: #d9a93f; --accent-rgb: 217, 169, 63; }
+:root[data-theme="dark"] .tone-indigo { --accent: #9ea2ef; --accent-rgb: 158, 162, 239; }
+:root[data-theme="dark"] .tone-green { --accent: #5bb894; --accent-rgb: 91, 184, 148; }
+:root[data-theme="dark"] .tone-blue { --accent: #7ea6e8; --accent-rgb: 126, 166, 232; }
+:root[data-theme="dark"] .tone-violet { --accent: #a493e6; --accent-rgb: 164, 147, 230; }
+:root[data-theme="dark"] .tone-cyan { --accent: #5cb4bc; --accent-rgb: 92, 180, 188; }
+:root[data-theme="dark"] .tone-orange { --accent: #e0954f; --accent-rgb: 224, 149, 79; }
+:root[data-theme="dark"] .tone-pink { --accent: #e07a9f; --accent-rgb: 224, 122, 159; }
+:root[data-theme="dark"] .tone-lime { --accent: #82b77c; --accent-rgb: 130, 183, 124; }
+
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -573,15 +606,24 @@ pre {
 .badge-violet { color: #6e56cf; background: rgba(110,86,207,.1); }
 .badge-cyan   { color: #0e7c86; background: rgba(14,124,134,.1); }
 @media (prefers-color-scheme: dark) {
-  .badge-red    { color: #f19a92; background: rgba(241,154,146,.12); }
-  .badge-orange { color: #f0ad7a; background: rgba(240,173,122,.12); }
-  .badge-amber  { color: #e3c06a; background: rgba(227,192,106,.12); }
-  .badge-slate  { color: #b3bcc8; background: rgba(179,188,200,.12); }
-  .badge-green  { color: #5bb894; background: rgba(91,184,148,.12); }
-  .badge-blue   { color: #7ea6e8; background: rgba(126,166,232,.12); }
-  .badge-violet { color: #a493e6; background: rgba(164,147,230,.12); }
-  .badge-cyan   { color: #5cb4bc; background: rgba(92,180,188,.12); }
+  :root:not([data-theme]) .badge-red { color: #f19a92; background: rgba(241,154,146,.12); }
+  :root:not([data-theme]) .badge-orange { color: #f0ad7a; background: rgba(240,173,122,.12); }
+  :root:not([data-theme]) .badge-amber { color: #e3c06a; background: rgba(227,192,106,.12); }
+  :root:not([data-theme]) .badge-slate { color: #b3bcc8; background: rgba(179,188,200,.12); }
+  :root:not([data-theme]) .badge-green { color: #5bb894; background: rgba(91,184,148,.12); }
+  :root:not([data-theme]) .badge-blue { color: #7ea6e8; background: rgba(126,166,232,.12); }
+  :root:not([data-theme]) .badge-violet { color: #a493e6; background: rgba(164,147,230,.12); }
+  :root:not([data-theme]) .badge-cyan { color: #5cb4bc; background: rgba(92,180,188,.12); }
 }
+:root[data-theme="dark"] .badge-red { color: #f19a92; background: rgba(241,154,146,.12); }
+:root[data-theme="dark"] .badge-orange { color: #f0ad7a; background: rgba(240,173,122,.12); }
+:root[data-theme="dark"] .badge-amber { color: #e3c06a; background: rgba(227,192,106,.12); }
+:root[data-theme="dark"] .badge-slate { color: #b3bcc8; background: rgba(179,188,200,.12); }
+:root[data-theme="dark"] .badge-green { color: #5bb894; background: rgba(91,184,148,.12); }
+:root[data-theme="dark"] .badge-blue { color: #7ea6e8; background: rgba(126,166,232,.12); }
+:root[data-theme="dark"] .badge-violet { color: #a493e6; background: rgba(164,147,230,.12); }
+:root[data-theme="dark"] .badge-cyan { color: #5cb4bc; background: rgba(92,180,188,.12); }
+
 
 /* ── NOTE ── */
 .note {
@@ -880,7 +922,7 @@ footer {
 
 /* ── PRINT ── */
 @media print {
-  :root { --bg: #fff; --surface: #fff; --subtle: #f3f4f6; --code-bg: #f6f8fa; --text: #111; --sub: #333; --muted: #555; --line: #d1d5db; --shadow: none; color-scheme: light; }
+  :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --subtle: #f3f4f6; --code-bg: #f6f8fa; --text: #111; --sub: #333; --muted: #555; --line: #d1d5db; --shadow: none; color-scheme: light; }
   @page { margin: 14mm; }
   html { scroll-behavior: auto; }
   body { background: #fff; line-height: 1.55; }
@@ -895,3 +937,11 @@ footer {
   .card.is-target { animation: none; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* ── 사이트와 잇는 부분 (프로젝트 소개 · 다크 모드 · 영어 안내) ── */
+.theme-btn .ico-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .ico-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .ico-moon { display: none; }
+.lang-note { max-width: var(--page-w); margin: 0 auto; padding: 10px 24px; font-size: 14px; color: var(--sub); }
+.lang-note a { color: var(--text); font-weight: 700; }
+@media print { .lang-note, .theme-btn { display: none !important; } }

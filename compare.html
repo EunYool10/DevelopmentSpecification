@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 비교 | Development Specification</title>
+<meta name="description" content="두 프로젝트를 골라 기능, 기술 스택, 지원 플랫폼을 나란히 봐요.">
+<link rel="canonical" href="https://eunyool10.github.io/DevelopmentSpecification/compare.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Development Specification">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="프로젝트 비교 | Development Specification">
+<meta property="og:description" content="두 프로젝트를 골라 기능, 기술 스택, 지원 플랫폼을 나란히 봐요.">
+<meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/compare.html">
+<meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Development Specification — 프로젝트 비교">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="프로젝트 비교 | Development Specification">
+<meta name="twitter:description" content="두 프로젝트를 골라 기능, 기술 스택, 지원 플랫폼을 나란히 봐요.">
+<meta name="twitter:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/home.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./assets/site.css?v=d6fd7c456d">
+<link rel="preload" href="data/projects.json?v=d6fd7c456d" as="fetch" crossorigin>
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('devspec:lang')||'null');if(l==='en'){d.lang='en';d.classList.add('lang-pending')}}catch(e){}})();</script>
+<script type="importmap">{"imports":{"./assets/js/view.js":"./assets/js/view.js?v=d6fd7c456d","./assets/js/i18n.js":"./assets/js/i18n.js?v=d6fd7c456d"}}</script>
+</head>
+<body data-page="compare" data-root="" data-build="d6fd7c456d">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div id="hdr"><header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Development Specification — 홈">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <span class="brand-text">Development<span class="brand-break"> </span>Specification</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+      <ul><li><a href="./" data-nav="home">홈</a></li><li><a href="./?cat=all#projects" data-nav="all" data-cat="all">전체 프로젝트</a></li><li><a href="./?cat=game#projects" data-nav="game" data-cat="game">게임</a></li><li><a href="./?cat=web#projects" data-nav="web" data-cat="web">웹 서비스</a></li><li><a href="./?cat=ai#projects" data-nav="ai" data-cat="ai">AI 프로젝트</a></li><li><a href="./#android" data-nav="android">Android 앱</a></li><li><a href="./#about" data-nav="about">소개</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" type="button" data-action="toggle-lang" aria-label="Switch to English" title="Switch to English"><span>EN</span></button>
+      <button class="icon-btn theme-btn" type="button" data-action="toggle-theme" aria-label="어두운 화면으로" data-label-dark="어두운 화면으로" data-label-light="밝은 화면으로"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="mainNav" aria-label="메뉴" data-label-open="메뉴" data-label-close="메뉴 닫기"><svg class="ico i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</header></div>
+<div id="page"><main id="main" class="compare-page" tabindex="-1">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="breadcrumb"><ol>
+      <li><a href="./">홈</a></li>
+      <li aria-current="page">프로젝트 비교</li>
+    </ol></nav>
+    <div class="section-head page-head" id="top">
+      <h1>프로젝트 비교</h1>
+      <p>두 프로젝트를 골라 기능, 기술 스택, 지원 플랫폼을 나란히 봐요.</p>
+    </div>
+    <form class="compare-pick" onsubmit="return false">
+      <label><span>첫 번째 프로젝트</span><select id="cmpA" name="a"><option value="golmokclaw" selected>골목 뽑기방</option><option value="lastroom">마지막 방 — 특수청소부의 기록</option><option value="fruitarcade">상큼 과일 아케이드 존</option><option value="schoolfix">SchoolFix AI</option><option value="aihub">AI Hub</option><option value="egggame">계란이의 모험</option><option value="logicmaze">논리 미궁: 대우의 열쇠</option><option value="one-year-diary">한 해 뒤의 나에게</option></select></label>
+      <button type="button" class="icon-btn" data-action="compare-swap" aria-label="좌우 바꾸기" title="좌우 바꾸기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      <label><span>두 번째 프로젝트</span><select id="cmpB" name="b"><option value="golmokclaw">골목 뽑기방</option><option value="lastroom" selected>마지막 방 — 특수청소부의 기록</option><option value="fruitarcade">상큼 과일 아케이드 존</option><option value="schoolfix">SchoolFix AI</option><option value="aihub">AI Hub</option><option value="egggame">계란이의 모험</option><option value="logicmaze">논리 미궁: 대우의 열쇠</option><option value="one-year-diary">한 해 뒤의 나에게</option></select></label>
+    </form>
+    <div id="compareResult" aria-live="polite"><div class="table-scroll"><table class="compare-table">
+    <colgroup><col class="col-label"><col><col></colgroup>
+    <thead><tr><td></td><th scope="col"><a class="cmp-head" href="projects/golmokclaw/"><img src="assets/icons/golmokclaw.webp" width="40" height="40" alt=""><span><strong>골목 뽑기방</strong><small>프로젝트 보기</small></span></a></th><th scope="col"><a class="cmp-head" href="projects/lastroom/"><img src="assets/icons/lastroom.webp" width="40" height="40" alt=""><span><strong>마지막 방 — 특수청소부의 기록</strong><small>프로젝트 보기</small></span></a></th></tr></thead>
+    <tbody>
+      <tr class=""><th scope="row">종류</th><td>1인칭 3D 인형뽑기 게임</td><td>1인칭 3D 추리 게임</td></tr>
+      <tr class=""><th scope="row">분류</th><td>게임 · Android 앱</td><td>게임 · Android 앱</td></tr>
+      <tr class=""><th scope="row">상태</th><td><span class="status status-released"><span class="status-dot" aria-hidden="true"></span>배포 중</span></td><td><span class="status status-released"><span class="status-dot" aria-hidden="true"></span>배포 중</span></td></tr>
+      <tr class=""><th scope="row">버전</th><td><span class="mono">v1.24.1</span></td><td><span class="mono">v1.5.2</span></td></tr>
+      <tr class=""><th scope="row">최근 업데이트</th><td>2026. 12. 23.</td><td>2026. 12. 13.</td></tr>
+      <tr class=""><th scope="row">저장소 만든 날</th><td>2026. 11. 29.</td><td>2026. 11. 2.</td></tr>
+      <tr class=""><th scope="row">지원 플랫폼</th><td><ul class="platform-checks"><li class="no"><span>웹</span><span>—</span></li><li class="yes"><span>Android</span><span>지원</span></li><li class="yes"><span>Windows</span><span>지원</span></li><li class="no"><span>Mac</span><span>—</span></li></ul></td><td><ul class="platform-checks"><li class="yes"><span>웹</span><span>지원</span></li><li class="yes"><span>Android</span><span>지원</span></li><li class="yes"><span>Windows</span><span>지원</span></li><li class="yes"><span>Mac</span><span>지원</span></li></ul><p class="muted small">Windows 정식 · Android · Mac · 웹은 테스트 베타</p></td></tr>
+      <tr class=""><th scope="row">기술 스택</th><td><p class="tag-row"><span class="tag tag-shared">Godot 4.7</span><span class="tag tag-shared">GDScript</span><span class="tag">Node.js</span><span class="tag">WebSocket</span><span class="tag">Render</span></p></td><td><p class="tag-row"><span class="tag tag-shared">Godot 4.7</span><span class="tag tag-shared">GDScript</span></p></td></tr>
+      <tr class=""><th scope="row">주요 기능</th><td><ul class="plain-list"><li>1번 골목 친구들 · 2번 계란이 · 3번 에그 302종 · 4번 바다 친구들 · 5번 2층 한정 기계와 캡슐 뽑기</li><li>도감 8종이면 STAFF 문, 15종이면 지하 창고, 25종이면 2층 · 3층 · 3.5층이 열려요</li><li>코인은 20초마다 1개씩 15개까지 모이고, 오늘의 기계와 행운 램프가 있어요</li><li>2층 쉼터 · 놀이방 · 골목 네컷 · 경품 교환소 · 펀치와 박자 맞추기</li><li>3층 상황실에서 CCTV · 냉난방 · 날씨 12가지 · 비상 방송 · 무전기를 다뤄요</li><li>골목 포장마차 · 슈퍼 · 세탁소와 큰길의 빵집 · 화원 · 모퉁이 국수, 문화회관 공연</li><li>같이 놀기 방에서 채팅 · 음성 · 같은 날씨를 함께 봐요</li></ul></td><td><ul class="plain-list"><li>1장 고시원 307호부터 5장 아파트 9층까지 다섯 장의 이야기</li><li>현장 정리: 손전등과 도구로 얼룩을 닦고, 물건마다 돌려줄지 버릴지 정해요</li><li>유품 조사: 휴대폰 잠금 · 숫자 자물쇠 · 이중 바닥 · UV 라이트로만 보이는 흔적</li><li>사건 재구성: 단서를 보드에 맞추고 편지를 전할지 태울지 골라요</li><li>자동 저장 이어 하기, 기록 보관소, 백업 코드</li><li>키 바꾸기, 글자 크기 · 자막 · 밝기 · 시야 · 깜빡임 줄이기 설정</li></ul></td></tr>
+      <tr class=""><th scope="row">숫자로 보기</th><td><ul class="mini-stats"><li><strong>5</strong> 뽑기 기계</li><li><strong>302</strong> 에그 종류</li><li><strong>5</strong> 층 (지하~3.5층)</li><li><strong>41</strong> GitHub 릴리스</li></ul></td><td><ul class="mini-stats"><li><strong>5</strong> 이야기(장)</li><li><strong>110</strong> 현장 물건</li><li><strong>60</strong> 단서</li><li><strong>10</strong> 결말</li></ul></td></tr>
+      <tr class=""><th scope="row">Android 앱</th><td>게임 설치 · 61.4 MB</td><td>게임 설치 · 62.2 MB</td></tr>
+      <tr class=""><th scope="row">바로가기</th><td><p class="link-col"><a class="" href="https://eunyool10.github.io/GolmokClaw/" target="_blank" rel="noopener">내려받기 페이지<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><a href="golmokclaw.html">개발 명세서 보기</a><a class="" href="https://github.com/EunYool10/GolmokClaw" target="_blank" rel="noopener">GitHub<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></p></td><td><p class="link-col"><a class="" href="https://eunyool10.github.io/LastRoom/" target="_blank" rel="noopener">내려받기 페이지<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><a href="lastroom.html">개발 명세서 보기</a><a class="" href="https://github.com/EunYool10/LastRoom" target="_blank" rel="noopener">GitHub<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></p></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small compare-legend"><span class="tag tag-shared">공통</span> 기술 스택</p></div>
+  </div>
+</main></div>
+<div id="ftr"><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-sm" href="./"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-text">Development Specification</span></a>
+      <p>은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오</p>
+    </div>
+    <nav class="footer-nav" aria-label="전체 프로젝트">
+      <h2>전체 프로젝트</h2>
+      <ul><li><a href="projects/golmokclaw/">골목 뽑기방</a></li><li><a href="projects/lastroom/">마지막 방 — 특수청소부의 기록</a></li><li><a href="projects/fruitarcade/">상큼 과일 아케이드 존</a></li><li><a href="projects/schoolfix/">SchoolFix AI</a></li><li><a href="projects/aihub/">AI Hub</a></li><li><a href="projects/egggame/">계란이의 모험</a></li><li><a href="projects/logicmaze/">논리 미궁: 대우의 열쇠</a></li><li><a href="projects/one-year-diary/">한 해 뒤의 나에게</a></li></ul>
+    </nav>
+    <nav class="footer-nav" aria-label="문의">
+      <h2>문의</h2>
+      <ul>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/issues" target="_blank" rel="noopener">잘못된 내용 · 열리지 않는 링크</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/security/advisories/new" target="_blank" rel="noopener">보안 문제 비공개 신고</a></li>
+        <li><a href="compare.html">프로젝트 비교</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><p>© 2026 은율 · Development Specification</p></div>
+</footer></div>
+<div id="chrome"><button class="to-top" type="button" data-action="to-top" aria-label="맨 위로" title="맨 위로"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script type="module" src="./assets/js/app.js?v=d6fd7c456d"></script>
+</body>
+</html>

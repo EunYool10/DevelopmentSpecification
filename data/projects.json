@@ -501,7 +501,7 @@
         "ko": "학생이 부담 없이 학교의 위험한 곳을 알리고, 학교가 고치는 과정을 투명하게 보여 주는 것.",
         "en": "To make it easy for students to flag hazards and to make the repair process transparent."
       },
-      "categories": ["web", "ai", "android"],
+      "categories": ["ai", "web", "android"],
       "status": "live",
       "version": null,
       "startedAt": "2026-09-19",
@@ -649,7 +649,7 @@
         "ko": "도구 이름을 몰라도 '그림', 'PPT', '무료 번역'처럼 하고 싶은 일로 알맞은 AI 도구를 찾게 하는 것.",
         "en": "To let people find the right AI tool by describing the task, without knowing any tool names."
       },
-      "categories": ["web", "ai", "android"],
+      "categories": ["ai", "web", "android"],
       "status": "live",
       "version": null,
       "startedAt": "2026-08-23",

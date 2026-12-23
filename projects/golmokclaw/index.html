@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>골목 뽑기방 — 1인칭 3D 인형뽑기 게임 | Development Specification</title>
+<meta name="description" content="늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 인형을 뽑고, 모은 인형으로 잠긴 층을 하나씩 여는 3D 게임이에요.">
+<link rel="canonical" href="https://eunyool10.github.io/DevelopmentSpecification/projects/golmokclaw/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Development Specification">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="골목 뽑기방 — 1인칭 3D 인형뽑기 게임 | Development Specification">
+<meta property="og:description" content="늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 인형을 뽑고, 모은 인형으로 잠긴 층을 하나씩 여는 3D 게임이에요.">
+<meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/projects/golmokclaw/">
+<meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/golmokclaw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="골목 뽑기방 — 1인칭 3D 인형뽑기 게임">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="골목 뽑기방 — 1인칭 3D 인형뽑기 게임 | Development Specification">
+<meta name="twitter:description" content="늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 인형을 뽑고, 모은 인형으로 잠긴 층을 하나씩 여는 3D 게임이에요.">
+<meta name="twitter:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/golmokclaw.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/site.css?v=d6fd7c456d">
+<link rel="preload" href="../../data/projects.json?v=d6fd7c456d" as="fetch" crossorigin>
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('devspec:lang')||'null');if(l==='en'){d.lang='en';d.classList.add('lang-pending')}}catch(e){}})();</script>
+<script type="importmap">{"imports":{"../../assets/js/view.js":"../../assets/js/view.js?v=d6fd7c456d","../../assets/js/i18n.js":"../../assets/js/i18n.js?v=d6fd7c456d"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"골목 뽑기방","alternateName":"Golmok Claw","description":"늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 인형을 뽑고, 모은 인형으로 잠긴 층을 하나씩 여는 3D 게임이에요.","url":"https://eunyool10.github.io/GolmokClaw/","applicationCategory":"GameApplication","operatingSystem":"Windows, Android","softwareVersion":"1.24.1","dateModified":"2026-12-23","image":"https://eunyool10.github.io/DevelopmentSpecification/assets/shots/golmokclaw/front.webp","author":{"@type":"Person","name":"은율"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head>
+<body data-page="project" data-root="../../" data-build="d6fd7c456d" data-project="golmokclaw">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div id="hdr"><header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="Development Specification — 홈">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <span class="brand-text">Development<span class="brand-break"> </span>Specification</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+      <ul><li><a href="../../" data-nav="home">홈</a></li><li><a href="../../?cat=all#projects" data-nav="all" data-cat="all">전체 프로젝트</a></li><li><a href="../../?cat=game#projects" data-nav="game" data-cat="game">게임</a></li><li><a href="../../?cat=web#projects" data-nav="web" data-cat="web">웹 서비스</a></li><li><a href="../../?cat=ai#projects" data-nav="ai" data-cat="ai">AI 프로젝트</a></li><li><a href="../../#android" data-nav="android">Android 앱</a></li><li><a href="../../#about" data-nav="about">소개</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" type="button" data-action="toggle-lang" aria-label="Switch to English" title="Switch to English"><span>EN</span></button>
+      <button class="icon-btn theme-btn" type="button" data-action="toggle-theme" aria-label="어두운 화면으로" data-label-dark="어두운 화면으로" data-label-light="밝은 화면으로"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="mainNav" aria-label="메뉴" data-label-open="메뉴" data-label-close="메뉴 닫기"><svg class="ico i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</header></div>
+<div id="page"><main id="main" class="project-page" tabindex="-1">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="breadcrumb"><ol>
+      <li><a href="../../">홈</a></li>
+      <li><a href="../../?cat=all#projects">전체 프로젝트</a></li>
+      <li aria-current="page">골목 뽑기방</li>
+    </ol></nav>
+    <header class="p-head" id="top">
+      <img class="p-icon" src="../../assets/icons/golmokclaw.webp" width="72" height="72" alt="">
+      <div class="p-head-text">
+        <p class="p-kind">1인칭 3D 인형뽑기 게임 · 게임 · Android 앱</p>
+        <h1>골목 뽑기방</h1>
+        <p class="p-summary">늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 인형을 뽑고, 모은 인형으로 잠긴 층을 하나씩 여는 3D 게임이에요.</p>
+        <p class="p-meta"><span class="status status-released"><span class="status-dot" aria-hidden="true"></span>배포 중</span><span class="mono">v1.24.1</span><span>업데이트 <time datetime="2026-12-23">2026. 12. 23.</time></span></p>
+      </div>
+      <div class="p-actions">
+        <div class="p-actions-main">
+          <a class="btn btn-primary" href="https://eunyool10.github.io/GolmokClaw/" target="_blank" rel="noopener">내려받기 페이지<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          <a class="btn" href="../../golmokclaw.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>개발 명세서 보기</a>
+          <a class="btn" href="https://github.com/EunYool10/GolmokClaw" target="_blank" rel="noopener" aria-label="GitHub 저장소"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+          <a class="btn" href="#android-app"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK</a>
+        </div>
+        <div class="p-actions-sub">
+          <button type="button" class="btn btn-quiet fav-btn" data-action="fav" data-id="golmokclaw" aria-pressed="false" aria-label="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg><span>즐겨찾기</span></button>
+          <button type="button" class="btn btn-quiet cmp-btn" data-action="compare" data-id="golmokclaw" aria-pressed="false" aria-label="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span>비교하기</span></button>
+          <div class="share" role="group" aria-label="공유">
+    <button type="button" class="icon-btn" data-action="copy-link" data-url="https://eunyool10.github.io/DevelopmentSpecification/projects/golmokclaw/" aria-label="링크 복사" title="링크 복사"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+    <a class="icon-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Feunyool10.github.io%2FDevelopmentSpecification%2Fprojects%2Fgolmokclaw%2F&amp;text=%EA%B3%A8%EB%AA%A9%20%EB%BD%91%EA%B8%B0%EB%B0%A9%20%E2%80%94%20%EB%8A%A6%EC%9D%80%20%EB%B0%A4%20%EA%B3%A8%EB%AA%A9%EC%9D%98%20%EC%9D%B8%ED%98%95%EB%BD%91%EA%B8%B0%20%EA%B0%80%EA%B2%8C%EB%A5%BC%20%EA%B1%B8%EC%96%B4%20%EB%8B%A4%EB%8B%88%EB%A9%B0%20%EC%9D%B8%ED%98%95%EC%9D%84%20%EB%BD%91%EA%B3%A0%2C%20%EB%AA%A8%EC%9D%80%20%EC%9D%B8%ED%98%95%EC%9C%BC%EB%A1%9C%20%EC%9E%A0%EA%B8%B4%20%EC%B8%B5%EC%9D%84%20%ED%95%98%EB%82%98%EC%94%A9%20%EC%97%AC%EB%8A%94%203D%20%EA%B2%8C%EC%9E%84%EC%9D%B4%EC%97%90%EC%9A%94." target="_blank" rel="noopener" aria-label="X에 공유" title="X에 공유"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feunyool10.github.io%2FDevelopmentSpecification%2Fprojects%2Fgolmokclaw%2F" target="_blank" rel="noopener" aria-label="Facebook에 공유" title="Facebook에 공유"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <button type="button" class="icon-btn native-share" data-action="native-share" data-url="https://eunyool10.github.io/DevelopmentSpecification/projects/golmokclaw/" data-title="골목 뽑기방" data-text="늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 인형을 뽑고, 모은 인형으로 잠긴 층을 하나씩 여는 3D 게임이에요." aria-label="다른 앱으로 공유" title="다른 앱으로 공유" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+  </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="wrap p-layout">
+    <div class="p-main">
+      <figure class="p-hero-shot"><img src="../../assets/shots/golmokclaw/front.webp" width="1280" height="720" alt="눈 내리는 밤, 간판에 불이 켜진 골목 뽑기방 입구" fetchpriority="high"></figure>
+      
+
+      <section class="p-sec" id="overview" aria-labelledby="h-overview">
+        <h2 id="h-overview">개요</h2>
+        <p class="lead-text">늦은 밤 골목의 작은 인형뽑기 가게를 1인칭으로 걸어 다니는 게임이에요. 다섯 대의 뽑기 기계에서 인형을 뽑고, 도감이 늘면 STAFF 문 너머 지하 창고와 2층 놀이방, 3층 상황실, 3.5층 회의실이 차례로 열려요. 가게 문을 나서면 포장마차와 슈퍼가 있는 골목, 차가 다니는 큰길과 골목 문화회관까지 이어져요.</p>
+        <h3 class="sub-title">만든 목적</h3>
+        <p>인형뽑기 가게 한 곳을 실제로 걸어 다니는 공간으로 만들고, 뽑은 인형이 다음 공간을 여는 열쇠가 되게 하는 것.</p>
+        <ul class="p-stats"><li><span class="stat-value">5</span><span class="stat-label">뽑기 기계</span></li><li><span class="stat-value">302</span><span class="stat-label">에그 종류</span></li><li><span class="stat-value">5</span><span class="stat-label">층 (지하~3.5층)</span></li><li><span class="stat-value">41</span><span class="stat-label">GitHub 릴리스</span></li></ul>
+      </section>
+
+      <section class="p-sec" id="features" aria-labelledby="h-features">
+        <h2 id="h-features">주요 기능</h2>
+        <ol class="feature-list"><li>1번 골목 친구들 · 2번 계란이 · 3번 에그 302종 · 4번 바다 친구들 · 5번 2층 한정 기계와 캡슐 뽑기</li><li>도감 8종이면 STAFF 문, 15종이면 지하 창고, 25종이면 2층 · 3층 · 3.5층이 열려요</li><li>코인은 20초마다 1개씩 15개까지 모이고, 오늘의 기계와 행운 램프가 있어요</li><li>2층 쉼터 · 놀이방 · 골목 네컷 · 경품 교환소 · 펀치와 박자 맞추기</li><li>3층 상황실에서 CCTV · 냉난방 · 날씨 12가지 · 비상 방송 · 무전기를 다뤄요</li><li>골목 포장마차 · 슈퍼 · 세탁소와 큰길의 빵집 · 화원 · 모퉁이 국수, 문화회관 공연</li><li>같이 놀기 방에서 채팅 · 음성 · 같은 날씨를 함께 봐요</li></ol>
+      </section>
+
+      <section class="p-sec" id="details" aria-labelledby="h-details">
+        <h2 id="h-details">상세 기능 설명</h2>
+        <div class="detail"><h3>층별 구성</h3><p>처음에는 1층 가게와 골목만 열려 있어요. 지하 창고(도감 15종, 안쪽 문은 40종), 2층 한정 기계와 쉼터 · 놀이방, 3층 상황실과 서버실, 3.5층 회의실 · 프로젝트실이 도감 수에 따라 열리고, 열린 층은 1층 안쪽 엘리베이터로 오가요.</p></div><div class="detail"><h3>잘 뽑는 규칙</h3><p>날마다 기계 하나는 집게 힘이 조금 세고 문 옆 칠판에 적혀 있어요. 한 기계에서 다섯 번 연속으로 놓치면 행운 램프가 다 켜지고 다음 판은 집게 힘이 세져요. 연습 모드에서는 코인 없이 집게를 연습해요.</p></div><div class="detail"><h3>설치와 업데이트</h3><p>Windows 설치 프로그램, 설치 없이 쓰는 압축 파일, 안드로이드 APK로 받아요. 새 버전이 나오면 메뉴의 &#39;새 버전 받기&#39;로 게임 안에서 바로 바꿔요.</p></div>
+      </section>
+
+      <section class="p-sec" id="lab" aria-labelledby="h-lab">
+        <h2 id="h-lab">체험실</h2>
+        <h3 class="sub-title">스크린샷 <span class="count">6</span></h3>
+    <ul class="gallery"><li class=""><button type="button" class="shot" data-action="open-shot" data-index="0" aria-label="크게 보기: 눈 내리는 밤, 간판에 불이 켜진 골목 뽑기방 입구"><img src="../../assets/shots/golmokclaw/front-sm.webp" width="640" height="360" loading="lazy" decoding="async" alt="눈 내리는 밤, 간판에 불이 켜진 골목 뽑기방 입구"></button><p class="shot-caption">눈 내리는 밤, 간판에 불이 켜진 골목 뽑기방 입구</p></li><li class=""><button type="button" class="shot" data-action="open-shot" data-index="1" aria-label="크게 보기: 가게 안. 빨간 인형뽑기, 노란 계란이, 보라색 에그 뽑기 기계가 나란히 서 있어요"><img src="../../assets/shots/golmokclaw/shop-sm.webp" width="640" height="360" loading="lazy" decoding="async" alt="가게 안. 빨간 인형뽑기, 노란 계란이, 보라색 에그 뽑기 기계가 나란히 서 있어요"></button><p class="shot-caption">가게 안. 빨간 인형뽑기, 노란 계란이, 보라색 에그 뽑기 기계가 나란히 서 있어요</p></li><li class=""><button type="button" class="shot" data-action="open-shot" data-index="2" aria-label="크게 보기: 빨간 1번 기계 앞. 유리 안에 인형이 쌓여 있고 아래에 조이스틱과 버튼이 있어요"><img src="../../assets/shots/golmokclaw/claw-sm.webp" width="640" height="360" loading="lazy" decoding="async" alt="빨간 1번 기계 앞. 유리 안에 인형이 쌓여 있고 아래에 조이스틱과 버튼이 있어요"></button><p class="shot-caption">빨간 1번 기계 앞. 유리 안에 인형이 쌓여 있고 아래에 조이스틱과 버튼이 있어요</p></li><li class=""><button type="button" class="shot" data-action="open-shot" data-index="3" aria-label="크게 보기: 2층 놀이방의 골목 네컷 부스와 경품 교환 카운터"><img src="../../assets/shots/golmokclaw/prize-sm.webp" width="640" height="360" loading="lazy" decoding="async" alt="2층 놀이방의 골목 네컷 부스와 경품 교환 카운터"></button><p class="shot-caption">2층 놀이방의 골목 네컷 부스와 경품 교환 카운터</p></li><li class=""><button type="button" class="shot" data-action="open-shot" data-index="4" aria-label="크게 보기: 3층 상황실. 휘어진 CCTV 영상 벽 앞에 책상 줄이 있어요"><img src="../../assets/shots/golmokclaw/f3-sm.webp" width="640" height="360" loading="lazy" decoding="async" alt="3층 상황실. 휘어진 CCTV 영상 벽 앞에 책상 줄이 있어요"></button><p class="shot-caption">3층 상황실. 휘어진 CCTV 영상 벽 앞에 책상 줄이 있어요</p></li><li class=""><button type="button" class="shot" data-action="open-shot" data-index="5" aria-label="크게 보기: 해 질 녘의 골목. 포장마차와 문화회관 간판, 골목 뽑기방 입구가 보여요"><img src="../../assets/shots/golmokclaw/alley-sm.webp" width="640" height="360" loading="lazy" decoding="async" alt="해 질 녘의 골목. 포장마차와 문화회관 간판, 골목 뽑기방 입구가 보여요"></button><p class="shot-caption">해 질 녘의 골목. 포장마차와 문화회관 간판, 골목 뽑기방 입구가 보여요</p></li></ul>
+    <h3 class="sub-title">미리보기</h3>
+    <div class="preview preview-off"><p>설치해서 하는 게임이라 화면 안 미리보기 대신 스크린샷을 보여 줘요.</p><p class="preview-off-actions"><a class="btn btn-sm btn-primary" href="https://eunyool10.github.io/GolmokClaw/" target="_blank" rel="noopener">내려받기 페이지<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></p></div>
+      </section>
+
+      <section class="p-sec" id="tech" aria-labelledby="h-tech">
+        <h2 id="h-tech">기술 스택 · 개발 환경</h2>
+        <p class="tag-row"><span class="tag">Godot 4.7</span><span class="tag">GDScript</span><span class="tag">Node.js</span><span class="tag">WebSocket</span><span class="tag">Render</span></p>
+        
+        <h3 class="sub-title">개발 환경</h3>
+        <ul class="plain-list"><li>Godot 4.7 (Forward+) 엔진으로 Windows 설치 프로그램 · 압축 파일 · Android APK를 만들어요</li><li>같이 놀기는 Node.js(ws) 중계 서버가 Render에서 이어 줘요</li><li>새 버전은 GitHub 릴리스로 내고, 게임이 파일 크기와 SHA-256을 확인한 뒤 바로 업데이트해요</li></ul>
+        <h3 class="sub-title">지원 플랫폼</h3>
+        <p>Android · Windows</p>
+      </section>
+
+      <section class="p-sec" id="changelog" aria-labelledby="h-changelog">
+        <h2 id="h-changelog">업데이트 이력</h2>
+        <ol class="timeline"><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v1.24.1</span><time datetime="2026-12-23">2026. 12. 23.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>골목 문화회관에 날마다 공연 일정(이야기 마당 · 낮 음악회 · 현악 사중주 · 토요일 영화제)</li><li>모퉁이 국수 개장: 잔치국수 · 비빔국수 · 칼국수 · 김밥 · 찐만두</li></ul></div><div class="tl-group tl-fixed"><p class="tl-label">수정</p><ul><li>브라우저에 로그인 성공이 떠도 게임으로 돌아오지 않던 문제 (긴급 수정)</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>휴대폰에서 지금 있는 층만 그려 화면 그리는 횟수를 절반 가까이 줄임</li><li>새 버전 받기 화면에 막대 · 퍼센트 · 남은 시간 · 속도 표시</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v1.24.0</span><time datetime="2026-12-23">2026. 12. 23.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>누구나 들어가는 골목 문화회관 (대강당 · 소강당 · 부조종실 · 무대 뒤 공간)</li><li>큰길 가게 안, 새 자동차, 우체통, 3.5층 회의실, Shift 달리기</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>상황실 앞쪽에 업무 구역을 만들고 메뉴에 사진을 넣음</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v1.23.0</span><time datetime="2026-12-22">2026. 12. 22.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>골목 서쪽 끝을 왕복 찻길과 인도가 있는 큰길로 연결, 손님이 큰길에서 걸어 들어와요</li><li>운영진 대화에 끝말잇기 · 넌센스 퀴즈 · 밸런스 게임 · 메뉴 추천</li><li>관전 모드와 반사경</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>층마다 다른 화장실, 거울 성능 개선</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v1.22.0</span><time datetime="2026-12-21">2026. 12. 21.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>내 방과 2층 손질, 이용자가 알려 준 골목 문제 36건 반영</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>3층 상황실 앞쪽 벽을 터서 홀과 하나로</li><li>Esc 메뉴 두 줄 타일, 밝은 알림 카드, 내선 전화기 새 그림, 태블릿 11개 탭을 6개 묶음으로</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v1.21.0</span><time datetime="2026-12-16">2026. 12. 16.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>지하부터 3.5층까지 잇는 엘리베이터</li><li>부스 카메라를 실시간으로 보며 찍는 골목 네컷과 새 펀치 기계</li><li>태블릿 도면 지도와 새 시작 장면</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><span class="tl-ver mono">v1.20.0</span><time datetime="2026-12-16">2026. 12. 16.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>넓어진 3층 상황실과 층고 4.6m 홀, 유리벽 서버실(랙 17대), 3.5층</li><li>학교 시설 신고 현황을 1분마다 보여 주는 화면</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>서버 랙을 한 번에 그려 화면 부담을 줄임</li></ul></div></div>
+    </li></ol><p class="more-links"><a href="../../golmokclaw.html#gc-history"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서의 전체 업데이트 기록</a><a class="" href="https://github.com/EunYool10/GolmokClaw/releases" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub 릴리스</a></p>
+      </section>
+
+      <section class="p-sec" id="android-app" aria-labelledby="h-android">
+        <h2 id="h-android">Android 앱</h2>
+        <p class="muted">게임 파일이 휴대폰에 설치되고, 새 버전이 나오면 게임 안에서 알려 줘요.</p>
+        <ul class="apk-list"><li class="apk-row">
+    <img class="apk-icon" src="../../assets/icons/golmokclaw.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name">골목 뽑기방</p>
+      <p class="apk-type">게임 설치</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.24.1</dd></div>
+      <div><dt>파일 크기</dt><dd title="64,330,489 바이트">61.4 MB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-12-23">2026. 12. 23.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.1/GolmokClaw-1.24.1.apk" aria-label="APK 받기: 골목 뽑기방 (61.4 MB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li></ul>
+        <details class="install-steps">
+    <summary>설치 방법</summary>
+    <ol><li>휴대폰에서 [APK 받기]를 눌러 파일을 내려받아요.</li><li>알림이나 다운로드 목록에서 받은 파일을 열어요.</li><li>처음이라면 휴대폰이 묻는 ‘출처를 알 수 없는 앱 설치’를 이 브라우저에 허용해요.</li><li>[설치]를 누르면 홈 화면에 앱이 생겨요.</li></ol>
+  </details>
+      </section>
+
+      <section class="p-sec" id="spec" aria-labelledby="h-spec">
+        <h2 id="h-spec">개발 명세서</h2>
+        <a class="spec-card" href="../../golmokclaw.html">
+          <svg class="ico spec-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span class="spec-card-text"><strong>골목 뽑기방 개발 명세서</strong><span>기능 · 화면 · 데이터 · 운영 방식까지 항목별로 정리한 명세서예요. 목차와 검색, 인쇄를 지원해요.</span><small>명세서 기준 v1.24.1</small></span>
+          <svg class="ico spec-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </section>
+    </div>
+
+    <aside class="p-aside" aria-labelledby="h-info">
+      <div class="info-box">
+        <h2 id="h-info">프로젝트 정보</h2>
+        <dl class="info-list"><div><dt>종류</dt><dd>1인칭 3D 인형뽑기 게임</dd></div><div><dt>분류</dt><dd>게임 · Android 앱</dd></div><div><dt>상태</dt><dd><span class="status status-released"><span class="status-dot" aria-hidden="true"></span>배포 중</span></dd></div><div><dt>버전</dt><dd><span class="mono">v1.24.1</span></dd></div><div><dt>지원 플랫폼</dt><dd>Android · Windows</dd></div><div><dt>최근 업데이트</dt><dd><time datetime="2026-12-23">2026. 12. 23.</time></dd></div><div><dt>저장소 만든 날</dt><dd><time datetime="2026-11-29">2026. 11. 29.</time></dd></div><div><dt>명세서 등록</dt><dd><time datetime="2026-11-30">2026. 11. 30.</time></dd></div></dl>
+        <ul class="info-links">
+          <li><a class="" href="https://eunyool10.github.io/GolmokClaw/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>내려받기 페이지</a></li>
+          
+          <li><a href="../../golmokclaw.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>개발 명세서 보기</a></li>
+          <li><a class="" href="https://github.com/EunYool10/GolmokClaw" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub 저장소</a></li>
+          <li><a href="https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.1/GolmokClaw-1.24.1.apk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK · 61.4 MB</a></li>
+        </ul>
+      </div>
+      <nav class="toc" aria-label="개요">
+        <ul><li><a href="#overview" data-toc="overview">개요</a></li><li><a href="#features" data-toc="features">주요 기능</a></li><li><a href="#details" data-toc="details">상세 기능 설명</a></li><li><a href="#lab" data-toc="lab">체험실</a></li><li><a href="#tech" data-toc="tech">기술 스택 · 개발 환경</a></li><li><a href="#changelog" data-toc="changelog">업데이트 이력</a></li><li><a href="#android-app" data-toc="android-app">Android 앱</a></li><li><a href="#spec" data-toc="spec">개발 명세서</a></li></ul>
+      </nav>
+    </aside>
+  </div>
+
+  <nav class="wrap pager" aria-label="다음 프로젝트">
+    <a class="pager-link" href="../../projects/one-year-diary/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span><small>이전 프로젝트</small>한 해 뒤의 나에게</span></a>
+    <a class="pager-link pager-next" href="../../projects/lastroom/"><span><small>다음 프로젝트</small>마지막 방 — 특수청소부의 기록</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </nav>
+</main>
+<dialog class="lightbox" id="lightbox" aria-label="스크린샷">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-bar">
+      <p id="lightboxCaption"></p>
+      <span class="mono" id="lightboxCount"></span>
+      <button type="button" class="icon-btn" data-action="shot-prev" aria-label="이전 사진"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button type="button" class="icon-btn" data-action="shot-next" aria-label="다음 사진"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <button type="button" class="icon-btn" data-action="close-lightbox" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<div class="compare-tray" id="compareTray" hidden role="region" aria-label="비교할 프로젝트">
+  <div class="wrap tray-inner">
+    <p class="tray-title">비교할 프로젝트 <span class="mono">0/2</span></p>
+    <ul class="tray-list"></ul>
+    <div class="tray-actions">
+      <button type="button" class="btn btn-sm btn-quiet" data-action="compare-clear">비우기</button>
+      <a class="btn btn-sm btn-primary is-disabled" href="../../compare.html" aria-disabled="true" tabindex="-1">비교하기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</div></div>
+<div id="ftr"><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-sm" href="../../"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-text">Development Specification</span></a>
+      <p>은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오</p>
+    </div>
+    <nav class="footer-nav" aria-label="전체 프로젝트">
+      <h2>전체 프로젝트</h2>
+      <ul><li><a href="../../projects/golmokclaw/">골목 뽑기방</a></li><li><a href="../../projects/lastroom/">마지막 방 — 특수청소부의 기록</a></li><li><a href="../../projects/fruitarcade/">상큼 과일 아케이드 존</a></li><li><a href="../../projects/schoolfix/">SchoolFix AI</a></li><li><a href="../../projects/aihub/">AI Hub</a></li><li><a href="../../projects/egggame/">계란이의 모험</a></li><li><a href="../../projects/logicmaze/">논리 미궁: 대우의 열쇠</a></li><li><a href="../../projects/one-year-diary/">한 해 뒤의 나에게</a></li></ul>
+    </nav>
+    <nav class="footer-nav" aria-label="문의">
+      <h2>문의</h2>
+      <ul>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/issues" target="_blank" rel="noopener">잘못된 내용 · 열리지 않는 링크</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/security/advisories/new" target="_blank" rel="noopener">보안 문제 비공개 신고</a></li>
+        <li><a href="../../compare.html">프로젝트 비교</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><p>© 2026 은율 · Development Specification</p></div>
+</footer></div>
+<div id="chrome"><button class="to-top" type="button" data-action="to-top" aria-label="맨 위로" title="맨 위로"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script type="module" src="../../assets/js/app.js?v=d6fd7c456d"></script>
+</body>
+</html>

@@ -2,138 +2,431 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="상큼 과일 아케이드 존, SchoolFix AI, 계란이의 모험, 논리 미궁, AI Hub, 마지막 방, 한 해 뒤의 나에게">
-<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
-<title>개발 명세서</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/spec.css?v=20261201">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development Specification — 은율의 프로젝트 포트폴리오</title>
+<meta name="description" content="은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오">
+<link rel="canonical" href="https://eunyool10.github.io/DevelopmentSpecification/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Development Specification">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Development Specification — 은율의 프로젝트 포트폴리오">
+<meta property="og:description" content="은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오">
+<meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/">
+<meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Development Specification — 프로젝트 포트폴리오">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Development Specification — 은율의 프로젝트 포트폴리오">
+<meta name="twitter:description" content="은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오">
+<meta name="twitter:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/home.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./assets/site.css?v=d6fd7c456d">
+<link rel="preload" href="data/projects.json?v=d6fd7c456d" as="fetch" crossorigin>
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('devspec:lang')||'null');if(l==='en'){d.lang='en';d.classList.add('lang-pending')}}catch(e){}})();</script>
+<script type="importmap">{"imports":{"./assets/js/view.js":"./assets/js/view.js?v=d6fd7c456d","./assets/js/i18n.js":"./assets/js/i18n.js?v=d6fd7c456d"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Development Specification","url":"https://eunyool10.github.io/DevelopmentSpecification/","description":"은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오","inLanguage":["ko","en"],"author":{"@type":"Person","name":"은율","url":"https://github.com/EunYool10"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://eunyool10.github.io/DevelopmentSpecification/projects/golmokclaw/","name":"골목 뽑기방"},{"@type":"ListItem","position":2,"url":"https://eunyool10.github.io/DevelopmentSpecification/projects/lastroom/","name":"마지막 방 — 특수청소부의 기록"},{"@type":"ListItem","position":3,"url":"https://eunyool10.github.io/DevelopmentSpecification/projects/fruitarcade/","name":"상큼 과일 아케이드 존"},{"@type":"ListItem","position":4,"url":"https://eunyool10.github.io/DevelopmentSpecification/projects/schoolfix/","name":"SchoolFix AI"},{"@type":"ListItem","position":5,"url":"https://eunyool10.github.io/DevelopmentSpecification/projects/aihub/","name":"AI Hub"},{"@type":"ListItem","position":6,"url":"https://eunyool10.github.io/DevelopmentSpecification/projects/egggame/","name":"계란이의 모험"},{"@type":"ListItem","position":7,"url":"https://eunyool10.github.io/DevelopmentSpecification/projects/logicmaze/","name":"논리 미궁: 대우의 열쇠"},{"@type":"ListItem","position":8,"url":"https://eunyool10.github.io/DevelopmentSpecification/projects/one-year-diary/","name":"한 해 뒤의 나에게"}]}}</script>
 </head>
-<body class="chooser">
-
-<main class="chooser-main" aria-labelledby="pageTitle">
-  <p class="chooser-eyebrow">Development Specification · 2026</p>
-  <h1 class="chooser-title" id="pageTitle">개발 명세서</h1>
-  <p class="chooser-sub">보고 싶은 프로젝트를 선택하세요.</p>
-
-  <nav class="choices" aria-label="프로젝트 선택">
-    <a class="choice tone-orange" href="fruitarcade.html">
-      <span class="choice-kind">웹 게임 아케이드</span>
-      <span class="choice-name">상큼 과일 아케이드 존</span>
-      <span class="choice-desc">과일 미니게임 9종에 레벨, 오늘의 미션, 업적, 랭킹, 친구 대결을 더한 웹 아케이드</span>
-      <span class="choice-facts">
-        <span class="badge">게임 9종</span><span class="badge">업적 58개</span><span class="badge">v3.40.2</span>
-      </span>
-      <span class="choice-cta">명세서 보기
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
+<body data-page="home" data-root="" data-build="d6fd7c456d">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div id="hdr"><header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Development Specification — 홈">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <span class="brand-text">Development<span class="brand-break"> </span>Specification</span>
     </a>
-    <a class="choice tone-green" href="schoolfix.html">
-      <span class="choice-kind">학교 시설 신고 서비스</span>
-      <span class="choice-name">SchoolFix AI</span>
-      <span class="choice-desc">학생이 교내 시설 문제를 신고하면 AI가 위험도를 채점하고, 누구나 처리 현황을 확인하는 학교 불편사항 신고 서비스</span>
-      <span class="choice-facts">
-        <span class="badge">지원 학교 54곳</span><span class="badge">로그인 없는 신고</span><span class="badge">위험도 4단계</span>
-      </span>
-      <span class="choice-cta">명세서 보기
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-    <a class="choice tone-amber" href="egggame.html">
-      <span class="choice-kind">선택형 텍스트 어드벤처</span>
-      <span class="choice-name">계란이의 모험</span>
-      <span class="choice-desc">현대·고대·미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A·B·C 선택형 이야기 게임</span>
-      <span class="choice-facts">
-        <span class="badge">이야기 3편</span><span class="badge">엔딩 49가지</span><span class="badge">v3.8.2</span>
-      </span>
-      <span class="choice-cta">명세서 보기
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-    <a class="choice tone-indigo" href="logicmaze.html">
-      <span class="choice-kind">명제 논리 퀴즈 게임</span>
-      <span class="choice-name">논리 미궁: 대우의 열쇠</span>
-      <span class="choice-desc">명제의 대우를 골라 다섯 개의 방을 탈출하는, 고1 공통수학 범위의 논리 퀴즈 게임</span>
-      <span class="choice-facts">
-        <span class="badge">방 유형 7가지</span><span class="badge">공통수학 단원 7개</span><span class="badge">v4.2.1</span>
-      </span>
-      <span class="choice-cta">명세서 보기
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-    <a class="choice tone-blue" href="aihub.html">
-      <span class="choice-kind">AI 도구 모음</span>
-      <span class="choice-name">AI Hub</span>
-      <span class="choice-desc">글쓰기 · 디자인 · 영상 · 개발까지, 분야별로 고른 AI 도구를 하고 싶은 일로 검색하고 비교하는 AI 도구 모음</span>
-      <span class="choice-facts">
-        <span class="badge">AI 도구 102개</span><span class="badge">분야 17개</span><span class="badge">한국어 · English</span>
-      </span>
-      <span class="choice-cta">명세서 보기
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-    <a class="choice tone-cyan" href="lastroom.html">
-      <span class="choice-kind">1인칭 추리 게임</span>
-      <span class="choice-name">마지막 방 — 특수청소부의 기록</span>
-      <span class="choice-desc">고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 특수청소부의 1인칭 3D 추리 게임</span>
-      <span class="choice-facts">
-        <span class="badge">이야기 5장</span><span class="badge">단서 60개</span><span class="badge">v1.5.2</span>
-      </span>
-      <span class="choice-cta">명세서 보기
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-    <a class="choice tone-pink" href="golmokclaw.html">
-      <span class="choice-kind">1인칭 인형뽑기 게임</span>
-      <span class="choice-name">골목 뽑기방</span>
-      <span class="choice-desc">늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 뽑기 기계에서 인형을 뽑는 3D 게임</span>
-      <span class="choice-facts">
-        <span class="badge">기계 5대</span><span class="badge">인형 366종</span><span class="badge">v1.24.1</span>
-      </span>
-      <span class="choice-cta">명세서 보기
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-    <a class="choice tone-green" href="one-year-diary-spec.html">
-      <span class="choice-kind">하루 한 문장 일기</span>
-      <span class="choice-name">한 해 뒤의 나에게</span>
-      <span class="choice-desc">오늘의 한 문장을 기록하고, 작성일로부터 1년이 지난 뒤에 다시 읽는 일기</span>
-      <span class="choice-facts">
-        <span class="badge">하루 한 문장</span><span class="badge">1년 뒤 공개</span><span class="badge">Google 로그인</span>
-      </span>
-      <span class="choice-cta">일기 열기
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-  </nav>
-
-  <section class="apk-list" aria-labelledby="apkTitle">
-    <h2 class="apk-title" id="apkTitle">안드로이드 앱 받기</h2>
-    <p class="apk-sub">APK 파일을 받아 안드로이드 7.0 이상 휴대폰에 설치하세요. 처음 설치할 때는 '출처를 알 수 없는 앱' 설치를 허용해야 합니다.</p>
-    <div class="table-wrap">
-      <table class="apk-table">
-        <thead><tr><th scope="col">앱</th><th scope="col" class="num">크기 (바이트)</th><th scope="col" class="num">파일</th></tr></thead>
-        <tbody>
-          <tr><td><strong>상큼 과일 아케이드 존</strong><span class="apk-how">웹사이트의 최신 버전을 앱 화면으로 엽니다</span></td><td class="num">453,796</td><td class="num"><a class="apk-dl" href="apk/fruitarcade.apk" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a></td></tr>
-          <tr><td><strong>SchoolFix AI</strong><span class="apk-how">웹사이트의 최신 버전을 앱 화면으로 엽니다</span></td><td class="num">418,944</td><td class="num"><a class="apk-dl" href="apk/schoolfix.apk" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a></td></tr>
-          <tr><td><strong>계란이의 모험</strong><span class="apk-how">웹사이트의 최신 버전을 앱 화면으로 엽니다</span></td><td class="num">357,248</td><td class="num"><a class="apk-dl" href="apk/egggame.apk" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a></td></tr>
-          <tr><td><strong>논리 미궁: 대우의 열쇠</strong><span class="apk-how">웹사이트의 최신 버전을 앱 화면으로 엽니다</span></td><td class="num">361,456</td><td class="num"><a class="apk-dl" href="apk/logicmaze.apk" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a></td></tr>
-          <tr><td><strong>AI Hub</strong><span class="apk-how">웹사이트의 최신 버전을 앱 화면으로 엽니다</span></td><td class="num">473,916</td><td class="num"><a class="apk-dl" href="apk/aihub.apk" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a></td></tr>
-          <tr><td><strong>마지막 방 — 특수청소부의 기록</strong><span class="apk-how">게임 전체를 휴대폰에 설치합니다 (베타 1.5.2)</span></td><td class="num">65,207,874</td><td class="num"><a class="apk-dl" href="https://github.com/EunYool10/LastRoom/releases/download/v1.5.2/LastRoom-1.5.2-android.apk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a></td></tr>
-          <tr><td><strong>골목 뽑기방</strong><span class="apk-how">게임 전체를 휴대폰에 설치합니다 (1.10.0)</span></td><td class="num">41,562,820</td><td class="num"><a class="apk-dl" href="https://github.com/EunYool10/GolmokClaw/releases/download/v1.10.0/GolmokClaw-1.10.0.apk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a></td></tr>
-        </tbody>
-      </table>
+    <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+      <ul><li><a href="#top" data-nav="home">홈</a></li><li><a href="?cat=all#projects" data-nav="all" data-cat="all">전체 프로젝트</a></li><li><a href="?cat=game#projects" data-nav="game" data-cat="game">게임</a></li><li><a href="?cat=web#projects" data-nav="web" data-cat="web">웹 서비스</a></li><li><a href="?cat=ai#projects" data-nav="ai" data-cat="ai">AI 프로젝트</a></li><li><a href="#android" data-nav="android">Android 앱</a></li><li><a href="#about" data-nav="about">소개</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" type="button" data-action="toggle-lang" aria-label="Switch to English" title="Switch to English"><span>EN</span></button>
+      <button class="icon-btn theme-btn" type="button" data-action="toggle-theme" aria-label="어두운 화면으로" data-label-dark="어두운 화면으로" data-label-light="밝은 화면으로"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="mainNav" aria-label="메뉴" data-label-open="메뉴" data-label-close="메뉴 닫기"><svg class="ico i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-  </section>
+  </div>
+</header></div>
+<div id="page"><main id="main" tabindex="-1">
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <h1 class="hero-title" id="heroTitle"><span>DEVELOPMENT</span> <span>SPECIFICATION</span></h1>
+      <p class="hero-lead">직접 기획하고 만든 게임, 웹 서비스, 안드로이드 앱을 한곳에 정리했어요. 프로젝트마다 기능과 기술, 버전별 변경 이력, 개발 명세서, 실제 서비스와 설치 파일까지 바로 이어져요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#projects" data-cat="all">전체 프로젝트 보기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a class="btn btn-lg" href="#android"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Android 앱 받기</a>
+      </div>
+      <div class="hero-featured">
+        <h2 class="label">대표 프로젝트</h2>
+        <ul><li><a href="projects/golmokclaw/"><img src="assets/icons/golmokclaw.webp" width="40" height="40" alt=""><span><strong>골목 뽑기방</strong><small>1인칭 3D 인형뽑기 게임</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></a></li><li><a href="projects/lastroom/"><img src="assets/icons/lastroom.webp" width="40" height="40" alt=""><span><strong>마지막 방 — 특수청소부의 기록</strong><small>1인칭 3D 추리 게임</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></a></li><li><a href="projects/fruitarcade/"><img src="assets/icons/fruitarcade.webp" width="40" height="40" alt=""><span><strong>상큼 과일 아케이드 존</strong><small>웹 게임 아케이드</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></a></li></ul>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <figure class="hero-shot">
+        <img id="heroShot" src="assets/shots/golmokclaw/front.webp" width="1280" height="720" alt="눈 내리는 밤, 간판에 불이 켜진 골목 뽑기방 입구" fetchpriority="high">
+        <figcaption id="heroShotCaption">골목 뽑기방</figcaption>
+      </figure>
+      <div class="hero-updates">
+        <h2 class="label">최근 업데이트</h2>
+        <ol><li><a href="projects/golmokclaw/" data-shot="assets/shots/golmokclaw/front.webp" data-shot-w="1280" data-shot-h="720" data-shot-alt="눈 내리는 밤, 간판에 불이 켜진 골목 뽑기방 입구" data-shot-name="골목 뽑기방"><span class="u-name">골목 뽑기방</span><span class="u-ver mono">v1.24.1</span><time datetime="2026-12-23">2026. 12. 23.</time></a></li><li><a href="projects/aihub/" data-shot="assets/shots/aihub/pc.webp" data-shot-w="1280" data-shot-h="800" data-shot-alt="PC로 연 첫 화면. 왼쪽에 분야 목록, 가운데에 도구 목록이 나와요" data-shot-name="AI Hub"><span class="u-name">AI Hub</span><span class="u-ver mono"></span><time datetime="2026-12-23">2026. 12. 23.</time></a></li><li><a href="projects/schoolfix/" data-shot="assets/shots/schoolfix/board.webp" data-shot-w="1280" data-shot-h="820" data-shot-alt="학교 현황판 (예시 학교와 예시 신고)" data-shot-name="SchoolFix AI"><span class="u-name">SchoolFix AI</span><span class="u-ver mono"></span><time datetime="2026-12-21">2026. 12. 21.</time></a></li><li><a href="projects/lastroom/" data-shot="assets/shots/lastroom/hero.webp" data-shot-w="1280" data-shot-h="800" data-shot-alt="손전등 불빛이 비친 고시원 방. 책상 위에 빈 캔과 약통이 놓여 있어요" data-shot-name="마지막 방 — 특수청소부의 기록"><span class="u-name">마지막 방 — 특수청소부의 기록</span><span class="u-ver mono">v1.5.2</span><time datetime="2026-12-13">2026. 12. 13.</time></a></li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band" aria-label="프로젝트 통계">
+  <div class="wrap">
+    <ul class="stats"><li><a href="?cat=all#projects" data-cat="all"><span class="stat-value">8</span><span class="stat-label">전체 프로젝트</span></a></li><li><a href="?cat=game#projects" data-cat="game"><span class="stat-value">5</span><span class="stat-label">게임</span></a></li><li><a href="?cat=web#projects" data-cat="web"><span class="stat-value">6</span><span class="stat-label">웹 서비스</span></a></li><li><a href="?cat=ai#projects" data-cat="ai"><span class="stat-value">2</span><span class="stat-label">AI 서비스</span></a></li><li><a href="?cat=android#projects" data-cat="android"><span class="stat-value">7</span><span class="stat-label">Android 앱</span></a></li></ul>
+  </div>
+</section>
+
+<section class="section" id="projects" aria-labelledby="projectsTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="projectsTitle">프로젝트 <span class="count">8</span></h2>
+      <p>이름, 설명, 기술 스택으로 찾고 분류와 순서를 바꿔 보세요.</p>
+    </div>
+    <div id="recentSlot"></div>
+    <div class="toolbar" role="search">
+      <div class="search">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <label class="sr-only" for="q">프로젝트 검색</label>
+        <input id="q" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="이름, 설명, 기술 스택으로 검색" value="">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button class="search-clear" type="button" data-action="clear-search" aria-label="검색어 지우기" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="filters" role="group" aria-label="분류">
+        <button class="filter" type="button" data-action="cat" data-cat="all" aria-pressed="true">전체<span class="filter-count">8</span></button><button class="filter" type="button" data-action="cat" data-cat="game" aria-pressed="false">게임<span class="filter-count">5</span></button><button class="filter" type="button" data-action="cat" data-cat="web" aria-pressed="false">웹 서비스<span class="filter-count">6</span></button><button class="filter" type="button" data-action="cat" data-cat="ai" aria-pressed="false">AI<span class="filter-count">2</span></button><button class="filter" type="button" data-action="cat" data-cat="android" aria-pressed="false">Android 앱<span class="filter-count">7</span></button><button class="filter filter-fav" type="button" data-action="cat" data-cat="fav" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg>즐겨찾기<span class="filter-count">0</span></button>
+      </div>
+      <label class="sort"><span>정렬</span>
+        <select id="sort" name="sort"><option value="added" selected>최신 등록순</option><option value="updated">최근 업데이트순</option><option value="name">이름순</option><option value="category">카테고리별</option></select>
+      </label>
+    </div>
+    <p class="result-count" id="resultCount" aria-live="polite">8개 프로젝트</p>
+    <div id="results" class="results"><div class="grid"><article class="card" data-id="golmokclaw">
+  <div class="card-media"><img src="assets/shots/golmokclaw/front-sm.webp" width="640" height="360" loading="lazy" decoding="async" alt="눈 내리는 밤, 간판에 불이 켜진 골목 뽑기방 입구"></div>
+  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="golmokclaw" aria-pressed="false" aria-label="즐겨찾기에 추가: 골목 뽑기방" title="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg></button>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cats">게임 · Android 앱</span><span class="status status-released"><span class="status-dot" aria-hidden="true"></span>배포 중</span></p>
+    <h3 class="card-title"><a class="card-link" href="projects/golmokclaw/">골목 뽑기방</a></h3>
+    <p class="card-summary">늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 인형을 뽑고, 모은 인형으로 잠긴 층을 하나씩 여는 3D 게임이에요.</p>
+    <ul class="card-highlights" aria-label="주요 기능"><li>뽑기 기계 5대와 캡슐 뽑기</li><li>도감을 모으면 열리는 지하~3.5층</li><li>골목 · 큰길 · 문화회관까지 이어진 동네</li></ul>
+    <p class="card-tech" aria-label="기술 스택"><span class="tag">Godot 4.7</span><span class="tag">GDScript</span><span class="tag">Node.js</span><span class="tag">WebSocket</span><span class="tag tag-more">외 1개</span></p>
+    <dl class="card-facts">
+      <div><dt>버전</dt><dd class="mono">v1.24.1</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-12-23">2026. 12. 23.</time></dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm btn-primary" href="https://eunyool10.github.io/GolmokClaw/" target="_blank" rel="noopener" aria-label="내려받기 페이지: 골목 뽑기방">실행<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      <a class="btn btn-sm" href="golmokclaw.html" aria-label="개발 명세서 보기: 골목 뽑기방"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서</a>
+      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="golmokclaw" aria-pressed="false" aria-label="비교에 담기: 골목 뽑기방" title="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="cmp-label">비교하기</span></button>
+    </div>
+  </div>
+</article><article class="card" data-id="one-year-diary">
+  <div class="card-media"><img src="assets/shots/one-year-diary/pc-sm.webp" width="640" height="400" loading="lazy" decoding="async" alt="PC로 연 첫 화면. 오늘의 문장과 1년 전 문장이 나란히 나와요"></div>
+  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="one-year-diary" aria-pressed="false" aria-label="즐겨찾기에 추가: 한 해 뒤의 나에게" title="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg></button>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cats">웹 서비스</span><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span></p>
+    <h3 class="card-title"><a class="card-link" href="projects/one-year-diary/">한 해 뒤의 나에게</a></h3>
+    <p class="card-summary">오늘의 한 문장을 적어 두면 꼭 1년 뒤에 다시 읽을 수 있는 일기예요.</p>
+    <ul class="card-highlights" aria-label="주요 기능"><li>하루 한 문장, 180자</li><li>1년 뒤에 열리는 잠금</li><li>Google 로그인 동기화</li></ul>
+    <p class="card-tech" aria-label="기술 스택"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Firebase Authentication</span><span class="tag tag-more">외 2개</span></p>
+    <dl class="card-facts">
+      <div><dt>버전</dt><dd>상시 업데이트</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-29">2026. 11. 29.</time></dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm btn-primary" href="https://eunyool10.github.io/one-year-diary/" target="_blank" rel="noopener" aria-label="사이트 열기: 한 해 뒤의 나에게">실행<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      <a class="btn btn-sm" href="one-year-diary-spec.html" aria-label="개발 명세서 보기: 한 해 뒤의 나에게"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서</a>
+      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="one-year-diary" aria-pressed="false" aria-label="비교에 담기: 한 해 뒤의 나에게" title="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="cmp-label">비교하기</span></button>
+    </div>
+  </div>
+</article><article class="card" data-id="lastroom">
+  <div class="card-media"><img src="assets/shots/lastroom/hero-sm.webp" width="640" height="400" loading="lazy" decoding="async" alt="손전등 불빛이 비친 고시원 방. 책상 위에 빈 캔과 약통이 놓여 있어요"></div>
+  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="lastroom" aria-pressed="false" aria-label="즐겨찾기에 추가: 마지막 방 — 특수청소부의 기록" title="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg></button>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cats">게임 · Android 앱</span><span class="status status-released"><span class="status-dot" aria-hidden="true"></span>배포 중</span></p>
+    <h3 class="card-title"><a class="card-link" href="projects/lastroom/">마지막 방 — 특수청소부의 기록</a></h3>
+    <p class="card-summary">고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 1인칭 추리 게임이에요.</p>
+    <ul class="card-highlights" aria-label="주요 기능"><li>다섯 개의 방, 다섯 개의 이야기</li><li>현장 정리 → 유품 조사 → 사건 재구성</li><li>키보드 · 게임패드 · 터치 조작</li></ul>
+    <p class="card-tech" aria-label="기술 스택"><span class="tag">Godot 4.7</span><span class="tag">GDScript</span></p>
+    <dl class="card-facts">
+      <div><dt>버전</dt><dd class="mono">v1.5.2</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-12-13">2026. 12. 13.</time></dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm btn-primary" href="https://eunyool10.github.io/LastRoom/" target="_blank" rel="noopener" aria-label="내려받기 페이지: 마지막 방 — 특수청소부의 기록">실행<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      <a class="btn btn-sm" href="lastroom.html" aria-label="개발 명세서 보기: 마지막 방 — 특수청소부의 기록"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서</a>
+      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="lastroom" aria-pressed="false" aria-label="비교에 담기: 마지막 방 — 특수청소부의 기록" title="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="cmp-label">비교하기</span></button>
+    </div>
+  </div>
+</article><article class="card" data-id="aihub">
+  <div class="card-media"><img src="assets/shots/aihub/pc-sm.webp" width="640" height="400" loading="lazy" decoding="async" alt="PC로 연 첫 화면. 왼쪽에 분야 목록, 가운데에 도구 목록이 나와요"></div>
+  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="aihub" aria-pressed="false" aria-label="즐겨찾기에 추가: AI Hub" title="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg></button>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cats">AI · 웹 서비스 · Android 앱</span><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span></p>
+    <h3 class="card-title"><a class="card-link" href="projects/aihub/">AI Hub</a></h3>
+    <p class="card-summary">분야별로 고른 AI 도구 102개를 하고 싶은 일로 검색하고 비교하는 모음이에요.</p>
+    <ul class="card-highlights" aria-label="주요 기능"><li>도구 102개 · 분야 17개</li><li>하고 싶은 일로 찾는 검색</li><li>즐겨찾기 계정 동기화</li></ul>
+    <p class="card-tech" aria-label="기술 스택"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag tag-more">외 2개</span></p>
+    <dl class="card-facts">
+      <div><dt>버전</dt><dd>상시 업데이트</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-12-23">2026. 12. 23.</time></dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm btn-primary" href="https://eunyool10.github.io/AI-Hub-By-EunYool/" target="_blank" rel="noopener" aria-label="사이트 열기: AI Hub">실행<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      <a class="btn btn-sm" href="aihub.html" aria-label="개발 명세서 보기: AI Hub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서</a>
+      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="aihub" aria-pressed="false" aria-label="비교에 담기: AI Hub" title="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="cmp-label">비교하기</span></button>
+    </div>
+  </div>
+</article><article class="card" data-id="schoolfix">
+  <div class="card-media"><img src="assets/shots/schoolfix/board-sm.webp" width="640" height="410" loading="lazy" decoding="async" alt="학교 현황판 (예시 학교와 예시 신고)"></div>
+  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="schoolfix" aria-pressed="false" aria-label="즐겨찾기에 추가: SchoolFix AI" title="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg></button>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cats">AI · 웹 서비스 · Android 앱</span><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span></p>
+    <h3 class="card-title"><a class="card-link" href="projects/schoolfix/">SchoolFix AI</a></h3>
+    <p class="card-summary">학생이 로그인 없이 교내 시설 문제를 신고하면 AI가 위험도를 매기고, 고치는 과정을 누구나 보는 서비스예요.</p>
+    <ul class="card-highlights" aria-label="주요 기능"><li>로그인 없는 익명 신고</li><li>AI 위험도 4단계와 처리 기한</li><li>학교 현황판과 PDF 보고서</li></ul>
+    <p class="card-tech" aria-label="기술 스택"><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS 4</span><span class="tag">Vite 8</span><span class="tag tag-more">외 5개</span></p>
+    <dl class="card-facts">
+      <div><dt>버전</dt><dd>상시 업데이트</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-12-21">2026. 12. 21.</time></dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm btn-primary" href="https://schoolfix.onrender.com/" target="_blank" rel="noopener" aria-label="사이트 열기: SchoolFix AI">실행<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      <a class="btn btn-sm" href="schoolfix.html" aria-label="개발 명세서 보기: SchoolFix AI"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서</a>
+      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="schoolfix" aria-pressed="false" aria-label="비교에 담기: SchoolFix AI" title="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="cmp-label">비교하기</span></button>
+    </div>
+  </div>
+</article><article class="card" data-id="egggame">
+  <div class="card-media"><img src="assets/shots/egggame/pc-sm.webp" width="640" height="400" loading="lazy" decoding="async" alt="PC로 연 첫 화면"></div>
+  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="egggame" aria-pressed="false" aria-label="즐겨찾기에 추가: 계란이의 모험" title="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg></button>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cats">게임 · 웹 서비스 · Android 앱</span><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span></p>
+    <h3 class="card-title"><a class="card-link" href="projects/egggame/">계란이의 모험</a></h3>
+    <p class="card-summary">현대 · 고대 · 미래, 세 시대의 계란이가 엄마 품을 찾아 떠나는 A · B · C 선택형 이야기 게임이에요.</p>
+    <ul class="card-highlights" aria-label="주요 기능"><li>이야기 3편 · 엔딩 49가지</li><li>미니게임 6종</li><li>계란 스킨 199종</li></ul>
+    <p class="card-tech" aria-label="기술 스택"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Firebase</span><span class="tag tag-more">외 2개</span></p>
+    <dl class="card-facts">
+      <div><dt>버전</dt><dd class="mono">v4.1.1</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-12-13">2026. 12. 13.</time></dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm btn-primary" href="https://eunyool10.github.io/Egggame/" target="_blank" rel="noopener" aria-label="사이트 열기: 계란이의 모험">실행<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      <a class="btn btn-sm" href="egggame.html" aria-label="개발 명세서 보기: 계란이의 모험"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서</a>
+      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="egggame" aria-pressed="false" aria-label="비교에 담기: 계란이의 모험" title="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="cmp-label">비교하기</span></button>
+    </div>
+  </div>
+</article><article class="card" data-id="fruitarcade">
+  <div class="card-media"><img src="assets/shots/fruitarcade/pc-sm.webp" width="640" height="400" loading="lazy" decoding="async" alt="PC로 연 첫 화면. 게임 목록과 내 정보가 나란히 나와요"></div>
+  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="fruitarcade" aria-pressed="false" aria-label="즐겨찾기에 추가: 상큼 과일 아케이드 존" title="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg></button>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cats">게임 · 웹 서비스 · Android 앱</span><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span></p>
+    <h3 class="card-title"><a class="card-link" href="projects/fruitarcade/">상큼 과일 아케이드 존</a></h3>
+    <p class="card-summary">과일 미니게임 9종에 레벨, 오늘의 미션, 업적, 랭킹, 친구 대결을 더한 웹 아케이드예요.</p>
+    <ul class="card-highlights" aria-label="주요 기능"><li>미니게임 9종</li><li>레벨 · 오늘의 미션 · 업적 58개</li><li>랭킹과 친구 대결 링크</li></ul>
+    <p class="card-tech" aria-label="기술 스택"><span class="tag">PWA</span></p>
+    <dl class="card-facts">
+      <div><dt>버전</dt><dd class="mono">v3.41.1</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-30">2026. 11. 30.</time></dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm btn-primary" href="https://eunyool10.github.io/FruitArcade/" target="_blank" rel="noopener" aria-label="사이트 열기: 상큼 과일 아케이드 존">실행<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      <a class="btn btn-sm" href="fruitarcade.html" aria-label="개발 명세서 보기: 상큼 과일 아케이드 존"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서</a>
+      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="fruitarcade" aria-pressed="false" aria-label="비교에 담기: 상큼 과일 아케이드 존" title="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="cmp-label">비교하기</span></button>
+    </div>
+  </div>
+</article><article class="card" data-id="logicmaze">
+  <div class="card-media"><img src="assets/shots/logicmaze/pc-sm.webp" width="640" height="400" loading="lazy" decoding="async" alt="PC로 연 첫 화면. 제목과 메뉴가 나란히 나와요"></div>
+  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="logicmaze" aria-pressed="false" aria-label="즐겨찾기에 추가: 논리 미궁: 대우의 열쇠" title="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg></button>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cats">게임 · 웹 서비스 · Android 앱</span><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span></p>
+    <h3 class="card-title"><a class="card-link" href="projects/logicmaze/">논리 미궁: 대우의 열쇠</a></h3>
+    <p class="card-summary">명제의 올바른 대우를 골라 다섯 개의 방을 탈출하는, 고1 공통수학 범위의 논리 퀴즈 게임이에요.</p>
+    <ul class="card-highlights" aria-label="주요 기능"><li>방 유형 7가지</li><li>오늘의 미궁 · 오답 노트</li><li>공통수학 단원 7개</li></ul>
+    <p class="card-tech" aria-label="기술 스택"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Firebase</span><span class="tag tag-more">외 2개</span></p>
+    <dl class="card-facts">
+      <div><dt>버전</dt><dd class="mono">v4.3.2</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-29">2026. 11. 29.</time></dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm btn-primary" href="https://eunyool10.github.io/LogicMaze/" target="_blank" rel="noopener" aria-label="사이트 열기: 논리 미궁: 대우의 열쇠">실행<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      <a class="btn btn-sm" href="logicmaze.html" aria-label="개발 명세서 보기: 논리 미궁: 대우의 열쇠"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서</a>
+      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="logicmaze" aria-pressed="false" aria-label="비교에 담기: 논리 미궁: 대우의 열쇠" title="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="cmp-label">비교하기</span></button>
+    </div>
+  </div>
+</article></div></div>
+  </div>
+</section>
+
+<section class="section band" id="android" aria-labelledby="androidTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="androidTitle">Android 앱 <span class="count">7</span></h2>
+      <p>APK 파일을 받아 안드로이드 휴대폰에 바로 설치해요. 웹 앱은 사이트의 최신 버전을 앱 화면으로 열고, 게임은 게임 전체를 휴대폰에 설치해요.</p>
+    </div>
+    <div class="apk-group">
+      <h3>게임 전체를 설치하는 앱</h3>
+      <p class="apk-group-desc">게임 파일이 휴대폰에 설치되고, 새 버전이 나오면 게임 안에서 알려 줘요.</p>
+      <ul class="apk-list"><li class="apk-row">
+    <img class="apk-icon" src="assets/icons/golmokclaw.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name"><a href="projects/golmokclaw/">골목 뽑기방</a></p>
+      <p class="apk-type">게임 설치</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.24.1</dd></div>
+      <div><dt>파일 크기</dt><dd title="64,330,489 바이트">61.4 MB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-12-23">2026. 12. 23.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.1/GolmokClaw-1.24.1.apk" aria-label="APK 받기: 골목 뽑기방 (61.4 MB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li><li class="apk-row">
+    <img class="apk-icon" src="assets/icons/lastroom.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name"><a href="projects/lastroom/">마지막 방 — 특수청소부의 기록</a></p>
+      <p class="apk-type">게임 설치 · 테스트 베타</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.5.2</dd></div>
+      <div><dt>파일 크기</dt><dd title="65,207,874 바이트">62.2 MB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-12-13">2026. 12. 13.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="https://github.com/EunYool10/LastRoom/releases/download/v1.5.2/LastRoom-1.5.2-android.apk" aria-label="APK 받기: 마지막 방 — 특수청소부의 기록 (62.2 MB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li></ul>
+    </div>
+    <div class="apk-group">
+      <h3>웹사이트를 앱 화면으로 여는 앱</h3>
+      <p class="apk-group-desc">주소창 없이 사이트를 열어요. 사이트가 바뀌면 앱에서도 바로 바뀌어서 다시 받을 필요가 없어요.</p>
+      <ul class="apk-list"><li class="apk-row">
+    <img class="apk-icon" src="assets/icons/fruitarcade.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name"><a href="projects/fruitarcade/">상큼 과일 아케이드 존</a></p>
+      <p class="apk-type">웹 앱</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.0.0</dd></div>
+      <div><dt>파일 크기</dt><dd title="453,796 바이트">443 KB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-10">2026. 11. 10.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="apk/fruitarcade.apk" download aria-label="APK 받기: 상큼 과일 아케이드 존 (443 KB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li><li class="apk-row">
+    <img class="apk-icon" src="assets/icons/schoolfix.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name"><a href="projects/schoolfix/">SchoolFix AI</a></p>
+      <p class="apk-type">웹 앱</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.0.0</dd></div>
+      <div><dt>파일 크기</dt><dd title="418,944 바이트">409 KB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-10">2026. 11. 10.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="apk/schoolfix.apk" download aria-label="APK 받기: SchoolFix AI (409 KB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li><li class="apk-row">
+    <img class="apk-icon" src="assets/icons/aihub.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name"><a href="projects/aihub/">AI Hub</a></p>
+      <p class="apk-type">웹 앱</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.0.0</dd></div>
+      <div><dt>파일 크기</dt><dd title="473,916 바이트">463 KB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-10">2026. 11. 10.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="apk/aihub.apk" download aria-label="APK 받기: AI Hub (463 KB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li><li class="apk-row">
+    <img class="apk-icon" src="assets/icons/egggame.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name"><a href="projects/egggame/">계란이의 모험</a></p>
+      <p class="apk-type">웹 앱</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.0.1</dd></div>
+      <div><dt>파일 크기</dt><dd title="357,248 바이트">349 KB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-26">2026. 11. 26.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="apk/egggame.apk" download aria-label="APK 받기: 계란이의 모험 (349 KB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li><li class="apk-row">
+    <img class="apk-icon" src="assets/icons/logicmaze.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name"><a href="projects/logicmaze/">논리 미궁: 대우의 열쇠</a></p>
+      <p class="apk-type">웹 앱</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.0.0</dd></div>
+      <div><dt>파일 크기</dt><dd title="361,456 바이트">353 KB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-10">2026. 11. 10.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="apk/logicmaze.apk" download aria-label="APK 받기: 논리 미궁: 대우의 열쇠 (353 KB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li></ul>
+    </div>
+    <details class="install-steps">
+    <summary>설치 방법</summary>
+    <ol><li>휴대폰에서 [APK 받기]를 눌러 파일을 내려받아요.</li><li>알림이나 다운로드 목록에서 받은 파일을 열어요.</li><li>처음이라면 휴대폰이 묻는 ‘출처를 알 수 없는 앱 설치’를 이 브라우저에 허용해요.</li><li>[설치]를 누르면 홈 화면에 앱이 생겨요.</li></ol>
+  </details>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap about">
+    <div class="about-text">
+      <h2 id="aboutTitle">소개</h2>
+      <p>개발 명세서는 은율이 만든 게임, 웹 서비스, 안드로이드 앱을 한곳에 모은 프로젝트 기록이에요. 프로젝트마다 무엇을 하는지, 어떤 기능과 기술로 만들어졌는지, 언제 무엇이 바뀌었는지 정리하고, 실제 서비스와 개발 명세서, 설치 파일로 바로 이어 줘요.</p><p>이 사이트의 숫자와 목록은 모두 프로젝트 데이터 파일 하나에서 만들어져요. 버전과 날짜는 각 프로젝트의 GitHub 릴리스와 커밋 기록을 따라요.</p>
+    </div>
+    <dl class="about-facts">
+      <div><dt>프로젝트</dt><dd>8</dd></div>
+      <div><dt>가장 오래된 프로젝트</dt><dd>상큼 과일 아케이드 존 <small>2026. 6. 2.</small></dd></div>
+      <div><dt>가장 최근 업데이트</dt><dd>골목 뽑기방 <small>2026. 12. 23.</small></dd></div>
+      <div><dt>제작</dt><dd>은율</dd></div>
+    </dl>
+  </div>
+</section>
 </main>
-
-<footer>
-  <p class="footer-meta">© 2026 · Development Specification</p>
-</footer>
-
+<div class="compare-tray" id="compareTray" hidden role="region" aria-label="비교할 프로젝트">
+  <div class="wrap tray-inner">
+    <p class="tray-title">비교할 프로젝트 <span class="mono">0/2</span></p>
+    <ul class="tray-list"></ul>
+    <div class="tray-actions">
+      <button type="button" class="btn btn-sm btn-quiet" data-action="compare-clear">비우기</button>
+      <a class="btn btn-sm btn-primary is-disabled" href="compare.html" aria-disabled="true" tabindex="-1">비교하기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</div></div>
+<div id="ftr"><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-sm" href="./"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-text">Development Specification</span></a>
+      <p>은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오</p>
+    </div>
+    <nav class="footer-nav" aria-label="전체 프로젝트">
+      <h2>전체 프로젝트</h2>
+      <ul><li><a href="projects/golmokclaw/">골목 뽑기방</a></li><li><a href="projects/lastroom/">마지막 방 — 특수청소부의 기록</a></li><li><a href="projects/fruitarcade/">상큼 과일 아케이드 존</a></li><li><a href="projects/schoolfix/">SchoolFix AI</a></li><li><a href="projects/aihub/">AI Hub</a></li><li><a href="projects/egggame/">계란이의 모험</a></li><li><a href="projects/logicmaze/">논리 미궁: 대우의 열쇠</a></li><li><a href="projects/one-year-diary/">한 해 뒤의 나에게</a></li></ul>
+    </nav>
+    <nav class="footer-nav" aria-label="문의">
+      <h2>문의</h2>
+      <ul>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/issues" target="_blank" rel="noopener">잘못된 내용 · 열리지 않는 링크</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/security/advisories/new" target="_blank" rel="noopener">보안 문제 비공개 신고</a></li>
+        <li><a href="compare.html">프로젝트 비교</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><p>© 2026 은율 · Development Specification</p></div>
+</footer></div>
+<div id="chrome"><button class="to-top" type="button" data-action="to-top" aria-label="맨 위로" title="맨 위로"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script type="module" src="./assets/js/app.js?v=d6fd7c456d"></script>
 </body>
 </html>

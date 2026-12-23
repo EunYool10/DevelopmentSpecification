@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Hub — AI 도구 모음 | Development Specification</title>
+<meta name="description" content="분야별로 고른 AI 도구 102개를 하고 싶은 일로 검색하고 비교하는 모음이에요.">
+<link rel="canonical" href="https://eunyool10.github.io/DevelopmentSpecification/projects/aihub/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Development Specification">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI Hub — AI 도구 모음 | Development Specification">
+<meta property="og:description" content="분야별로 고른 AI 도구 102개를 하고 싶은 일로 검색하고 비교하는 모음이에요.">
+<meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/projects/aihub/">
+<meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/aihub.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Hub — AI 도구 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Hub — AI 도구 모음 | Development Specification">
+<meta name="twitter:description" content="분야별로 고른 AI 도구 102개를 하고 싶은 일로 검색하고 비교하는 모음이에요.">
+<meta name="twitter:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/aihub.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/site.css?v=d6fd7c456d">
+<link rel="preload" href="../../data/projects.json?v=d6fd7c456d" as="fetch" crossorigin>
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('devspec:lang')||'null');if(l==='en'){d.lang='en';d.classList.add('lang-pending')}}catch(e){}})();</script>
+<script type="importmap">{"imports":{"../../assets/js/view.js":"../../assets/js/view.js?v=d6fd7c456d","../../assets/js/i18n.js":"../../assets/js/i18n.js?v=d6fd7c456d"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Hub","alternateName":"AI Hub","description":"분야별로 고른 AI 도구 102개를 하고 싶은 일로 검색하고 비교하는 모음이에요.","url":"https://eunyool10.github.io/AI-Hub-By-EunYool/","applicationCategory":"WebApplication","operatingSystem":"Web, Android","dateModified":"2026-12-23","image":"https://eunyool10.github.io/DevelopmentSpecification/assets/shots/aihub/pc.webp","author":{"@type":"Person","name":"은율"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head>
+<body data-page="project" data-root="../../" data-build="d6fd7c456d" data-project="aihub">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div id="hdr"><header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="Development Specification — 홈">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <span class="brand-text">Development<span class="brand-break"> </span>Specification</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+      <ul><li><a href="../../" data-nav="home">홈</a></li><li><a href="../../?cat=all#projects" data-nav="all" data-cat="all">전체 프로젝트</a></li><li><a href="../../?cat=game#projects" data-nav="game" data-cat="game">게임</a></li><li><a href="../../?cat=web#projects" data-nav="web" data-cat="web">웹 서비스</a></li><li><a href="../../?cat=ai#projects" data-nav="ai" data-cat="ai">AI 프로젝트</a></li><li><a href="../../#android" data-nav="android">Android 앱</a></li><li><a href="../../#about" data-nav="about">소개</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" type="button" data-action="toggle-lang" aria-label="Switch to English" title="Switch to English"><span>EN</span></button>
+      <button class="icon-btn theme-btn" type="button" data-action="toggle-theme" aria-label="어두운 화면으로" data-label-dark="어두운 화면으로" data-label-light="밝은 화면으로"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="mainNav" aria-label="메뉴" data-label-open="메뉴" data-label-close="메뉴 닫기"><svg class="ico i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</header></div>
+<div id="page"><main id="main" class="project-page" tabindex="-1">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="breadcrumb"><ol>
+      <li><a href="../../">홈</a></li>
+      <li><a href="../../?cat=all#projects">전체 프로젝트</a></li>
+      <li aria-current="page">AI Hub</li>
+    </ol></nav>
+    <header class="p-head" id="top">
+      <img class="p-icon" src="../../assets/icons/aihub.webp" width="72" height="72" alt="">
+      <div class="p-head-text">
+        <p class="p-kind">AI 도구 모음 · AI · 웹 서비스 · Android 앱</p>
+        <h1>AI Hub</h1>
+        <p class="p-summary">분야별로 고른 AI 도구 102개를 하고 싶은 일로 검색하고 비교하는 모음이에요.</p>
+        <p class="p-meta"><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span><span>상시 업데이트</span><span>업데이트 <time datetime="2026-12-23">2026. 12. 23.</time></span></p>
+      </div>
+      <div class="p-actions">
+        <div class="p-actions-main">
+          <a class="btn btn-primary" href="https://eunyool10.github.io/AI-Hub-By-EunYool/" target="_blank" rel="noopener">사이트 열기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          <a class="btn" href="../../aihub.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>개발 명세서 보기</a>
+          <a class="btn" href="https://github.com/EunYool10/AI-Hub-By-EunYool" target="_blank" rel="noopener" aria-label="GitHub 저장소"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+          <a class="btn" href="#android-app"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK</a>
+        </div>
+        <div class="p-actions-sub">
+          <button type="button" class="btn btn-quiet fav-btn" data-action="fav" data-id="aihub" aria-pressed="false" aria-label="즐겨찾기에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.7 18.2 21.5 12 18.3 5.8 21.5 7 14.7 2 9.8 8.9 8.8 12 2.5"/></svg><span>즐겨찾기</span></button>
+          <button type="button" class="btn btn-quiet cmp-btn" data-action="compare" data-id="aihub" aria-pressed="false" aria-label="비교에 담기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span>비교하기</span></button>
+          <div class="share" role="group" aria-label="공유">
+    <button type="button" class="icon-btn" data-action="copy-link" data-url="https://eunyool10.github.io/DevelopmentSpecification/projects/aihub/" aria-label="링크 복사" title="링크 복사"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+    <a class="icon-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Feunyool10.github.io%2FDevelopmentSpecification%2Fprojects%2Faihub%2F&amp;text=AI%20Hub%20%E2%80%94%20%EB%B6%84%EC%95%BC%EB%B3%84%EB%A1%9C%20%EA%B3%A0%EB%A5%B8%20AI%20%EB%8F%84%EA%B5%AC%20102%EA%B0%9C%EB%A5%BC%20%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC%EB%A1%9C%20%EA%B2%80%EC%83%89%ED%95%98%EA%B3%A0%20%EB%B9%84%EA%B5%90%ED%95%98%EB%8A%94%20%EB%AA%A8%EC%9D%8C%EC%9D%B4%EC%97%90%EC%9A%94." target="_blank" rel="noopener" aria-label="X에 공유" title="X에 공유"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feunyool10.github.io%2FDevelopmentSpecification%2Fprojects%2Faihub%2F" target="_blank" rel="noopener" aria-label="Facebook에 공유" title="Facebook에 공유"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <button type="button" class="icon-btn native-share" data-action="native-share" data-url="https://eunyool10.github.io/DevelopmentSpecification/projects/aihub/" data-title="AI Hub" data-text="분야별로 고른 AI 도구 102개를 하고 싶은 일로 검색하고 비교하는 모음이에요." aria-label="다른 앱으로 공유" title="다른 앱으로 공유" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+  </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="wrap p-layout">
+    <div class="p-main">
+      <figure class="p-hero-shot"><img src="../../assets/shots/aihub/pc.webp" width="1280" height="800" alt="PC로 연 첫 화면. 왼쪽에 분야 목록, 가운데에 도구 목록이 나와요" fetchpriority="high"></figure>
+      
+
+      <section class="p-sec" id="overview" aria-labelledby="h-overview">
+        <h2 id="h-overview">개요</h2>
+        <p class="lead-text">글쓰기, 디자인, 영상, 개발까지 분야별로 고른 AI 도구를 하고 싶은 일로 검색하고 비교하는 곳이에요. 도구 102개가 17개 분야로 나뉘어 있고, 도구마다 할 수 있는 일과 가격, 공식 사이트 주소, 설명을 마지막으로 확인한 날짜가 있어요.</p>
+        <h3 class="sub-title">만든 목적</h3>
+        <p>도구 이름을 몰라도 &#39;그림&#39;, &#39;PPT&#39;, &#39;무료 번역&#39;처럼 하고 싶은 일로 알맞은 AI 도구를 찾게 하는 것.</p>
+        <ul class="p-stats"><li><span class="stat-value">102</span><span class="stat-label">AI 도구</span></li><li><span class="stat-value">17</span><span class="stat-label">분야</span></li><li><span class="stat-value">3</span><span class="stat-label">가격 구분</span></li><li><span class="stat-value">2</span><span class="stat-label">로그인 방법</span></li></ul>
+      </section>
+
+      <section class="p-sec" id="features" aria-labelledby="h-features">
+        <h2 id="h-features">주요 기능</h2>
+        <ol class="feature-list"><li>&#39;자료 조사&#39;, &#39;영상 자막&#39;처럼 하고 싶은 일로 찾는 생활어 검색</li><li>AI 챗봇부터 에이전트까지 17개 분야와 무료 · 부분 무료 · 유료 필터</li><li>도구 상세: 할 수 있는 일 · 가격 · 비슷한 도구 · 확인 날짜</li><li>도구별 공유 링크, 최근 본 도구, 랜덤 뽑기</li><li>Google · 카카오 로그인과 즐겨찾기 동기화, 회원 탈퇴</li><li>문의하기: 한 계정에서 1분에 한 건, 하루 다섯 건까지</li></ol>
+      </section>
+
+      <section class="p-sec" id="details" aria-labelledby="h-details">
+        <h2 id="h-details">상세 기능 설명</h2>
+        <div class="detail"><h3>목록 관리</h3><p>문을 닫은 서비스는 목록에서 내리고, 모든 도구의 주소는 매주 점검해요. 도구마다 설명을 마지막으로 확인한 날짜가 함께 적혀 있어요.</p></div><div class="detail"><h3>개인정보</h3><p>로그인하지 않으면 모으는 개인정보가 없어요. 최근 본 도구와 검색어, 화면 설정은 브라우저에만 남아요. 로그인하면 이름, 이메일, 프로필 사진 주소, 즐겨찾기를 저장하고, 회원 탈퇴를 누르면 바로 지워져요.</p></div>
+      </section>
+
+      <section class="p-sec" id="lab" aria-labelledby="h-lab">
+        <h2 id="h-lab">체험실</h2>
+        <h3 class="sub-title">스크린샷 <span class="count">2</span></h3>
+    <ul class="gallery gallery-mixed"><li class=""><button type="button" class="shot" data-action="open-shot" data-index="0" aria-label="크게 보기: PC로 연 첫 화면. 왼쪽에 분야 목록, 가운데에 도구 목록이 나와요"><img src="../../assets/shots/aihub/pc-sm.webp" width="640" height="400" loading="lazy" decoding="async" alt="PC로 연 첫 화면. 왼쪽에 분야 목록, 가운데에 도구 목록이 나와요"></button><p class="shot-caption">PC로 연 첫 화면. 왼쪽에 분야 목록, 가운데에 도구 목록이 나와요</p></li><li class="shot-mobile"><button type="button" class="shot" data-action="open-shot" data-index="1" aria-label="크게 보기: 휴대폰으로 연 첫 화면"><img src="../../assets/shots/aihub/mobile-sm.webp" width="240" height="519" loading="lazy" decoding="async" alt="휴대폰으로 연 첫 화면"></button><p class="shot-caption">휴대폰으로 연 첫 화면</p></li></ul>
+    <h3 class="sub-title">미리보기</h3>
+    <div class="preview" id="preview" data-src="https://eunyool10.github.io/AI-Hub-By-EunYool/" data-size="pc">
+      <div class="preview-bar">
+        <div class="seg" role="group" aria-label="미리보기 크기">
+          <button type="button" data-action="preview-size" data-size="pc" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>PC</button>
+          <button type="button" data-action="preview-size" data-size="mobile" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>휴대폰</button>
+        </div>
+        <a class="btn btn-sm" href="https://eunyool10.github.io/AI-Hub-By-EunYool/" target="_blank" rel="noopener">새 창에서 열기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-placeholder">
+          <img src="../../assets/shots/aihub/pc-sm.webp" alt="" loading="lazy" width="640" height="400">
+          <div class="preview-cta"><button type="button" class="btn btn-primary" data-action="load-preview"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg>미리보기 불러오기</button><p>실제 사이트를 이 화면 안에 띄워요. 로그인과 설치는 새 창에서 열어 쓸 수 있어요.</p></div>
+        </div>
+      </div>
+    </div>
+      </section>
+
+      <section class="p-sec" id="tech" aria-labelledby="h-tech">
+        <h2 id="h-tech">기술 스택 · 개발 환경</h2>
+        <p class="tag-row"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">Firebase</span><span class="tag">GitHub Pages</span></p>
+        
+        <h3 class="sub-title">개발 환경</h3>
+        <ul class="plain-list"><li>Vite로 빌드해 GitHub Pages에 배포해요</li><li>로그인 · 즐겨찾기 · 문의는 Firebase에 저장해요</li><li>모든 도구 주소를 매주 자동으로 점검해요</li></ul>
+        <h3 class="sub-title">지원 플랫폼</h3>
+        <p>웹 · Android</p>
+      </section>
+
+      <section class="p-sec" id="changelog" aria-labelledby="h-changelog">
+        <h2 id="h-changelog">업데이트 이력</h2>
+        <ol class="timeline"><li class="tl-item">
+      <div class="tl-head"><time datetime="2026-12-23">2026. 12. 23.</time></div>
+      <div class="tl-body"><div class="tl-group tl-fixed"><p class="tl-label">수정</p><ul><li>보안 업데이트 (의존성 버전 올림)</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><time datetime="2026-12-16">2026. 12. 16.</time></div>
+      <div class="tl-body"><div class="tl-group tl-fixed"><p class="tl-label">수정</p><ul><li>링크 점검에서 찾은 바뀐 도구 주소</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><time datetime="2026-11-29">2026. 11. 29.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>목록 24개씩 더 보기, 새 아이콘, 공유 미리보기</li></ul></div><div class="tl-group tl-fixed"><p class="tl-label">수정</p><ul><li>좁은 화면에서 위쪽 메뉴가 줄바꿈되던 문제</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>밝은 화면 기본, 파란색 하나로 정리, 분야 아이콘 회색 통일</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><time datetime="2026-11-03">2026. 11. 3.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>문의 횟수 제한, 회원 탈퇴, 링크 미리보기, 홈 화면 설치</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><time datetime="2026-10-28">2026. 10. 28.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>로그인, 관리자 센터, 계정 북마크, 도구별 공유 링크, 비슷한 도구, 최근 본 도구</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>분야를 하고 싶은 일 기준으로 다시 나누고 모든 도구 설명을 다시 씀</li></ul></div></div>
+    </li><li class="tl-item">
+      <div class="tl-head"><time datetime="2026-10-27">2026. 10. 27.</time></div>
+      <div class="tl-body"><div class="tl-group tl-added"><p class="tl-label">추가</p><ul><li>GitHub Pages 배포</li></ul></div><div class="tl-group tl-improved"><p class="tl-label">개선</p><ul><li>화면 새 디자인과 새 파비콘</li></ul></div></div>
+    </li></ol><p class="more-links"><a href="../../aihub.html#hub-history"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>명세서의 전체 업데이트 기록</a></p>
+      </section>
+
+      <section class="p-sec" id="android-app" aria-labelledby="h-android">
+        <h2 id="h-android">Android 앱</h2>
+        <p class="muted">주소창 없이 사이트를 열어요. 사이트가 바뀌면 앱에서도 바로 바뀌어서 다시 받을 필요가 없어요.</p>
+        <ul class="apk-list"><li class="apk-row">
+    <img class="apk-icon" src="../../assets/icons/aihub.webp" width="48" height="48" alt="" loading="lazy">
+    <div class="apk-main">
+      <p class="apk-name">AI Hub</p>
+      <p class="apk-type">웹 앱</p>
+    </div>
+    <dl class="apk-facts">
+      <div><dt>앱 버전</dt><dd class="mono">1.0.0</dd></div>
+      <div><dt>파일 크기</dt><dd title="473,916 바이트">463 KB</dd></div>
+      <div><dt>지원</dt><dd>Android 7.0 이상</dd></div>
+      <div><dt>업데이트</dt><dd><time datetime="2026-11-10">2026. 11. 10.</time></dd></div>
+    </dl>
+    <a class="btn btn-primary apk-dl" href="../../apk/aihub.apk" download aria-label="APK 받기: AI Hub (463 KB)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK 받기</a>
+  </li></ul>
+        <details class="install-steps">
+    <summary>설치 방법</summary>
+    <ol><li>휴대폰에서 [APK 받기]를 눌러 파일을 내려받아요.</li><li>알림이나 다운로드 목록에서 받은 파일을 열어요.</li><li>처음이라면 휴대폰이 묻는 ‘출처를 알 수 없는 앱 설치’를 이 브라우저에 허용해요.</li><li>[설치]를 누르면 홈 화면에 앱이 생겨요.</li></ol>
+  </details>
+      </section>
+
+      <section class="p-sec" id="spec" aria-labelledby="h-spec">
+        <h2 id="h-spec">개발 명세서</h2>
+        <a class="spec-card" href="../../aihub.html">
+          <svg class="ico spec-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span class="spec-card-text"><strong>AI Hub 개발 명세서</strong><span>기능 · 화면 · 데이터 · 운영 방식까지 항목별로 정리한 명세서예요. 목차와 검색, 인쇄를 지원해요.</span><small>명세서 기준 main 11edd94</small></span>
+          <svg class="ico spec-card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </section>
+    </div>
+
+    <aside class="p-aside" aria-labelledby="h-info">
+      <div class="info-box">
+        <h2 id="h-info">프로젝트 정보</h2>
+        <dl class="info-list"><div><dt>종류</dt><dd>AI 도구 모음</dd></div><div><dt>분류</dt><dd>AI · 웹 서비스 · Android 앱</dd></div><div><dt>상태</dt><dd><span class="status status-live"><span class="status-dot" aria-hidden="true"></span>운영 중</span></dd></div><div><dt>버전</dt><dd><span>상시 업데이트</span></dd></div><div><dt>지원 플랫폼</dt><dd>웹 · Android</dd></div><div><dt>최근 업데이트</dt><dd><time datetime="2026-12-23">2026. 12. 23.</time></dd></div><div><dt>저장소 만든 날</dt><dd><time datetime="2026-08-23">2026. 8. 23.</time></dd></div><div><dt>명세서 등록</dt><dd><time datetime="2026-10-28">2026. 10. 28.</time></dd></div></dl>
+        <ul class="info-links">
+          <li><a class="" href="https://eunyool10.github.io/AI-Hub-By-EunYool/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>사이트 열기</a></li>
+          
+          <li><a href="../../aihub.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>개발 명세서 보기</a></li>
+          <li><a class="" href="https://github.com/EunYool10/AI-Hub-By-EunYool" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub 저장소</a></li>
+          <li><a href="../../apk/aihub.apk" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>APK · 463 KB</a></li>
+        </ul>
+      </div>
+      <nav class="toc" aria-label="개요">
+        <ul><li><a href="#overview" data-toc="overview">개요</a></li><li><a href="#features" data-toc="features">주요 기능</a></li><li><a href="#details" data-toc="details">상세 기능 설명</a></li><li><a href="#lab" data-toc="lab">체험실</a></li><li><a href="#tech" data-toc="tech">기술 스택 · 개발 환경</a></li><li><a href="#changelog" data-toc="changelog">업데이트 이력</a></li><li><a href="#android-app" data-toc="android-app">Android 앱</a></li><li><a href="#spec" data-toc="spec">개발 명세서</a></li></ul>
+      </nav>
+    </aside>
+  </div>
+
+  <nav class="wrap pager" aria-label="다음 프로젝트">
+    <a class="pager-link" href="../../projects/schoolfix/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span><small>이전 프로젝트</small>SchoolFix AI</span></a>
+    <a class="pager-link pager-next" href="../../projects/egggame/"><span><small>다음 프로젝트</small>계란이의 모험</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </nav>
+</main>
+<dialog class="lightbox" id="lightbox" aria-label="스크린샷">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-bar">
+      <p id="lightboxCaption"></p>
+      <span class="mono" id="lightboxCount"></span>
+      <button type="button" class="icon-btn" data-action="shot-prev" aria-label="이전 사진"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button type="button" class="icon-btn" data-action="shot-next" aria-label="다음 사진"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <button type="button" class="icon-btn" data-action="close-lightbox" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<div class="compare-tray" id="compareTray" hidden role="region" aria-label="비교할 프로젝트">
+  <div class="wrap tray-inner">
+    <p class="tray-title">비교할 프로젝트 <span class="mono">0/2</span></p>
+    <ul class="tray-list"></ul>
+    <div class="tray-actions">
+      <button type="button" class="btn btn-sm btn-quiet" data-action="compare-clear">비우기</button>
+      <a class="btn btn-sm btn-primary is-disabled" href="../../compare.html" aria-disabled="true" tabindex="-1">비교하기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</div></div>
+<div id="ftr"><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-sm" href="../../"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-text">Development Specification</span></a>
+      <p>은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오</p>
+    </div>
+    <nav class="footer-nav" aria-label="전체 프로젝트">
+      <h2>전체 프로젝트</h2>
+      <ul><li><a href="../../projects/golmokclaw/">골목 뽑기방</a></li><li><a href="../../projects/lastroom/">마지막 방 — 특수청소부의 기록</a></li><li><a href="../../projects/fruitarcade/">상큼 과일 아케이드 존</a></li><li><a href="../../projects/schoolfix/">SchoolFix AI</a></li><li><a href="../../projects/aihub/">AI Hub</a></li><li><a href="../../projects/egggame/">계란이의 모험</a></li><li><a href="../../projects/logicmaze/">논리 미궁: 대우의 열쇠</a></li><li><a href="../../projects/one-year-diary/">한 해 뒤의 나에게</a></li></ul>
+    </nav>
+    <nav class="footer-nav" aria-label="문의">
+      <h2>문의</h2>
+      <ul>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/issues" target="_blank" rel="noopener">잘못된 내용 · 열리지 않는 링크</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/security/advisories/new" target="_blank" rel="noopener">보안 문제 비공개 신고</a></li>
+        <li><a href="../../compare.html">프로젝트 비교</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><p>© 2026 은율 · Development Specification</p></div>
+</footer></div>
+<div id="chrome"><button class="to-top" type="button" data-action="to-top" aria-label="맨 위로" title="맨 위로"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script type="module" src="../../assets/js/app.js?v=d6fd7c456d"></script>
+</body>
+</html>

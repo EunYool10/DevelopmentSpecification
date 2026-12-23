@@ -7,19 +7,38 @@
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <title>한 해 뒤의 나에게 개발 명세서</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>">
+<link rel="icon" href="assets/icons/one-year-diary.webp" type="image/webp">
+<link rel="canonical" href="https://eunyool10.github.io/DevelopmentSpecification/one-year-diary-spec.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Development Specification">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="한 해 뒤의 나에게 개발 명세서">
+<meta property="og:description" content="한 해 뒤의 나에게 — 하루 한 문장을 기록하고 작성일로부터 1년 뒤에 다시 읽는 일기 서비스 개발 명세서">
+<meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/one-year-diary-spec.html">
+<meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/one-year-diary.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/one-year-diary.jpg">
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/spec.css?v=20261201">
+<link rel="stylesheet" href="assets/spec.css?v=20261224">
 </head>
-<body class="page-schoolfix">
+<body class="page-schoolfix" data-project="one-year-diary">
 <a class="skip-link" href="#overview">본문으로 건너뛰기</a>
 <header class="topbar"><div class="topbar-inner">
-<a class="topbar-brand" href="index.html"><span aria-hidden="true">‹</span><span class="brand-label">명세서 선택</span></a>
+<a class="topbar-brand" href="projects/one-year-diary/" title="프로젝트 소개로"><span aria-hidden="true">‹</span><span class="brand-label">프로젝트 소개</span></a>
 <nav class="topbar-tabs" aria-label="명세서 섹션 바로가기">
 <a class="tab tone-green" href="#overview">개요</a><a class="tab tone-blue" href="#features">기능</a><a class="tab tone-violet" href="#privacy">저장 · 공개</a>
-</nav></div></header>
+</nav>
+<div class="topbar-actions">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+</div></div></header>
 <main id="main">
 <section class="landing" id="top"><div class="landing-inner">
 <p class="eyebrow">개발 명세서 · 하루 한 문장 일기</p>
@@ -67,5 +86,7 @@
 </article>
 </section>
 </main>
-<footer><p class="footer-meta">© 2026 · Development Specification</p></footer>
-</body></html>
+<footer><nav class="footer-links" aria-label="사이트"><a href="projects/one-year-diary/">프로젝트 소개</a> <a href="index.html#projects">전체 프로젝트</a></nav><p class="footer-meta">© 2026 · Development Specification</p></footer>
+<script src="assets/spec-link.js?v=20261224"></script>
+</body>
+</html>

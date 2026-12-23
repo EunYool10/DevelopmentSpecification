@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없어요 | Development Specification</title>
+<meta name="description" content="은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Development Specification">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="페이지를 찾을 수 없어요 | Development Specification">
+<meta property="og:description" content="은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오">
+<meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Development Specification">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="페이지를 찾을 수 없어요 | Development Specification">
+<meta name="twitter:description" content="은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오">
+<meta name="twitter:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/home.jpg">
+<link rel="icon" href="/DevelopmentSpecification/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/DevelopmentSpecification/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/DevelopmentSpecification/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/DevelopmentSpecification/assets/site.css?v=d6fd7c456d">
+<link rel="preload" href="/DevelopmentSpecification/data/projects.json?v=d6fd7c456d" as="fetch" crossorigin>
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('devspec:lang')||'null');if(l==='en'){d.lang='en';d.classList.add('lang-pending')}}catch(e){}})();</script>
+<script type="importmap">{"imports":{"/DevelopmentSpecification/assets/js/view.js":"/DevelopmentSpecification/assets/js/view.js?v=d6fd7c456d","/DevelopmentSpecification/assets/js/i18n.js":"/DevelopmentSpecification/assets/js/i18n.js?v=d6fd7c456d"}}</script>
+</head>
+<body data-page="404" data-root="/DevelopmentSpecification/" data-build="d6fd7c456d">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div id="hdr"><header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="/DevelopmentSpecification/" aria-label="Development Specification — 홈">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <span class="brand-text">Development<span class="brand-break"> </span>Specification</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+      <ul><li><a href="/DevelopmentSpecification/" data-nav="home">홈</a></li><li><a href="/DevelopmentSpecification/?cat=all#projects" data-nav="all" data-cat="all">전체 프로젝트</a></li><li><a href="/DevelopmentSpecification/?cat=game#projects" data-nav="game" data-cat="game">게임</a></li><li><a href="/DevelopmentSpecification/?cat=web#projects" data-nav="web" data-cat="web">웹 서비스</a></li><li><a href="/DevelopmentSpecification/?cat=ai#projects" data-nav="ai" data-cat="ai">AI 프로젝트</a></li><li><a href="/DevelopmentSpecification/#android" data-nav="android">Android 앱</a></li><li><a href="/DevelopmentSpecification/#about" data-nav="about">소개</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" type="button" data-action="toggle-lang" aria-label="Switch to English" title="Switch to English"><span>EN</span></button>
+      <button class="icon-btn theme-btn" type="button" data-action="toggle-theme" aria-label="어두운 화면으로" data-label-dark="어두운 화면으로" data-label-light="밝은 화면으로"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="mainNav" aria-label="메뉴" data-label-open="메뉴" data-label-close="메뉴 닫기"><svg class="ico i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+</header></div>
+<div id="page"><main id="main" class="wrap notfound" tabindex="-1">
+  <p class="mono notfound-code">404</p>
+  <h1>페이지를 찾을 수 없어요</h1>
+  <p>주소가 바뀌었거나 없는 페이지예요. 전체 프로젝트에서 찾아보세요.</p>
+  <p class="notfound-actions"><a class="btn btn-primary" href="/DevelopmentSpecification/">홈으로</a><a class="btn" href="/DevelopmentSpecification/?cat=all#projects">전체 프로젝트</a></p>
+</main></div>
+<div id="ftr"><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-sm" href="/DevelopmentSpecification/"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-text">Development Specification</span></a>
+      <p>은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오</p>
+    </div>
+    <nav class="footer-nav" aria-label="전체 프로젝트">
+      <h2>전체 프로젝트</h2>
+      <ul><li><a href="/DevelopmentSpecification/projects/golmokclaw/">골목 뽑기방</a></li><li><a href="/DevelopmentSpecification/projects/lastroom/">마지막 방 — 특수청소부의 기록</a></li><li><a href="/DevelopmentSpecification/projects/fruitarcade/">상큼 과일 아케이드 존</a></li><li><a href="/DevelopmentSpecification/projects/schoolfix/">SchoolFix AI</a></li><li><a href="/DevelopmentSpecification/projects/aihub/">AI Hub</a></li><li><a href="/DevelopmentSpecification/projects/egggame/">계란이의 모험</a></li><li><a href="/DevelopmentSpecification/projects/logicmaze/">논리 미궁: 대우의 열쇠</a></li><li><a href="/DevelopmentSpecification/projects/one-year-diary/">한 해 뒤의 나에게</a></li></ul>
+    </nav>
+    <nav class="footer-nav" aria-label="문의">
+      <h2>문의</h2>
+      <ul>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/issues" target="_blank" rel="noopener">잘못된 내용 · 열리지 않는 링크</a></li>
+        <li><a class="" href="https://github.com/EunYool10/DevelopmentSpecification/security/advisories/new" target="_blank" rel="noopener">보안 문제 비공개 신고</a></li>
+        <li><a href="/DevelopmentSpecification/compare.html">프로젝트 비교</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><p>© 2026 은율 · Development Specification</p></div>
+</footer></div>
+<div id="chrome"><button class="to-top" type="button" data-action="to-top" aria-label="맨 위로" title="맨 위로"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script type="module" src="/DevelopmentSpecification/assets/js/app.js?v=d6fd7c456d"></script>
+</body>
+</html>

@@ -7,22 +7,35 @@
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <title>논리 미궁 개발 명세서</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗝️</text></svg>">
+<link rel="icon" href="assets/icons/logicmaze.webp" type="image/webp">
+<link rel="canonical" href="https://eunyool10.github.io/DevelopmentSpecification/logicmaze.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Development Specification">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="논리 미궁: 대우의 열쇠 개발 명세서">
+<meta property="og:description" content="논리 미궁: 대우의 열쇠 v4.2.1 — 명제의 대우를 골라 다섯 개의 방을 탈출하는 고1 공통수학 명제 논리 퀴즈 게임의 개발 명세서">
+<meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/logicmaze.html">
+<meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/logicmaze.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/logicmaze.jpg">
+<script>(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/spec.css?v=20261201">
+<link rel="stylesheet" href="assets/spec.css?v=20261224">
 </head>
-<body class="page-maze">
+<body class="page-maze" data-project="logicmaze">
 
 <a class="skip-link" href="#play">본문으로 건너뛰기</a>
 
 <!-- ═══════ TOP BAR ═══════ -->
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
-    <a class="topbar-brand" href="index.html" title="명세서 선택으로">
+    <a class="topbar-brand" href="projects/logicmaze/" title="프로젝트 소개로">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg>
-      <span class="brand-label">명세서 선택</span>
+      <span class="brand-label">프로젝트 소개</span>
     </a>
     <nav class="topbar-tabs" aria-label="명세서 섹션 바로가기">
       <a class="tab tone-indigo" href="#play" data-section="play"><span class="lbl-long">게임</span><span class="lbl-short">게임</span></a>
@@ -31,6 +44,10 @@
       <a class="tab tone-violet" href="#account" data-section="account"><span class="lbl-long">계정 · 운영</span><span class="lbl-short">계정</span></a>
     </nav>
     <div class="topbar-actions">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
       <button class="icon-btn" id="printBtn" type="button" title="인쇄 / PDF로 저장" aria-label="인쇄 또는 PDF로 저장">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
       </button>
@@ -367,7 +384,8 @@
 <!-- ── FOOTER ── -->
 <footer>
   <nav class="footer-links" aria-label="다른 명세서">
-    <a href="index.html">명세서 선택</a>
+    <a href="projects/logicmaze/">프로젝트 소개</a>
+    <a href="index.html#projects">전체 프로젝트</a>
     <a href="fruitarcade.html">상큼 과일 아케이드 존</a>
     <a href="schoolfix.html">SchoolFix AI</a>
     <a href="egggame.html">계란이의 모험</a>
@@ -404,6 +422,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/spec.js?v=20261201"></script>
+<script src="assets/spec.js?v=20261224"></script>
+<script src="assets/spec-link.js?v=20261224"></script>
 </body>
 </html>
