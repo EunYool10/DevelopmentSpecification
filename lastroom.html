@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="마지막 방 — 특수청소부의 기록 v1.5.2 — 고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 1인칭 추리 게임의 개발 명세서">
+<meta name="description" content="마지막 방 — 특수청소부의 기록 v1.6.0 — 고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 1인칭 추리 게임의 개발 명세서">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <title>마지막 방 개발 명세서</title>
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Development Specification">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="마지막 방 — 특수청소부의 기록 개발 명세서">
-<meta property="og:description" content="마지막 방 — 특수청소부의 기록 v1.5.2 — 고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 1인칭 추리 게임의 개발 명세서">
+<meta property="og:description" content="마지막 방 — 특수청소부의 기록 v1.6.0 — 고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 1인칭 추리 게임의 개발 명세서">
 <meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/lastroom.html">
 <meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/lastroom.jpg">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,7 @@
 <!-- ═══════ PAGE HEADER ═══════ -->
 <section class="landing" id="top" aria-labelledby="pageTitle">
  <div class="landing-inner">
-  <p class="eyebrow">개발 명세서 · v1.5.2</p>
+  <p class="eyebrow">개발 명세서 · v1.6.0</p>
   <h1 class="landing-title" id="pageTitle">마지막 방 — 특수청소부의 기록</h1>
   <p class="landing-sub">고인이 남긴 방을 치우고, 남겨진 물건으로 마지막 이야기를 듣는 <strong>1인칭 추리 게임</strong>. 방 한 칸이 이야기 하나인 옴니버스 구성이고, 장마다 현장 정리 → 유품 조사 → 사건 재구성 순서로 진행합니다.</p>
   <div class="stat-row">
@@ -84,11 +84,11 @@
   <div class="ext-links">
     <a class="ext-link" href="https://eunyool10.github.io/LastRoom/" target="_blank" rel="noopener">웹사이트 바로가기
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-    <a class="ext-link ext-link-sub" href="https://github.com/EunYool10/LastRoom/releases/download/v1.5.2/LastRoom-1.5.2-android.apk">APK 다운로드
+    <a class="ext-link ext-link-sub" href="https://github.com/EunYool10/LastRoom/releases/download/v1.6.0/LastRoom-1.6.0-android.apk">APK 다운로드
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
   </div>
-  <p class="ext-note">APK: 안드로이드 7.0 이상 · 65,207,874바이트 (62.2MiB) · 베타 1.5.2 · 게임 전체가 휴대폰에 설치되고, 새 버전이 나오면 게임에서 알려 줍니다.</p>
-  <p class="doc-meta">기준: v1.5.2 (2026-12-13) · 작성 2026-11-02</p>
+  <p class="ext-note">APK: 안드로이드 7.0 이상 · 67,854,115바이트 (64.7MiB) · 베타 1.6.0 · 게임 전체가 휴대폰에 설치되고, 새 버전이 나오면 게임에서 알려 줍니다.</p>
+  <p class="doc-meta">기준: v1.6.0 (2026-12-24) · 작성 2026-11-02</p>
   <p class="landing-hint"><kbd>/</kbd> 키를 눌러 목차와 내용을 바로 검색할 수 있습니다.</p>
  </div>
 </section>
@@ -421,10 +421,10 @@
       <table>
         <thead><tr><th scope="col">기기</th><th scope="col">받는 것</th><th scope="col">단계</th></tr></thead>
         <tbody>
-          <tr><td class="nowrap"><strong>Windows</strong></td><td>설치 파일 (약 62MB)</td><td class="nowrap">정식 1.5.2</td></tr>
-          <tr><td class="nowrap"><strong>Android</strong></td><td>APK (Android 7.0 이상, 약 62MB)</td><td class="nowrap">베타 1.5.2</td></tr>
-          <tr><td class="nowrap"><strong>Mac</strong></td><td>앱 압축 파일 (Apple 칩 · Intel, 약 94MB)</td><td class="nowrap">베타 1.5.2</td></tr>
-          <tr><td class="nowrap"><strong>iPhone · iPad · 브라우저</strong></td><td>설치 없이 웹에서 실행, 홈 화면에 추가 가능 (처음 약 75MB)</td><td class="nowrap">베타 1.5.2</td></tr>
+          <tr><td class="nowrap"><strong>Windows</strong></td><td>설치 파일 (약 65MB)</td><td class="nowrap">정식 1.6.0</td></tr>
+          <tr><td class="nowrap"><strong>Android</strong></td><td>APK (Android 7.0 이상, 약 65MB)</td><td class="nowrap">베타 1.6.0</td></tr>
+          <tr><td class="nowrap"><strong>Mac</strong></td><td>앱 압축 파일 (Apple 칩 · Intel, 약 97MB)</td><td class="nowrap">베타 1.6.0</td></tr>
+          <tr><td class="nowrap"><strong>iPhone · iPad · 브라우저</strong></td><td>설치 없이 웹에서 실행, 홈 화면에 추가 가능 (처음 약 78MB)</td><td class="nowrap">베타 1.6.0</td></tr>
         </tbody>
       </table>
     </div>
@@ -449,6 +449,7 @@
       <table>
         <thead><tr><th scope="col">버전</th><th scope="col">날짜</th><th scope="col">내용</th></tr></thead>
         <tbody>
+          <tr><td class="nowrap">v1.6.0</td><td class="nowrap">2026. 12. 24.</td><td>다섯 방을 실제 사람이 살던 집처럼 다시 꾸밈: 방마다 다른 벽지 · 바닥 · 천장 재질(고시원 줄무늬 벽지와 나무 무늬 장판, 반지하 꽃무늬 벽지와 노란 장판, 오피스텔 분홍 실크 벽지와 밝은 마루, 원룸 데코타일, 아파트 남색 벽지와 마루), 벽지 이음매 · 걸레받이 · 천장 몰딩, 구석 먼지 · 가구 밑 그늘 · 스위치와 문손잡이 둘레 손때, 반지하 곰팡이와 하수관 이음매 누수 자국, 고시원 책상(가장자리 띠 · 서랍 레일 · 전선 구멍 · 컵 자국)과 침대 머리판 · 이불 무늬를 실제 크기로, 원룸 가구 색, 창으로 드는 빛과 그림자, 천장 전등 그림자, 형광등 깜빡임에 맞춰 어두워지는 관, 화질 높음에서 벽과 바닥에 번지는 빛, 옅어진 방 안 안개. 창 유리의 하얀 점, 링 라이트의 큰 그림자, 하얗게 날아가던 흰 가구, 울퉁불퉁하던 게임 의자 가죽, 네모났던 파리 모양 수정</td></tr>
           <tr><td class="nowrap">v1.5.2</td><td class="nowrap">2026. 12. 13.</td><td>2장 유품 · 쓰레기 · 가구를 글에 적힌 모습 그대로 다시 만듦(안경 다리 테이프, 목도리 글씨와 바늘, 글과 같은 온도계 눈금, 통장 뒷면 손글씨, 자개함 바닥 자국, 난로 거미줄과 빈 재받이, 걷어 둔 이불, 흩어진 핫팩 껍질과 고지서), 2 · 3 · 4장 액자 사진이 옆으로 누워 있던 문제, 휴대폰 · 노트북 화면이 하얗게 번지던 문제, 자개함 윗면 무늬가 불빛에 가려지던 문제 수정</td></tr>
           <tr><td class="nowrap">v1.5.1</td><td class="nowrap">2026. 11. 30.</td><td>새 원피스(둥근 흰 깃 · 진주 단추 · 벨트와 버클 · 치마 주름 · 또렷한 접힌 자국)와 위생복(셔츠 깃 · 단추 앞섶 · 앞으로 접은 소매와 고무 소맷단 · 소매의 밀가루 · 부직포 위생모)을 자세하게 다시 만듦, 가격표 · 이름표가 옷감에 묻혀 잘리던 문제 수정, 내려받기 사이트에 업데이트 소식 페이지(버전별 소식 · 모델 전후 사진 · 장별 소품 모음) 추가</td></tr>
           <tr><td class="nowrap">v1.5.0</td><td class="nowrap">2026. 11. 29.</td><td>이어 하기(단계 · 현장 상태 자동 저장, 처음 화면 '이어 하기'), 다른 창 · 앱으로 가면 현장 자동 멈춤, 게임패드, 키 바꾸기, 설정 '글자' 쪽(글자 크기 · 자막 시간 · 자막 바탕), 기록 보관소, 사건 재구성만 다시 하기, 처음 화면 '다른 앱' 목록, 이불 · 게이밍 의자 · 여행 가방 · 식판 · 걸어 둔 옷 · 삼각김밥 · 샐러드 · 개어 둔 옷 새 모델, 5장 벽 그림을 실제 종이로 바꿔 문 · 창 · 가구를 피해 붙임, 2장 물 자국 수정, 침대 · 물건 · 콘센트가 겹치거나 파묻히던 곳 수정</td></tr>

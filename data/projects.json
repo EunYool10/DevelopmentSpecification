@@ -195,10 +195,10 @@
       "categories": ["game", "android"],
       "status": "released",
       "statusNote": { "ko": "Windows 정식 · Android · Mac · 웹은 테스트 베타", "en": "Windows stable · Android, Mac and web in beta" },
-      "version": "1.5.2",
+      "version": "1.6.0",
       "startedAt": "2026-11-02",
       "addedAt": "2026-11-02",
-      "updatedAt": "2026-12-13",
+      "updatedAt": "2026-12-24",
       "platforms": ["windows", "android", "mac", "web"],
       "technologies": ["Godot 4.7", "GDScript"],
       "environment": [
@@ -254,18 +254,34 @@
       "githubUrl": "https://github.com/EunYool10/LastRoom",
       "releasesUrl": "https://github.com/EunYool10/LastRoom/releases",
       "specificationUrl": "lastroom.html",
-      "specVersion": "v1.5.2",
+      "specVersion": "v1.6.0",
       "historyUrl": "lastroom.html#lr-history",
       "apk": {
-        "url": "https://github.com/EunYool10/LastRoom/releases/download/v1.5.2/LastRoom-1.5.2-android.apk",
-        "size": 65207874,
+        "url": "https://github.com/EunYool10/LastRoom/releases/download/v1.6.0/LastRoom-1.6.0-android.apk",
+        "size": 67854115,
         "minAndroid": "7.0",
-        "version": "1.5.2",
+        "version": "1.6.0",
         "beta": true,
-        "updatedAt": "2026-12-13",
+        "updatedAt": "2026-12-24",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.6.0", "date": "2026-12-24",
+          "added": [
+            { "ko": "방마다 다른 벽지 · 바닥 · 천장 재질과 이음매 · 걸레받이 · 천장 몰딩", "en": "Distinct wallpaper, floor and ceiling materials per room, with seams, baseboards and crown molding" },
+            { "ko": "구석 먼지 · 가구 밑 그늘 · 손때 · 반지하 곰팡이와 물 자국처럼 오래 산 집의 흔적", "en": "Lived-in wear: corner dust, shadows under furniture, hand marks, and mold and water stains in the basement flat" },
+            { "ko": "창으로 드는 빛과 그림자, 전등 그림자, 벽과 바닥에 번지는 빛", "en": "Window light and shadows, ceiling-light shadows and bounced light" }
+          ],
+          "fixed": [
+            { "ko": "창 유리의 하얀 점, 링 라이트의 큰 그림자, 하얗게 날아가던 흰 가구", "en": "A white dot on window glass, the ring light's large shadow and blown-out white furniture" },
+            { "ko": "울퉁불퉁하던 게임 의자 가죽과 네모났던 파리", "en": "Lumpy gaming-chair leather and boxy flies" }
+          ],
+          "improved": [
+            { "ko": "고시원 책상 · 침대 · 이불을 실제 가구처럼 다시 만들고, 원룸 가구는 다른 색과 무늬로", "en": "Rebuilt the gosiwon desk, bed and blanket like real furniture, and gave the studio its own colors" },
+            { "ko": "방 안 안개를 옅게 해서 물건이 더 또렷하게", "en": "Lighter haze so objects read more clearly" }
+          ]
+        },
         {
           "version": "1.5.2", "date": "2026-12-13",
           "added": [
