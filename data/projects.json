@@ -20,7 +20,7 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.24.4",
+      "version": "1.25.0",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
       "updatedAt": "2026-12-25",
@@ -89,17 +89,28 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.24.4",
+      "specVersion": "v1.25.0",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.4/GolmokClaw-1.24.4.apk",
-        "size": 66260568,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.25.0/GolmokClaw-1.25.0.apk",
+        "size": 67772856,
         "minAndroid": "7.0",
-        "version": "1.24.4",
+        "version": "1.25.0",
         "updatedAt": "2026-12-25",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.25.0", "date": "2026-12-25",
+          "added": [
+            { "ko": "지하 창고를 새로 지음: 호두나무 보관장 · 격자 천장 · 짙은 돌 바닥", "en": "Basement storeroom rebuilt: walnut cabinets, coffered ceiling, dark stone floor" }
+          ],
+          "improved": [
+            { "ko": "1층 가게: 보 천장 · 줄 조명 · 테라초 바닥 · 호두나무 판벽 · 녹색 홈 판 벽 · 가죽 벤치", "en": "Ground-floor shop: beamed ceiling, slot lights, terrazzo floor, walnut wainscot, fluted green wall, leather benches" },
+            { "ko": "2층 홀 · 놀이방 · 사물함 방: 헤링본 마루 · 우물 천장 · 호두나무 판벽 · 황동 간판", "en": "Floor 2 hall, playroom and locker room: herringbone floor, tray ceiling, walnut wainscot, brass signs" },
+            { "ko": "직원 통로와 계단: 돌 계단 · 황동 코 · 호두나무 손잡이, 드러난 배관을 천장 속으로", "en": "Staff corridor and stairs: stone steps, brass nosings, walnut rails; exposed pipes hidden in the ceiling" }
+          ]
+        },
         {
           "version": "1.24.4", "date": "2026-12-25",
           "added": [
