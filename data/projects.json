@@ -20,10 +20,10 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.24.3",
+      "version": "1.24.4",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
-      "updatedAt": "2026-12-24",
+      "updatedAt": "2026-12-25",
       "platforms": ["windows", "android"],
       "technologies": ["Godot 4.7", "GDScript", "Node.js", "WebSocket", "Render"],
       "environment": [
@@ -89,17 +89,31 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.24.3",
+      "specVersion": "v1.24.4",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.3/GolmokClaw-1.24.3.apk",
-        "size": 64392075,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.4/GolmokClaw-1.24.4.apk",
+        "size": 66260568,
         "minAndroid": "7.0",
-        "version": "1.24.3",
-        "updatedAt": "2026-12-24",
+        "version": "1.24.4",
+        "updatedAt": "2026-12-25",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.24.4", "date": "2026-12-25",
+          "added": [
+            { "ko": "3.5층 세미나실 · 대회의실 · 회의실 3~8 · 창고", "en": "Seminar room, boardroom, meeting rooms 3-8 and a storeroom on floor 3.5" },
+            { "ko": "골목 문화회관 CCTV 16대 · 유리문 안 전실 · 무대 뒤 내선 전화와 무전기", "en": "16 CCTV cameras, a glass-door vestibule, backstage phones and radios at the culture hall" }
+          ],
+          "fixed": [
+            { "ko": "문틀 · 걸레받이 · 난간 · 가스관 겹침, 운영진 태블릿 목록 겹침", "en": "Overlapping door frames, baseboards, railings, gas pipe and the staff tablet list" }
+          ],
+          "improved": [
+            { "ko": "전체 도감을 펼친 책 모양으로, 내 방을 처음부터 새로 꾸밈", "en": "Collection book redesigned as an open book; my room rebuilt from scratch" },
+            { "ko": "무대 조명 · 안내 데스크 · 방송 장비 · 자동차와 버스 실내 · 동쪽 터널", "en": "Stage lights, info desk, broadcast gear, car and bus interiors, east tunnel" }
+          ]
+        },
         {
           "version": "1.24.3", "date": "2026-12-24",
           "added": [],
