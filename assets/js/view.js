@@ -624,7 +624,7 @@ export function renderProjectMain(ctx) {
 </main>
 <dialog class="lightbox" id="lightbox" aria-label="${esc(t(lang, 'labGallery'))}">
   <div class="lightbox-inner">
-    <img id="lightboxImg" src="" alt="">
+    <img id="lightboxImg" alt="">
     <div class="lightbox-bar">
       <p id="lightboxCaption"></p>
       <span class="mono" id="lightboxCount"></span>
