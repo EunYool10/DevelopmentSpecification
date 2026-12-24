@@ -20,10 +20,10 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.24.1",
+      "version": "1.24.2",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "platforms": ["windows", "android"],
       "technologies": ["Godot 4.7", "GDScript", "Node.js", "WebSocket", "Render"],
       "environment": [
@@ -89,17 +89,32 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.24.1",
+      "specVersion": "v1.24.2",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.1/GolmokClaw-1.24.1.apk",
-        "size": 64330489,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.2/GolmokClaw-1.24.2.apk",
+        "size": 64387906,
         "minAndroid": "7.0",
-        "version": "1.24.1",
-        "updatedAt": "2026-12-23",
+        "version": "1.24.2",
+        "updatedAt": "2026-12-24",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.24.2", "date": "2026-12-24",
+          "added": [
+            { "ko": "골목 문화회관 로비의 ㄱ자 계단 · 안내 데스크 · 층별 안내판, 복도의 옛 골목 사진 전시", "en": "An L-shaped staircase, an information desk and a floor directory in the culture hall lobby, and old alley photos in the corridor" },
+            { "ko": "대강당 · 소강당 의자마다 좌석 번호와 열 번호, 대강당 객석 위 조명 트러스와 무대 조명 아홉 대", "en": "Seat and row numbers in both halls, and a lighting truss with nine stage lights above the main hall" }
+          ],
+          "fixed": [
+            { "ko": "부조종실과 대강당 2층 입구에 걸려 들어가지 못하던 문제", "en": "The control booth and the main hall balcony entrance could not be entered" },
+            { "ko": "소강당 문과 대강당 비상구 문이 벽 · 계단과 겹치던 문제", "en": "Small hall and main hall exit doors overlapped walls and stairs" }
+          ],
+          "improved": [
+            { "ko": "부조종실을 이중 유리창 · 조정 책상 · 장비 랙 두 대 · 인터컴으로 새로 꾸밈", "en": "The control booth rebuilt with double glazing, a wide console desk, two equipment racks and an intercom" },
+            { "ko": "운영진이 헤어짐 인사 · 좋아하는 것 · 층마다 있는 곳을 알아듣고 대답함", "en": "Staff understand goodbyes and answer what they like and what is on each floor" }
+          ]
+        },
         {
           "version": "1.24.1", "date": "2026-12-23",
           "added": [

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="골목 뽑기방 v1.24.1 — 늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 기계에서 인형을 뽑는 3D 게임의 개발 명세서">
+<meta name="description" content="골목 뽑기방 v1.24.2 — 늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 기계에서 인형을 뽑는 3D 게임의 개발 명세서">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <title>골목 뽑기방 개발 명세서</title>
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Development Specification">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="골목 뽑기방 개발 명세서">
-<meta property="og:description" content="골목 뽑기방 v1.24.1 — 늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 기계에서 인형을 뽑는 3D 게임의 개발 명세서">
+<meta property="og:description" content="골목 뽑기방 v1.24.2 — 늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 기계에서 인형을 뽑는 3D 게임의 개발 명세서">
 <meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/golmokclaw.html">
 <meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/golmokclaw.jpg">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,7 @@
 <!-- ═══════ PAGE HEADER ═══════ -->
 <section class="landing" id="top" aria-labelledby="pageTitle">
  <div class="landing-inner">
-  <p class="eyebrow">개발 명세서 · v1.24.1</p>
+  <p class="eyebrow">개발 명세서 · v1.24.2</p>
   <h1 class="landing-title" id="pageTitle">골목 뽑기방</h1>
   <p class="landing-sub">늦은 밤 골목의 작은 인형뽑기 가게를 <strong>1인칭으로 걸어 다니며</strong> 다섯 대의 뽑기 기계에서 인형을 뽑는 3D 게임. 집게는 실제처럼 흔들리고 미끄러지며, 뽑은 인형은 가게 선반과 에그 도감에 모이고, 마음에 드는 장면은 사진으로 남깁니다. 도감을 모을수록 STAFF 문 너머 2층 · 지하 창고 · 개발자 방이 하나씩 열립니다.</p>
   <div class="stat-row">
@@ -84,11 +84,11 @@
   <div class="ext-links">
     <a class="ext-link" href="https://eunyool10.github.io/GolmokClaw/" target="_blank" rel="noopener">웹사이트 바로가기
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-    <a class="ext-link ext-link-sub" href="https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.1/GolmokClaw-1.24.1.apk">APK 다운로드
+    <a class="ext-link ext-link-sub" href="https://github.com/EunYool10/GolmokClaw/releases/download/v1.24.2/GolmokClaw-1.24.2.apk">APK 다운로드
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
   </div>
-  <p class="ext-note">APK: 안드로이드 7.0 이상 · 64,330,489바이트 (61.4MiB) · 1.24.1 · 게임 전체가 휴대폰에 설치되고, 새 버전이 나오면 게임에서 알려 줍니다.</p>
-  <p class="doc-meta">기준: v1.24.1 (2026-12-23) · 작성 2026-12-02</p>
+  <p class="ext-note">APK: 안드로이드 7.0 이상 · 64,387,906바이트 (61.4MiB) · 1.24.2 · 게임 전체가 휴대폰에 설치되고, 새 버전이 나오면 게임에서 알려 줍니다.</p>
+  <p class="doc-meta">기준: v1.24.2 (2026-12-24) · 작성 2026-12-02</p>
   <p class="landing-hint"><kbd>/</kbd> 키를 눌러 목차와 내용을 바로 검색할 수 있습니다.</p>
  </div>
 </section>
@@ -401,9 +401,9 @@
       <table>
         <thead><tr><th scope="col">기기</th><th scope="col">파일</th><th scope="col" class="num">크기 (바이트)</th></tr></thead>
         <tbody>
-          <tr><td>Windows 설치 프로그램</td><td class="nowrap">GolmokClaw-Setup-1.24.1.exe</td><td class="num">63,171,428</td></tr>
-          <tr><td>Windows 압축 파일</td><td class="nowrap">GolmokClaw-1.24.1-windows.zip</td><td class="num">74,609,711</td></tr>
-          <tr><td>안드로이드 앱</td><td class="nowrap">GolmokClaw-1.24.1.apk</td><td class="num">64,330,489</td></tr>
+          <tr><td>Windows 설치 프로그램</td><td class="nowrap">GolmokClaw-Setup-1.24.2.exe</td><td class="num">63,228,075</td></tr>
+          <tr><td>Windows 압축 파일</td><td class="nowrap">GolmokClaw-1.24.2-windows.zip</td><td class="num">74,667,863</td></tr>
+          <tr><td>안드로이드 앱</td><td class="nowrap">GolmokClaw-1.24.2.apk</td><td class="num">64,387,906</td></tr>
         </tbody>
       </table>
     </div>
@@ -419,6 +419,7 @@
       <table>
         <thead><tr><th scope="col">버전</th><th scope="col">날짜</th><th scope="col">내용</th></tr></thead>
         <tbody>
+          <tr><td class="nowrap">v1.24.2</td><td class="nowrap">2026. 12. 24.</td><td>골목 문화회관(auditorium.gd · backstage.gd)을 다시 모델링했습니다. 로비는 돌 타일 · ㄱ자 계단(ground()의 _stair2로 디딤판마다 높이) · 안내 데스크 · 안내 화면 · 층별 안내판으로, 부조종실은 이중 유리 · 장비 랙 두 대(_av_rack, 단위마다 다른 앞판) · 모니터 팔 · 인터컴 · 천장 격자에 맞춘 설비로 바꿨습니다. 대강당과 소강당에는 좌석 번호(번호 아틀라스 한 장을 uv 오프셋으로 나눠 쓰는 QuadMesh 25개, MultiMesh) · 통로 계단 끝 LED 줄 · 벽 손잡이 · 분산 벽판 · 비상구 문을, 대강당 객석 위에는 조명 트러스와 프로파일 스포트 아홉 대 · 라인 어레이 스피커 · 바닥 모니터를 넣었습니다. 6.65처럼 float32로 바꾸면 조금 위로 남는 바닥 높이 때문에 늘 떨어지는 상태가 되어 2층 문에 걸리던 문제를 착지 비교로 고쳤고, 걷기 검사(--only=audwalk)와 구역별 겹침 검사(--ovlaud)로 확인했습니다. 운영진 대화(chat.gd · talk_more.gd)에는 헤어짐 인사 · 좋아하는 것 · 층별 안내 · 짧은 맞장구 처리를 더했습니다.</td></tr>
           <tr><td class="nowrap">v1.24.1</td><td class="nowrap">2026. 12. 23.</td><td>긴급 수정: 로그인 페이지가 로그인 결과를 이 로그인의 state에서 만든 열쇠로 잠가(AES-CBC + HMAC-SHA256) 같이 놀기 서버 1.9.0의 /login/&lt;자리 해시&gt;에 10분 동안 맡기고, 게임이 2초마다 찾아가 열게 해서 브라우저가 게임으로 넘기지 못하거나 휴대폰이 게임을 꺼도 로그인이 이어지게 했습니다(기다리는 로그인은 저장 파일에 적어 두고 다시 켜면 이어 감, 서버는 내용을 읽지 못함). 골목 문화회관에 요일 · 시각별 공연 일정(aud_show.gd)을 넣어 문 열림 → 안내 → 어두워짐 → 공연 → 인사 → 퇴장에 맞춰 막 · 조명 · 음악 · 방송을 움직이고, 인형 손님을 MultiMesh로 객석에 앉히며 로비에서 통로를 따라 걸어 들어오고 나가게 했습니다. 그랜드 피아노 · 현악 사중주 · 강연자 · 인형극 무대 · SubViewport 영화 화면을 만들고 모퉁이 국수를 열었습니다. 휴대폰용으로 층마다 렌더 레이어를 나눠 카메라가 있는 층만 그리고, 같이 쓰는 단색 재질을 꼭짓점 색으로 합쳐 그리기 호출을 골목 52% · 1층 44% · 빵집 72% 줄였으며, 낮음 · 보통 그래픽에서 곡면 분할 수와 크기에 비례한 그리기 거리를 줄였습니다.</td></tr>
           <tr><td class="nowrap">v1.24.0</td><td class="nowrap">2026. 12. 23.</td><td>골목 건너편 건물을 누구나 들어가는 골목 문화회관으로 만들어(auditorium.gd, x 160에 따로 짓고 안에 있을 때만 보임) 1층 객석과 2층 발코니의 대강당, 둥근 계단식 객석의 소강당, 카메라 셋 · 스위처(PGM/PVW/T바, 로비 TV) · 조명 · 막 · 방송 · 음악을 실제로 다루는 부조종실 콘솔(booth_desk.gd)을 넣고, 두 무대 뒤에 벽 두께 · 걸레받이 · 문틀 · 안전 설비를 갖춘 준비실 · 탈의실 · 분장실 · 공연자 화장실(backstage.gd)을 지었습니다. 큰길은 양쪽 끝을 터널로 막고, 가게마다 깊이 있는 실내(shopin.gd, 저마다의 등만 비추는 렌더 레이어)를 넣어 빵집 · 꽃집은 자동문과 열린 문으로 들어가게 했습니다. 승용차는 옆선을 따라 단면을 잇는 몸통(carbody.gd)에 바퀴 집을 파내고 비치는 유리 너머 실내와 운전자를 보이게 했으며, 트럭 · 버스 · 우체통을 다시 모델링했습니다. 상황실 앞 벽을 3.5 m 물려 책상마다 맡은 화면을 주고, 3.5층에 회의실 둘과 프로젝트실을 더했으며, Shift 달리기와 그려서 찍는 메뉴 사진(tileshot.gd)을 넣었습니다.</td></tr>
           <tr><td class="nowrap">v1.23.0</td><td class="nowrap">2026. 12. 22.</td><td>골목 서쪽 끝을 왕복 찻길과 양쪽 인도가 있는 큰길로 잇고(Street · Traffic), 손님이 큰길 바깥에서 나타나 걸어 들어오게 했으며, 운영진은 한 번에 두세 곳을 들르며 다른 층과 골목, 큰길까지 돕니다. 운영진 대화에 Mind(끝말잇기 · 넌센스 퀴즈 · 밸런스 게임 · 계산 · 날짜 세기 · 메뉴 추천 · MBTI · 요즘 말)를 더하고, 2026년 12월 30일부터 설정에 따라 위키백과 요약으로 모르는 말에 답합니다. Esc 메뉴와 태블릿 목록에 사진을 넣고, 도장 카드 · 오늘의 할 일 · 비상벨 알림을 다시 만들었습니다. 화장실 네 곳의 재료와 배치, 기능(기저귀 교환대 · 조명 색 · 시간과 날씨 거울 · 물소리와 음악)을 층마다 다르게 하고, 볼록 도로 반사경을 실제로 비치는 거울로, 아파트 실외기 · 지하 창고 선반 · 비상벨 · 비데를 다시 모델링했습니다. 운영자 관전 모드(Shift+P), 태그 글꼴 16종, 소리 크기 0~100을 넣고, 거울 화면이 바깥 물건과 사람만 그리게 해 골목의 그리기 호출을 약 2만에서 4,700으로 줄였습니다.</td></tr>
