@@ -33,10 +33,10 @@ const state = {
   compare: store.get('compare', []),
   q: params.get('q') || '',
   cat: params.get('cat') || 'all',
-  sort: params.get('sort') || 'added'
+  sort: params.get('sort') || 'updated'
 };
 if (!['all', 'game', 'web', 'ai', 'android', 'fav'].includes(state.cat)) state.cat = 'all';
-if (!['added', 'updated', 'name', 'category'].includes(state.sort)) state.sort = 'added';
+if (!['updated', 'added', 'name', 'category'].includes(state.sort)) state.sort = 'updated';
 
 function readLang() {
   let pref = params.get('lang');
@@ -138,7 +138,6 @@ function renderAll() {
 function afterRender() {
   const share = document.querySelectorAll('.native-share');
   if (navigator.share) share.forEach((b) => { b.hidden = false; });
-  if (page === 'home') bindHeroUpdates();
   if (page === 'project') observeToc();
   onScroll();
 }
@@ -161,7 +160,7 @@ function syncUrl() {
   const q = new URLSearchParams(location.search);
   state.q ? q.set('q', state.q) : q.delete('q');
   state.cat && state.cat !== 'all' ? q.set('cat', state.cat) : q.delete('cat');
-  state.sort && state.sort !== 'added' ? q.set('sort', state.sort) : q.delete('sort');
+  state.sort && state.sort !== 'updated' ? q.set('sort', state.sort) : q.delete('sort');
   const s = q.toString();
   history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
 }
@@ -189,28 +188,6 @@ function refreshToggles() {
     b.setAttribute('aria-label', label);
     b.title = label;
   });
-}
-
-/* ── 홈: 최근 업데이트에 맞춰 큰 화면 바꾸기 ── */
-function bindHeroUpdates() {
-  const img = document.getElementById('heroShot');
-  const cap = document.getElementById('heroShotCaption');
-  if (!img) return;
-  document.querySelectorAll('.hero-updates a[data-shot]').forEach((a) => {
-    const show = () => {
-      if (img.getAttribute('src') === a.dataset.shot) return;
-      img.src = a.dataset.shot;
-      img.width = Number(a.dataset.shotW);
-      img.height = Number(a.dataset.shotH);
-      img.alt = a.dataset.shotAlt;
-      cap.textContent = a.dataset.shotName;
-      document.querySelectorAll('.hero-updates a').forEach((x) => x.classList.toggle('is-current', x === a));
-    };
-    a.addEventListener('mouseenter', show);
-    a.addEventListener('focus', show);
-  });
-  const first = document.querySelector('.hero-updates a');
-  if (first) first.classList.add('is-current');
 }
 
 /* ── 상세: 목차 현재 위치 ── */

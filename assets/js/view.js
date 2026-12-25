@@ -123,7 +123,7 @@ export function filterProjects(projects, state, lang) {
     return terms.every((term) => text.includes(term));
   });
   const byUpdated = (a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id);
-  const sort = state.sort || 'added';
+  const sort = state.sort || 'updated';
   if (sort === 'updated') list.sort(byUpdated);
   else if (sort === 'name') list.sort((a, b) => L(a.name, lang).localeCompare(L(b.name, lang), lang === 'en' ? 'en' : 'ko'));
   else if (sort === 'category') list.sort((a, b) => CATEGORY_ORDER.indexOf(a.categories[0]) - CATEGORY_ORDER.indexOf(b.categories[0]) || byUpdated(a, b));
@@ -138,11 +138,7 @@ export function renderHeader(ctx) {
   const onHome = page === 'home';
   const navHref = (hash, cat) => (cat ? `${onHome ? '' : home}?cat=${cat}#projects` : `${onHome ? '' : home}#${hash}`);
   const items = [
-    ['home', onHome ? '#top' : home, ''],
     ['all', navHref('projects', 'all'), 'all'],
-    ['game', navHref('projects', 'game'), 'game'],
-    ['web', navHref('projects', 'web'), 'web'],
-    ['ai', navHref('projects', 'ai'), 'ai'],
     ['android', navHref('android'), ''],
     ['certs', navHref('certs'), ''],
     ['about', navHref('about'), '']
@@ -212,21 +208,17 @@ export function renderCard(p, ctx) {
   const name = L(p.name, lang);
   return `<article class="card" data-id="${esc(p.id)}">
   <div class="card-media"><img src="${esc(urls.asset(root, shot.src + '-sm.webp'))}" width="640" height="${Math.round(640 * shot.h / shot.w)}" loading="lazy" decoding="async" alt="${esc(L(shot.alt, lang))}"></div>
-  <button class="card-fav fav-btn" type="button" data-action="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="${esc(t(lang, fav ? 'favRemove' : 'favAdd'))}: ${esc(name)}" title="${esc(t(lang, fav ? 'favRemove' : 'favAdd'))}">${icon('star')}</button>
   <div class="card-body">
-    <p class="card-meta"><span class="card-cats">${esc(categoriesText(p, lang))}</span>${statusHtml(p, lang)}</p>
     <h3 class="card-title"><a class="card-link" href="${esc(urls.project(root, p.id))}">${esc(name)}</a></h3>
+    <p class="card-cats">${esc(categoriesText(p, lang))}</p>
     <p class="card-summary">${esc(L(p.summary, lang))}</p>
-    <ul class="card-highlights" aria-label="${esc(t(lang, 'highlightsLabel'))}">${p.highlights.map((h) => `<li>${esc(L(h, lang))}</li>`).join('')}</ul>
-    <p class="card-tech" aria-label="${esc(t(lang, 'techLabel'))}">${renderTags(p.technologies, 4, lang)}</p>
-    <dl class="card-facts">
-      <div><dt>${esc(t(lang, 'version'))}</dt><dd${p.version ? ' class="mono"' : ''}>${esc(versionText(p, lang))}</dd></div>
-      <div><dt>${esc(t(lang, 'updated'))}</dt><dd><time datetime="${esc(p.updatedAt)}">${esc(fmtDate(p.updatedAt, lang))}</time></dd></div>
-    </dl>
+  </div>
+  <div class="card-foot">
+    <p class="card-when">${p.version ? `<span class="mono">v${esc(p.version)}</span>` : ''}<time datetime="${esc(p.updatedAt)}">${esc(fmtDate(p.updatedAt, lang))}</time></p>
     <div class="card-actions">
-      ${ext(p.demoUrl, 'btn btn-sm btn-primary', `${esc(t(lang, 'run'))}${icon('external')}`, ` aria-label="${esc(runLabel(p, lang))}: ${esc(name)}"`)}
-      ${p.specificationUrl ? `<a class="btn btn-sm" href="${esc(urls.asset(root, p.specificationUrl))}" aria-label="${esc(t(lang, 'specFull'))}: ${esc(name)}">${icon('doc')}${esc(t(lang, 'spec'))}</a>` : `<a class="btn btn-sm" href="${esc(urls.project(root, p.id))}" aria-label="${esc(t(lang, 'details'))}: ${esc(name)}">${esc(t(lang, 'details'))}</a>`}
-      <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="${esc(p.id)}" aria-pressed="${cmp}" aria-label="${esc(t(lang, cmp ? 'cmpRemove' : 'cmpAdd'))}: ${esc(name)}" title="${esc(t(lang, cmp ? 'cmpRemove' : 'cmpAdd'))}">${icon('compare')}<span class="cmp-label">${esc(t(lang, 'cmpGo'))}</span></button>
+      <button class="icon-btn card-fav fav-btn" type="button" data-action="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="${esc(t(lang, fav ? 'favRemove' : 'favAdd'))}: ${esc(name)}" title="${esc(t(lang, fav ? 'favRemove' : 'favAdd'))}">${icon('star')}</button>
+      <button class="icon-btn cmp-btn" type="button" data-action="compare" data-id="${esc(p.id)}" aria-pressed="${cmp}" aria-label="${esc(t(lang, cmp ? 'cmpRemove' : 'cmpAdd'))}: ${esc(name)}" title="${esc(t(lang, cmp ? 'cmpRemove' : 'cmpAdd'))}">${icon('compare')}</button>
+      ${ext(p.demoUrl, 'icon-btn', icon('external'), ` aria-label="${esc(runLabel(p, lang))}: ${esc(name)}" title="${esc(runLabel(p, lang))}"`)}
     </div>
   </div>
 </article>`;
@@ -280,15 +272,9 @@ export function renderApkRow(p, ctx, opts = {}) {
     <img class="apk-icon" src="${esc(urls.asset(root, p.icon))}" width="48" height="48" alt="" loading="lazy">
     <div class="apk-main">
       <p class="apk-name">${opts.link === false ? esc(name) : `<a href="${esc(urls.project(root, p.id))}">${esc(name)}</a>`}</p>
-      <p class="apk-type">${esc(t(lang, APK_TYPE[a.type]))}${a.beta ? ` · ${esc(t(lang, 'apkBeta'))}` : ''}</p>
+      <p class="apk-facts"><span>${esc(t(lang, APK_TYPE[a.type]))}${a.beta ? ` · ${esc(t(lang, 'apkBeta'))}` : ''}</span><span>v${esc(a.version)}</span><span title="${esc(fmtExactBytes(a.size, lang))}">${esc(fmtBytes(a.size))}</span><span>${esc(t(lang, 'apkMinValue', { v: a.minAndroid }))}</span><time datetime="${esc(a.updatedAt)}">${esc(fmtDate(a.updatedAt, lang))}</time></p>
     </div>
-    <dl class="apk-facts">
-      <div><dt>${esc(t(lang, 'apkVersion'))}</dt><dd class="mono">${esc(a.version)}</dd></div>
-      <div><dt>${esc(t(lang, 'apkSize'))}</dt><dd title="${esc(fmtExactBytes(a.size, lang))}">${esc(fmtBytes(a.size))}</dd></div>
-      <div><dt>${esc(t(lang, 'apkMin'))}</dt><dd>${esc(t(lang, 'apkMinValue', { v: a.minAndroid }))}</dd></div>
-      <div><dt>${esc(t(lang, 'apkUpdated'))}</dt><dd><time datetime="${esc(a.updatedAt)}">${esc(fmtDate(a.updatedAt, lang))}</time></dd></div>
-    </dl>
-    <a class="btn btn-primary apk-dl" href="${esc(urls.asset(root, a.url))}"${/^https?:/.test(a.url) ? '' : ' download'} aria-label="${esc(t(lang, 'apkDownload'))}: ${esc(name)} (${esc(fmtBytes(a.size))})">${icon('download')}${esc(t(lang, 'apkDownload'))}</a>
+    <a class="btn apk-dl" href="${esc(urls.asset(root, a.url))}"${/^https?:/.test(a.url) ? '' : ' download'} aria-label="${esc(t(lang, 'apkDownload'))}: ${esc(name)} (${esc(fmtBytes(a.size))})">${icon('download')}<span>${esc(t(lang, 'apkDownload'))}</span></a>
   </li>`;
 }
 
@@ -306,8 +292,7 @@ function renderAndroidSection(ctx) {
   const natives = apps.filter((p) => p.apk.type === 'native');
   const webs = apps.filter((p) => p.apk.type === 'webview');
   const group = (title, desc, list) => `<div class="apk-group">
-      <h3>${esc(title)}</h3>
-      <p class="apk-group-desc">${esc(desc)}</p>
+      <div class="apk-group-head"><h3>${esc(title)}</h3><p>${esc(desc)}</p></div>
       <ul class="apk-list">${list.map((p) => renderApkRow(p, ctx)).join('')}</ul>
     </div>`;
   return `<section class="section band" id="android" aria-labelledby="androidTitle">
@@ -344,46 +329,35 @@ export function renderHomeMain(ctx) {
   const counts = countBy(data);
   const featured = data.filter((p) => p.featured);
   const updates = data.slice().sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.id.localeCompare(b.id)).slice(0, 4);
-  const lead = updates[0];
-  const leadShot = lead.screenshots[0];
   const results = renderResults(ctx);
   const oldest = data.slice().sort((a, b) => a.startedAt.localeCompare(b.startedAt))[0];
   const cats = ['all', 'game', 'web', 'ai', 'android'];
   const favCount = (state.favs || []).length;
   return `<main id="main" tabindex="-1">
 <section class="hero" id="top" aria-labelledby="heroTitle">
-  <div class="wrap hero-inner">
+  <div class="wrap">
     <div class="hero-text">
       <h1 class="hero-title" id="heroTitle"><span>DEVELOPMENT</span> <span>SPECIFICATION</span></h1>
-      <p class="hero-lead">${esc(t(lang, 'heroLead'))}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#projects" data-cat="all">${esc(t(lang, 'heroBrowse'))}${icon('arrowRight')}</a>
-        <a class="btn btn-lg" href="#android">${icon('download')}${esc(t(lang, 'heroApps'))}</a>
-      </div>
-      <div class="hero-featured">
-        <h2 class="label">${esc(t(lang, 'heroFeatured'))}</h2>
-        <ul>${featured.map((p) => `<li><a href="${esc(urls.project(root, p.id))}"><img src="${esc(urls.asset(root, p.icon))}" width="40" height="40" alt=""><span><strong>${esc(L(p.name, lang))}</strong><small>${esc(L(p.kind, lang))}</small></span>${icon('chevronRight')}</a></li>`).join('')}</ul>
+      <div class="hero-side">
+        <p class="hero-lead">${esc(t(lang, 'heroLead'))}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#projects" data-cat="all">${esc(t(lang, 'heroBrowse'))}</a>
+          <a class="btn btn-lg" href="#android">${esc(t(lang, 'heroApps'))}</a>
+        </div>
       </div>
     </div>
-    <div class="hero-visual">
-      <figure class="hero-shot">
-        <img id="heroShot" src="${esc(urls.asset(root, leadShot.src + '.webp'))}" width="${leadShot.w}" height="${leadShot.h}" alt="${esc(L(leadShot.alt, lang))}" fetchpriority="high">
-        <figcaption id="heroShotCaption">${esc(L(lead.name, lang))}</figcaption>
-      </figure>
-      <div class="hero-updates">
-        <h2 class="label">${esc(t(lang, 'heroUpdates'))}</h2>
-        <ol>${updates.map((p) => {
-          const s = p.screenshots[0];
-          return `<li><a href="${esc(urls.project(root, p.id))}" data-shot="${esc(urls.asset(root, s.src + '.webp'))}" data-shot-w="${s.w}" data-shot-h="${s.h}" data-shot-alt="${esc(L(s.alt, lang))}" data-shot-name="${esc(L(p.name, lang))}"><span class="u-name">${esc(L(p.name, lang))}</span><span class="u-ver mono">${esc(p.version ? 'v' + p.version : '')}</span><time datetime="${esc(p.updatedAt)}">${esc(fmtDate(p.updatedAt, lang))}</time></a></li>`;
-        }).join('')}</ol>
-      </div>
+    <h2 class="sr-only">${esc(t(lang, 'heroFeatured'))}</h2>
+    <ul class="showcase">${featured.map((p, i) => {
+      const s = p.screenshots[0];
+      return `<li><a href="${esc(urls.project(root, p.id))}">
+        <span class="showcase-media"><img src="${esc(urls.asset(root, s.src + (i ? '-sm.webp' : '.webp')))}" width="${i ? 640 : s.w}" height="${i ? Math.round(640 * s.h / s.w) : s.h}" alt="${esc(L(s.alt, lang))}"${i ? '' : ' fetchpriority="high"'}></span>
+        <span class="showcase-cap"><img src="${esc(urls.asset(root, p.icon))}" width="40" height="40" alt=""><span><strong>${esc(L(p.name, lang))}</strong><small>${esc(L(p.kind, lang))}</small></span></span>
+      </a></li>`;
+    }).join('')}</ul>
+    <div class="updates">
+      <h2>${esc(t(lang, 'heroUpdates'))}</h2>
+      <ol>${updates.map((p) => `<li><a href="${esc(urls.project(root, p.id))}#changelog"><strong>${esc(L(p.name, lang))}</strong><span>${p.version ? `<span class="mono">v${esc(p.version)}</span>` : ''}<time datetime="${esc(p.updatedAt)}">${esc(fmtDate(p.updatedAt, lang))}</time></span></a></li>`).join('')}</ol>
     </div>
-  </div>
-</section>
-
-<section class="stats-band" aria-label="${esc(t(lang, 'statsLabel'))}">
-  <div class="wrap">
-    <ul class="stats">${cats.map((c) => `<li><a href="?cat=${c}#projects" data-cat="${c}"><span class="stat-value">${counts[c]}</span><span class="stat-label">${esc(t(lang, `stat.${c}`))}</span></a></li>`).join('')}</ul>
   </div>
 </section>
 
@@ -391,7 +365,6 @@ export function renderHomeMain(ctx) {
   <div class="wrap">
     <div class="section-head">
       <h2 id="projectsTitle">${esc(t(lang, 'projectsTitle'))} <span class="count">${data.length}</span></h2>
-      <p>${esc(t(lang, 'projectsLead'))}</p>
     </div>
     <div id="recentSlot">${renderRecent(ctx)}</div>
     <div class="toolbar" role="search">
@@ -405,11 +378,13 @@ export function renderHomeMain(ctx) {
       <div class="filters" role="group" aria-label="${esc(t(lang, 'catLabel'))}">
         ${cats.concat('fav').map((c) => `<button class="filter${c === 'fav' ? ' filter-fav' : ''}" type="button" data-action="cat" data-cat="${c}" aria-pressed="${(state.cat || 'all') === c}">${c === 'fav' ? icon('star') : ''}${esc(t(lang, `cat.${c}`))}<span class="filter-count">${c === 'fav' ? favCount : counts[c]}</span></button>`).join('')}
       </div>
+    </div>
+    <div class="result-bar">
+      <p class="result-count" id="resultCount" aria-live="polite">${esc(results.count)}</p>
       <label class="sort"><span>${esc(t(lang, 'sortLabel'))}</span>
-        <select id="sort" name="sort">${['added', 'updated', 'name', 'category'].map((s) => `<option value="${s}"${(state.sort || 'added') === s ? ' selected' : ''}>${esc(t(lang, `sort.${s}`))}</option>`).join('')}</select>
+        <select id="sort" name="sort">${['updated', 'added', 'name', 'category'].map((s) => `<option value="${s}"${(state.sort || 'updated') === s ? ' selected' : ''}>${esc(t(lang, `sort.${s}`))}</option>`).join('')}</select>
       </label>
     </div>
-    <p class="result-count" id="resultCount" aria-live="polite">${esc(results.count)}</p>
     <div id="results" class="results">${results.body}</div>
   </div>
 </section>
@@ -456,23 +431,24 @@ export function renderCompareTray(ctx) {
 function renderChangelog(p, ctx) {
   const { lang, root } = ctx;
   const groups = [['added', 'chAdded'], ['fixed', 'chFixed'], ['improved', 'chImproved']];
-  const items = p.changelog.map((c) => `<li class="tl-item">
+  const item = (c) => `<li class="tl-item">
       <div class="tl-head">${c.version ? `<span class="tl-ver mono">v${esc(c.version)}</span>` : ''}<time datetime="${esc(c.date)}">${esc(fmtDate(c.date, lang))}</time></div>
       <div class="tl-body">${groups.filter(([k]) => c[k] && c[k].length).map(([k, label]) => `<div class="tl-group tl-${k}"><p class="tl-label">${esc(t(lang, label))}</p><ul>${c[k].map((x) => `<li>${esc(L(x, lang))}</li>`).join('')}</ul></div>`).join('')}</div>
-    </li>`).join('');
+    </li>`;
+  const recent = p.changelog.slice(0, 4);
+  const older = p.changelog.slice(4);
   const links = [];
   if (p.historyUrl) links.push(`<a href="${esc(urls.asset(root, p.historyUrl))}">${icon('doc')}${esc(t(lang, 'linkHistory'))}</a>`);
   if (p.releasesUrl) links.push(ext(p.releasesUrl, '', `${icon('github')}${esc(t(lang, 'linkReleases'))}`));
-  return `<ol class="timeline">${items}</ol>${links.length ? `<p class="more-links">${links.join('')}</p>` : ''}`;
+  return `<ol class="timeline">${recent.map(item).join('')}</ol>${older.length ? `<details class="older"><summary>${esc(t(lang, 'chOlder', { n: older.length }))}</summary><ol class="timeline">${older.map(item).join('')}</ol></details>` : ''}${links.length ? `<p class="more-links">${links.join('')}</p>` : ''}`;
 }
 
 function renderLab(p, ctx) {
   const { lang, root } = ctx;
   const shots = p.screenshots;
-  const gallery = `<ul class="gallery${shots.some((s) => s.kind === 'mobile') ? ' gallery-mixed' : ''}">${shots.map((s, i) => `<li class="${s.kind === 'mobile' ? 'shot-mobile' : ''}"><button type="button" class="shot" data-action="open-shot" data-index="${i}" aria-label="${esc(t(lang, 'shotOpen'))}: ${esc(L(s.alt, lang))}"><img src="${esc(urls.asset(root, s.src + '-sm.webp'))}" width="${s.kind === 'mobile' ? 240 : 640}" height="${s.kind === 'mobile' ? Math.round(240 * s.h / s.w) : Math.round(640 * s.h / s.w)}" loading="lazy" decoding="async" alt="${esc(L(s.alt, lang))}"></button><p class="shot-caption">${esc(L(s.alt, lang))}</p></li>`).join('')}</ul>`;
-  let preview;
-  if (p.embed) {
-    preview = `<div class="preview" id="preview" data-src="${esc(p.demoUrl)}" data-size="pc">
+  const gallery = `<ul class="gallery">${shots.map((s, i) => `<li style="--r:${(s.w / s.h).toFixed(3)}"><button type="button" class="shot" data-action="open-shot" data-index="${i}" aria-label="${esc(t(lang, 'shotOpen'))}: ${esc(L(s.alt, lang))}"><img src="${esc(urls.asset(root, s.src + '-sm.webp'))}" width="${s.kind === 'mobile' ? 240 : 640}" height="${s.kind === 'mobile' ? Math.round(240 * s.h / s.w) : Math.round(640 * s.h / s.w)}" loading="lazy" decoding="async" alt="${esc(L(s.alt, lang))}"></button><p class="shot-caption">${esc(L(s.alt, lang))}</p></li>`).join('')}</ul>`;
+  if (!p.embed) return gallery;
+  const preview = `<div class="preview" id="preview" data-src="${esc(p.demoUrl)}" data-size="pc">
       <div class="preview-bar">
         <div class="seg" role="group" aria-label="${esc(t(lang, 'labPreviewDevice'))}">
           <button type="button" data-action="preview-size" data-size="pc" aria-pressed="true">${icon('monitor')}${esc(t(lang, 'labPc'))}</button>
@@ -487,9 +463,6 @@ function renderLab(p, ctx) {
         </div>
       </div>
     </div>`;
-  } else {
-    preview = `<div class="preview preview-off"><p>${esc(t(lang, p.embedBlocked ? 'labPreviewBlocked' : p.categories.includes('game') ? 'labPreviewGame' : 'labPreviewApp'))}</p><p class="preview-off-actions">${ext(p.demoUrl, 'btn btn-sm btn-primary', `${esc(runLabel(p, lang))}${icon('external')}`)}${p.playUrl ? ext(p.playUrl, 'btn btn-sm', `${esc(t(lang, 'runPlayWeb'))}${icon('external')}`) : ''}</p></div>`;
-  }
   return `<h3 class="sub-title">${esc(t(lang, 'labGallery'))} <span class="count">${shots.length}</span></h3>
     ${gallery}
     <h3 class="sub-title">${esc(t(lang, 'labPreview'))}</h3>
@@ -517,7 +490,7 @@ export function renderProjectMain(ctx) {
   const idx = data.findIndex((x) => x.id === p.id);
   const prev = data[(idx - 1 + data.length) % data.length];
   const next = data[(idx + 1) % data.length];
-  const secs = [['overview', 'sec.overview'], ['features', 'sec.features'], ['details', 'sec.details'], ['lab', 'sec.lab'], ['tech', 'sec.tech'], ['changelog', 'sec.changelog']];
+  const secs = [['overview', 'sec.overview'], ['features', 'sec.features'], ['details', 'sec.details'], ['lab', p.embed ? 'sec.lab' : 'labGallery'], ['tech', 'sec.tech'], ['changelog', 'sec.changelog']];
   if (p.apk) secs.push(['android-app', 'sec.android']);
   if (p.specificationUrl) secs.push(['spec', 'sec.spec']);
   const infoRows = [
@@ -549,6 +522,7 @@ export function renderProjectMain(ctx) {
         <div class="p-actions-main">
           ${ext(p.demoUrl, 'btn btn-primary', `${esc(runLabel(p, lang))}${icon('external')}`)}
           ${p.specificationUrl ? `<a class="btn" href="${esc(urls.asset(root, p.specificationUrl))}">${icon('doc')}${esc(t(lang, 'specFull'))}</a>` : ''}
+          ${p.playUrl ? ext(p.playUrl, 'btn', `${icon('play')}${esc(t(lang, 'runPlayWeb'))}`) : ''}
           ${ext(p.githubUrl, 'btn', `${icon('github')}GitHub`, ` aria-label="${esc(t(lang, 'linkGithub'))}"`)}
           ${p.apk ? `<a class="btn" href="#android-app">${icon('download')}APK</a>` : ''}
         </div>
@@ -585,7 +559,7 @@ export function renderProjectMain(ctx) {
       </section>
 
       <section class="p-sec" id="lab" aria-labelledby="h-lab">
-        <h2 id="h-lab">${esc(t(lang, 'sec.lab'))}</h2>
+        <h2 id="h-lab">${esc(t(lang, p.embed ? 'sec.lab' : 'labGallery'))}</h2>
         ${renderLab(p, ctx)}
       </section>
 
@@ -624,7 +598,7 @@ export function renderProjectMain(ctx) {
     <aside class="p-aside" aria-labelledby="h-info">
       <div class="info-box">
         <h2 id="h-info">${esc(t(lang, 'sec.info'))}</h2>
-        <dl class="info-list">${infoRows.map(([k, v]) => `<div><dt>${esc(t(lang, `info.${k}`))}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        <dl class="info-list">${infoRows.map(([k, v]) => `<div class="info-${k}"><dt>${esc(t(lang, `info.${k}`))}</dt><dd>${v}</dd></div>`).join('')}</dl>
         <ul class="info-links">
           <li>${ext(p.demoUrl, '', `${icon('external')}${esc(runLabel(p, lang))}`)}</li>
           ${p.playUrl ? `<li>${ext(p.playUrl, '', `${icon('play')}${esc(t(lang, 'runPlayWeb'))}`)}</li>` : ''}
