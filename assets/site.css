@@ -150,7 +150,7 @@ main { animation: page-in .24s ease-out both; }
   transition: border-color .2s;
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
-.header-inner { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
+.header-inner { display: flex; align-items: center; gap: 12px; height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; color: var(--text); }
 .brand:hover { color: var(--text); }
 .brand-mark {
@@ -319,6 +319,12 @@ main { animation: page-in .24s ease-out both; }
 .install-steps li::before { content: counter(step); position: absolute; left: 0; top: 8px; width: 20px; font-family: var(--mono); font-weight: 700; color: var(--text-3); }
 
 /* ── 소개 ── */
+.award-list { border-top: 1px solid var(--line); }
+.award-list li { display: grid; grid-template-columns: 5em minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.award-list strong { font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
+.award-year { font-size: 15px; color: var(--text-3); font-feature-settings: 'tnum'; }
+.award-prize { font-size: 16px; font-weight: 700; color: var(--accent-text); }
+#awards + #certs { padding-top: 0; }
 .cert-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); font-size: 15px; }
 .cert-table th, .cert-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; }
 .cert-table th:first-child { padding-left: 0; }
@@ -647,6 +653,8 @@ body.has-tray .toast { bottom: 96px; }
   body.has-tray { padding-bottom: 128px; }
   body.has-tray .to-top { bottom: 136px; }
   body.has-tray .toast { bottom: 140px; }
+  .award-list li { grid-template-columns: 2.8em minmax(0, 1fr) auto; gap: 10px; padding: 15px 0; }
+  .award-list strong, .award-prize { font-size: 15px; }
   .cert-table { font-size: 14px; }
   .cert-table th, .cert-table td { padding: 12px 6px; }
   .cert-table .cert-issuer, .cert-table thead th:nth-child(3) { display: none; }

@@ -140,6 +140,7 @@ export function renderHeader(ctx) {
   const items = [
     ['all', navHref('projects', 'all'), 'all'],
     ['android', navHref('android'), ''],
+    ['awards', navHref('awards'), ''],
     ['certs', navHref('certs'), ''],
     ['about', navHref('about'), '']
   ];
@@ -309,6 +310,18 @@ function renderAndroidSection(ctx) {
 </section>`;
 }
 
+function renderAwardSection(ctx) {
+  const { lang } = ctx;
+  const awards = ctx.awards || [];
+  if (!awards.length) return '';
+  return `<section class="section" id="awards" aria-labelledby="awardsTitle">
+  <div class="wrap">
+    <div class="section-head"><h2 id="awardsTitle">${esc(t(lang, 'awardsTitle'))} <span class="count">${awards.length}</span></h2></div>
+    <ol class="award-list">${awards.map((a) => `<li><span class="award-year">${esc(a.year)}</span><strong>${esc(L(a.name, lang))}</strong><span class="award-prize">${esc(L(a.prize, lang))}</span></li>`).join('')}</ol>
+  </div>
+</section>`;
+}
+
 function renderCertSection(ctx) {
   const { lang } = ctx;
   const certs = ctx.certs || [];
@@ -391,6 +404,7 @@ export function renderHomeMain(ctx) {
 
 ${renderAndroidSection(ctx)}
 
+${renderAwardSection(ctx)}
 ${renderCertSection(ctx)}
 
 <section class="section band" id="about" aria-labelledby="aboutTitle">

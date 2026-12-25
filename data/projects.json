@@ -1,5 +1,10 @@
 {
   "updated": "2026-12-25",
+  "awards": [
+    { "year": "2026", "name": { "ko": "AI동행프로젝트", "en": "AI Donghaeng Project" }, "prize": { "ko": "우수상", "en": "Excellence Award" } },
+    { "year": "2025", "name": { "ko": "제4회 청소년 메이커 경진대회", "en": "4th Youth Maker Competition" }, "prize": { "ko": "장려상", "en": "Encouragement Award" } },
+    { "year": "2024", "name": { "ko": "KT 스마트 AI 공모전", "en": "KT Smart AI Contest" }, "prize": { "ko": "입상", "en": "Prize winner" } }
+  ],
   "certificates": [
     { "name": { "ko": "ITQ OA Master", "en": "ITQ OA Master" }, "grade": { "ko": "Master", "en": "Master" }, "date": "2026-12-21", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" }, "note": { "ko": "아래한글 · 한글파워포인트 · 인터넷", "en": "Hangul, PowerPoint and Internet" } },
     { "name": { "ko": "ITQ 아래한글", "en": "ITQ Hangul word processor" }, "grade": { "ko": "A등급", "en": "Grade A" }, "date": "2026-12-18", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" } },

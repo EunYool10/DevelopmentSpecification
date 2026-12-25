@@ -7,7 +7,7 @@ export const STRINGS = {
     siteShort: '개발 명세서',
     siteDesc: '은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오',
     skip: '본문으로 건너뛰기',
-    nav: { home: '홈', all: '프로젝트', game: '게임', web: '웹 서비스', ai: 'AI 프로젝트', android: 'Android 앱', certs: '자격증', about: '소개' },
+    nav: { home: '홈', all: '프로젝트', game: '게임', web: '웹 서비스', ai: 'AI 프로젝트', android: 'Android 앱', awards: '수상', certs: '자격증', about: '소개' },
     navLabel: '주 메뉴',
     menu: '메뉴',
     menuClose: '메뉴 닫기',
@@ -100,6 +100,7 @@ export const STRINGS = {
       '[설치]를 누르면 홈 화면에 앱이 생겨요.'
     ],
     apkNone: '이 프로젝트는 Android 앱이 없어요.',
+    awardsTitle: '수상',
     certsTitle: '자격증',
     certCols: { name: '자격', grade: '등급', issuer: '발급 기관', date: '취득일' },
     aboutTitle: '소개',
@@ -197,7 +198,7 @@ export const STRINGS = {
     siteShort: 'Development Specification',
     siteDesc: 'A project portfolio of games, web services and Android apps by EunYool, with specifications and update history.',
     skip: 'Skip to content',
-    nav: { home: 'Home', all: 'Projects', game: 'Games', web: 'Web services', ai: 'AI projects', android: 'Android apps', certs: 'Certificates', about: 'About' },
+    nav: { home: 'Home', all: 'Projects', game: 'Games', web: 'Web services', ai: 'AI projects', android: 'Android apps', awards: 'Awards', certs: 'Certificates', about: 'About' },
     navLabel: 'Main menu',
     menu: 'Menu',
     menuClose: 'Close menu',
@@ -290,6 +291,7 @@ export const STRINGS = {
       'Tap Install and the app appears on your home screen.'
     ],
     apkNone: 'This project has no Android app.',
+    awardsTitle: 'Awards',
     certsTitle: 'Certificates',
     certCols: { name: 'Certificate', grade: 'Grade', issuer: 'Issuer', date: 'Date' },
     aboutTitle: 'About',
