@@ -339,6 +339,7 @@ function renderJourneySection(ctx) {
   <div class="wrap journey">
     <h2 id="journeyTitle">${esc(t(lang, 'journeyTitle'))}</h2>
     <ol class="journey-line">${steps.map(step).join('')}</ol>
+    <p class="journey-more"><a href="?cat=all#projects" data-cat="all">${esc(t(lang, 'journeyMore').replace('{n}', data.length))}</a></p>
   </div>
 </section>`;
 }
@@ -373,9 +374,9 @@ export function renderHomeMain(ctx) {
       <div class="cover-text">
         <h1 class="hero-title" id="heroTitle">${lang === 'en' ? 'EunYool’s<br>Portfolio' : '은율이의<br>포트폴리오'}</h1>
         <p class="hero-lead">${esc(t(lang, 'heroLead'))}</p>
-        <ul class="cover-counts">${[['projectsTitle', data.length], ['cat.game', counts.game], ['cat.web', counts.web], ['cat.android', counts.android]].map(([k, n]) => `<li>${esc(t(lang, k))} <b>${n}</b></li>`).join('')}</ul>
+        <ul class="cover-counts">${[['projectsTitle', data.length, 'all'], ['cat.game', counts.game, 'game'], ['cat.web', counts.web, 'web'], ['cat.android', counts.android, 'android']].map(([k, n, c]) => `<li><a href="?cat=${c}#projects" data-cat="${c}">${esc(t(lang, k))} <b>${n}</b></a></li>`).join('')}</ul>
       </div>
-      <ul class="cover-icons">${data.map((p) => `<li><a href="${esc(urls.project(root, p.id))}" title="${esc(L(p.name, lang))}"><img src="${esc(urls.asset(root, p.icon))}" width="112" height="112" alt="${esc(L(p.name, lang))}"></a></li>`).join('')}</ul>
+      <ul class="cover-icons">${data.map((p) => `<li><a href="${esc(urls.project(root, p.id))}"><img src="${esc(urls.asset(root, p.icon))}" width="112" height="112" alt=""><span>${esc(L(p.name, lang).split(/ — |: /)[0])}</span></a></li>`).join('')}</ul>
     </div>
   </div>
   <div class="updates-band"><div class="wrap">
@@ -390,7 +391,7 @@ export function renderHomeMain(ctx) {
   <div class="wrap about">
     <div class="about-text">
       <h2 id="aboutTitle">${esc(t(lang, 'aboutTitle'))}</h2>
-      ${t(lang, 'aboutBody').map((s) => `<p>${esc(s)}</p>`).join('')}
+      ${t(lang, 'aboutBody').map((s) => `<p>${esc(s.replace('{n}', data.length))}</p>`).join('')}
     </div>
     <dl class="about-facts">
       <div><dt>${esc(t(lang, 'aboutFacts.projects'))}</dt><dd>${data.length}</dd></div>

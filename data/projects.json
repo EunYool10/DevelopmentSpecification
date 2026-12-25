@@ -9,19 +9,10 @@
     { "year": { "ko": "2026. 6.", "en": "Jun 2026" }, "kind": "cert", "mark": { "ko": "3급", "en": "Level 3" }, "icon": "code", "title": { "ko": "COS Pro 3급", "en": "COS Pro Level 3" }, "text": { "ko": "Python", "en": "Python" } },
     { "year": { "ko": "2026. 7.", "en": "Jul 2026" }, "project": "shock-alert", "text": { "ko": "만들기 시작", "en": "Started" } },
     { "year": { "ko": "2026. 8.", "en": "Aug 2026" }, "kind": "edu", "mark": { "ko": "수료 및 모범상", "en": "Completed, Model Student Award" }, "icon": "medal", "title": { "ko": "하이미디어 아카데미", "en": "HiMedia Academy" }, "text": { "ko": "수료 및 모범상", "en": "Completed, Model Student Award" } },
-    { "year": { "ko": "2026. 8.", "en": "Aug 2026" }, "project": "aihub", "text": { "ko": "만들기 시작", "en": "Started" } },
     { "year": { "ko": "2026. 9.", "en": "Sep 2026" }, "project": "schoolfix", "text": { "ko": "만들기 시작", "en": "Started" } },
-    { "year": { "ko": "2026. 10.", "en": "Oct 2026" }, "project": "egggame", "text": { "ko": "만들기 시작", "en": "Started" } },
-    { "year": { "ko": "2026. 10.", "en": "Oct 2026" }, "project": "logicmaze", "text": { "ko": "첫 공개", "en": "First release" } },
     { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "lastroom", "text": { "ko": "첫 공개", "en": "First release" } },
-    { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "one-year-diary", "text": { "ko": "첫 공개", "en": "First release" } },
-    { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "link-collection", "text": { "ko": "첫 공개", "en": "First release" } },
-    { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "changui-calendar", "text": { "ko": "첫 공개", "en": "First release" } },
     { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "lost-found", "text": { "ko": "첫 공개", "en": "First release" } },
-    { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "gangchon", "text": { "ko": "첫 공개", "en": "First release" } },
     { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "golmokclaw", "text": { "ko": "첫 공개", "en": "First release" } },
-    { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "project": "pulse", "text": { "ko": "첫 공개", "en": "First release" } },
-    { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "project": "new-year-countdown", "text": { "ko": "첫 공개", "en": "First release" } },
     { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "kind": "cert", "mark": { "ko": "Master", "en": "Master" }, "icon": "certificate", "title": { "ko": "ITQ OA Master", "en": "ITQ OA Master" }, "text": { "ko": "아래한글, 한글파워포인트, 인터넷 A등급", "en": "Grade A in Hangul, PowerPoint and Internet" } }
   ],
   "certificates": [
@@ -509,10 +500,10 @@
       },
       "categories": ["game", "web", "android"],
       "status": "live",
-      "version": "3.41.1",
+      "version": "4.0.1",
       "startedAt": "2026-06-02",
       "addedAt": "2026-10-27",
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-24",
       "platforms": ["web", "android"],
       "technologies": ["PWA"],
       "techNote": { "ko": "세부 기술 구성은 공개하지 않아요.", "en": "The detailed stack is not disclosed." },
@@ -522,12 +513,13 @@
       ],
       "highlights": [
         { "ko": "미니게임 9종", "en": "Nine mini-games" },
-        { "ko": "레벨 · 오늘의 미션 · 업적 58개", "en": "Levels, daily missions, 58 achievements" },
+        { "ko": "레벨 · 오늘의 미션 · 업적 76개", "en": "Levels, daily missions, 76 achievements" },
         { "ko": "랭킹과 친구 대결 링크", "en": "Rankings and challenge links" }
       ],
       "features": [
         { "ko": "과일 메모리 · 수박 게임 · FRUIT DASH · 과일 퍼즐 · 과일 자르기 · 과일 피아노 · 과일 주스 가게 · 과일 그리기 · 과일 점프", "en": "Memory, Watermelon, Fruit Dash, Puzzle, Slice, Piano, Juice Shop, Drawing and Jump" },
         { "ko": "레벨(새싹 → 수박 마스터), 오늘의 미션 세 가지, 연속 출석", "en": "Levels from Sprout to Watermelon Master, three daily missions and streaks" },
+        { "ko": "게임별 숙련도, 오늘의 특별 도전, 주간 토너먼트, 4주 시즌 랭킹, 과일 도감 24칸", "en": "Per-game mastery, a daily special challenge, weekly tournaments, four-week seasons and a 24-fruit codex" },
         { "ko": "코인 상점: 프로필 테두리 · 아바타 · 칭호 · 카드 뒷면 · 칼날 · 러너 · 과일 스킨", "en": "Coin shop: frames, avatars, titles, card backs, blades, runners and fruit skins" },
         { "ko": "게임마다 오늘 · 이번 주 · 전체 랭킹, 서버가 점수를 확인한 뒤 올려요", "en": "Daily, weekly and all-time rankings per game, verified by the server" },
         { "ko": "친구 대결 링크, 8자리 친구 코드, 코인 선물(하루 5번, 한 번에 300개까지)", "en": "Challenge links, 8-digit friend codes and coin gifts (5 a day, up to 300 each)" },
@@ -551,8 +543,8 @@
       ],
       "stats": [
         { "value": "9", "label": { "ko": "미니게임", "en": "Mini-games" } },
-        { "value": "58", "label": { "ko": "업적", "en": "Achievements" } },
-        { "value": "145", "label": { "ko": "상점 아이템", "en": "Shop items" } },
+        { "value": "76", "label": { "ko": "업적", "en": "Achievements" } },
+        { "value": "24", "label": { "ko": "도감 과일", "en": "Codex fruits" } },
         { "value": "100", "label": { "ko": "최대 레벨", "en": "Max level" } }
       ],
       "icon": "assets/icons/fruitarcade.webp",
@@ -577,6 +569,28 @@
         "type": "webview"
       },
       "changelog": [
+        {
+          "version": "4.0.1", "date": "2026-12-24",
+          "added": [],
+          "fixed": [],
+          "improved": [
+            { "ko": "로비 도감 칸에 24칸 전부와 다음에 만날 과일 표시", "en": "The lobby codex shows all 24 slots and the next fruit" }
+          ]
+        },
+        {
+          "version": "4.0.0", "date": "2026-12-24",
+          "added": [
+            { "ko": "게임별 숙련도와 보상, 최고 콤보 같은 개인 기록", "en": "Per-game mastery with rewards, and personal records such as best combo" },
+            { "ko": "오늘의 특별 도전, 주간 토너먼트, 4주 시즌 랭킹", "en": "Daily special challenge, weekly tournaments and four-week season rankings" },
+            { "ko": "과일 도감 24칸, 프로필 진열장, 새 업적 18개", "en": "A 24-fruit codex, a profile showcase and 18 new achievements" },
+            { "ko": "같은 판으로 겨루는 친구 대결과 기록 비교", "en": "Friend duels on the same board and record comparison" },
+            { "ko": "회원 탈퇴", "en": "Account deletion" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "연결이 끊긴 뒤 기록을 다시 맞춤", "en": "Progress syncs again after a lost connection" }
+          ]
+        },
         {
           "version": "3.41.1", "date": "2026-11-30",
           "added": [],
@@ -659,7 +673,7 @@
       "version": null,
       "startedAt": "2026-09-19",
       "addedAt": "2026-10-27",
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-24",
       "platforms": ["web", "android"],
       "technologies": ["React 19", "TypeScript", "Tailwind CSS 4", "Vite 8", "Express 4", "Supabase", "OpenAI API", "Web Push", "Render"],
       "environment": [
@@ -678,6 +692,7 @@
         { "ko": "위험도별 처리 기한: 긴급 1일 · 높음 3일 · 중간 7일 · 낮음 14일", "en": "Deadlines by grade: urgent 1 day, high 3, medium 7, low 14" },
         { "ko": "처리 소식 알림, 나도 겪었어요, 진짜 고쳐졌나요?, 소음 재기", "en": "Status notifications, “me too”, “really fixed?” checks and a noise meter" },
         { "ko": "현관 TV용 현황판, 장소별 통계, AI 요약, PDF 보고서", "en": "A lobby-TV status board, stats by location, AI summaries and PDF reports" },
+        { "ko": "시설 관리: 현황 · 학교 지도 · 수리 작업 · 시설 분석 · 관리 지표", "en": "Facility management: overview, school map, repair jobs, analysis and scores" },
         { "ko": "운영진: 담당자 배정 · 중복 합치기 · 여러 건 한 번에 처리 · 정기 점검 · 작업 요청서", "en": "Staff tools: assignment, merging duplicates, bulk updates, scheduled inspections and work orders" }
       ],
       "details": [
@@ -730,6 +745,16 @@
         "type": "webview"
       },
       "changelog": [
+        {
+          "version": null, "date": "2026-12-24",
+          "added": [
+            { "ko": "처리할 신고와 기한을 모은 현황 화면", "en": "An overview of open reports and deadlines" },
+            { "ko": "학교 지도와 수리 작업 관리", "en": "School maps and repair-job tracking" },
+            { "ko": "자주 고장 나는 곳을 찾는 시설 분석과 관리 지표", "en": "Analysis of frequent failures and management scores" }
+          ],
+          "fixed": [],
+          "improved": []
+        },
         {
           "version": null, "date": "2026-12-21",
           "added": [],
@@ -1082,26 +1107,28 @@
       },
       "categories": ["game", "web", "android"],
       "status": "live",
-      "version": "4.3.2",
+      "version": "5.0.0",
       "startedAt": "2026-10-18",
       "addedAt": "2026-10-27",
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-24",
       "platforms": ["web", "android"],
       "technologies": ["HTML", "CSS", "JavaScript", "Firebase", "PWA", "GitHub Pages"],
       "environment": [
-        { "ko": "빌드 없이 index.html 한 파일로 동작하고 GitHub Pages로 배포해요", "en": "A single index.html with no build step, deployed on GitHub Pages" },
+        { "ko": "빌드 과정 없이 HTML · CSS · JavaScript 파일로 동작하고 GitHub Pages로 배포해요", "en": "Plain HTML, CSS and JavaScript with no build step, deployed on GitHub Pages" },
         { "ko": "계정 저장 · 친구 · 운영자 화면은 Firebase를 쓰고, 보안 규칙을 먼저 배포해요", "en": "Accounts, friends and admin tools use Firebase; security rules ship first" }
       ],
       "highlights": [
-        { "ko": "방 유형 7가지", "en": "Seven room types" },
+        { "ko": "방 유형 8가지", "en": "Eight room types" },
         { "ko": "오늘의 미궁 · 오답 노트", "en": "Daily maze and wrong-answer notes" },
         { "ko": "공통수학 단원 7개", "en": "Seven math units" }
       ],
       "features": [
-        { "ko": "대우 · 역 · 부정 · 필요충분조건 · 반례 · 참거짓 · 진리집합 방, 마지막 방은 '그리고' · '또는' 명제", "en": "Contrapositive, converse, negation, necessary/sufficient, counterexample, truth and truth-set rooms; the last mixes AND and OR" },
+        { "ko": "대우 · 역 · 역의 참거짓 · 부정 · 필요충분조건 · 반례 · 참거짓 · 진리집합 방, 마지막 방은 '그리고' · '또는' 명제", "en": "Contrapositive, converse, truth of the converse, negation, necessary/sufficient, counterexample, truth and truth-set rooms; the last mixes AND and OR" },
         { "ko": "다항식 · 방정식과 부등식 · 경우의 수 · 행렬 · 도형의 방정식 · 집합과 명제 · 함수와 그래프", "en": "Polynomials, equations, counting, matrices, coordinate geometry, sets and propositions, functions" },
         { "ko": "오늘의 미궁: 날마다 모두에게 같은 다섯 방, 결과 공유", "en": "Daily maze: the same five rooms for everyone, shareable results" },
         { "ko": "유형별 연습과 첫 시도 정답률, 오답 노트 다시 풀기", "en": "Practice by type with first-try accuracy and a retry-able wrong-answer notebook" },
+        { "ko": "도전 모드: 주간 챌린지 · 무한 미궁 · 생존 · 90초 시간 제한, 모드별 순위표", "en": "Challenge modes: weekly, endless, survival and a 90-second sprint, each with rankings" },
+        { "ko": "학습 기록부: 유형 · 난이도 · 단원별 정답률과 자주 한 실수, 인쇄, 업적 19개", "en": "A learning record with accuracy by type, difficulty and unit, common mistakes, printing and 19 achievements" },
         { "ko": "금화 상점: 여분의 열쇠 · 통찰의 렌즈 · 보호의 인장 · 불사조 깃털 · 지혜의 촛대, 테마 5가지", "en": "Gold shop with five items and five themes" },
         { "ko": "친구 코드 · 초대 링크, 금화 선물(하루 300개까지)", "en": "Friend codes, invite links and gold gifts (up to 300 a day)" }
       ],
@@ -1123,7 +1150,7 @@
       ],
       "stats": [
         { "value": "5", "label": { "ko": "한 도전의 방", "en": "Rooms per run" } },
-        { "value": "7", "label": { "ko": "방 유형", "en": "Room types" } },
+        { "value": "8", "label": { "ko": "방 유형", "en": "Room types" } },
         { "value": "7", "label": { "ko": "공통수학 단원", "en": "Math units" } },
         { "value": "5", "label": { "ko": "테마", "en": "Themes" } }
       ],
@@ -1149,6 +1176,19 @@
         "type": "webview"
       },
       "changelog": [
+        {
+          "version": "5.0.0", "date": "2026-12-24",
+          "added": [
+            { "ko": "도전 모드 네 가지와 순위표", "en": "Four challenge modes with rankings" },
+            { "ko": "학습 기록부와 업적 19개", "en": "A learning record and 19 achievements" },
+            { "ko": "틀린 까닭 안내와 비슷한 문제 바로 풀기", "en": "Explains the mistake and offers a similar question" },
+            { "ko": "친구에게 쪽지 남기기", "en": "Notes to friends" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "문제를 낼 때마다 정답이 하나뿐인지 검사", "en": "Checks that each generated question has exactly one answer" }
+          ]
+        },
         {
           "version": "4.3.2", "date": "2026-11-29",
           "added": [],
@@ -1228,10 +1268,10 @@
       },
       "categories": ["web"],
       "status": "live",
-      "version": null,
+      "version": "2.0.0",
       "startedAt": "2026-11-10",
       "addedAt": "2026-11-10",
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-24",
       "platforms": ["web"],
       "technologies": ["HTML", "CSS", "JavaScript", "Firebase Authentication", "Cloud Firestore", "GitHub Pages"],
       "environment": [
@@ -1246,8 +1286,9 @@
       "features": [
         { "ko": "Google 계정으로 로그인해요", "en": "Sign in with a Google account" },
         { "ko": "떠오르는 문장을 180자 안에서 하루에 한 번 남겨요", "en": "Leave one sentence of up to 180 characters a day" },
-        { "ko": "1년이 지나면 '시간이 건네준 문장'에 그날의 글이 열려요", "en": "After a year, the entry opens under “Sentences time returned”" },
+        { "ko": "1년이 지나면 편지가 도착하고, 봉투를 열면 그날의 문장이 나와요", "en": "After a year the letter arrives; open the envelope to read that day’s sentence" },
         { "ko": "잠긴 문장은 적은 날짜와 열리는 날짜만 보여요", "en": "Locked entries show only their written and opening dates" },
+        { "ko": "보관함의 달력과 목록, 열린 편지에서 글 찾기, 달마다 쓴 편지 통계", "en": "An archive with calendar and list, search in opened letters, and monthly statistics" },
         { "ko": "저장한 문장은 고치거나 지울 수 없어요", "en": "Saved sentences cannot be edited or deleted" }
       ],
       "details": [
@@ -1267,8 +1308,8 @@
       ],
       "icon": "assets/icons/one-year-diary.webp",
       "screenshots": [
-        { "src": "assets/shots/one-year-diary/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 첫 화면. 오늘의 문장과 1년 전 문장이 나란히 나와요", "en": "Desktop: today's sentence beside last year's" } },
-        { "src": "assets/shots/one-year-diary/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 첫 화면", "en": "Mobile home screen" } }
+        { "src": "assets/shots/one-year-diary/pc", "w": 1280, "h": 800, "alt": { "ko": "PC에서 오늘의 편지를 쓰는 화면 (예시 문장)", "en": "Desktop: writing today’s letter (sample text)" } },
+        { "src": "assets/shots/one-year-diary/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰에서 1년 전 편지를 연 화면 (예시 문장)", "en": "Mobile: a letter from a year ago (sample text)" } }
       ],
       "demoUrl": "https://eunyool10.github.io/one-year-diary/",
       "demoType": "web",
@@ -1278,6 +1319,18 @@
       "specVersion": null,
       "apk": null,
       "changelog": [
+        {
+          "version": "2.0.0", "date": "2026-12-24",
+          "added": [
+            { "ko": "오늘 · 보관함 · 통계 · 설정 화면", "en": "Today, Archive, Statistics and Settings screens" },
+            { "ko": "오늘의 주제, 봉인과 편지 열기 장면", "en": "Daily prompts, sealing and letter-opening scenes" },
+            { "ko": "어두운 화면, 글자 크기, 움직임 효과 설정", "en": "Dark mode, text size and motion settings" }
+          ],
+          "fixed": [],
+          "improved": [
+            { "ko": "열리는 시각이 되면 화면을 연 채로도 바로 열림", "en": "Letters open on time even with the page already open" }
+          ]
+        },
         {
           "version": null, "date": "2026-11-29",
           "added": [
