@@ -20,7 +20,7 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.25.0",
+      "version": "1.25.1",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
       "updatedAt": "2026-12-25",
@@ -89,17 +89,28 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.25.0",
+      "specVersion": "v1.25.1",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.25.0/GolmokClaw-1.25.0.apk",
-        "size": 67772856,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.25.1/GolmokClaw-1.25.1.apk",
+        "size": 67781121,
         "minAndroid": "7.0",
-        "version": "1.25.0",
+        "version": "1.25.1",
         "updatedAt": "2026-12-25",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.25.1", "date": "2026-12-25",
+          "improved": [
+            { "ko": "골목 동쪽 길을 큰길처럼 넓힘: 왕복 두 차로 · 양쪽 인도 · 큰 터널 입구", "en": "East street widened like the main road: two lanes, sidewalks on both sides, full-size tunnel portals" },
+            { "ko": "3.5층 복도 소화기함 새로 만듦, 창고 사다리 디딤대 고침", "en": "New corridor extinguisher cabinet on floor 3.5; storeroom ladder rungs fixed" }
+          ],
+          "fixed": [
+            { "ko": "대강당 객석 사이 떠 있던 문틀 조각 · 발코니 아래 천장 겹침 · 소강당 뒤 복도 CCTV 겹침", "en": "Floating door trim in the main hall seats, balcony soffit overlap, doubled CCTV behind the small hall" },
+            { "ko": "안내문 글씨 잘림, 메뉴 오늘의 할 일 그림 체크 표시 방향", "en": "Notice text cut off; upside-down check marks on the menu's daily tasks tile" }
+          ]
+        },
         {
           "version": "1.25.0", "date": "2026-12-25",
           "added": [
