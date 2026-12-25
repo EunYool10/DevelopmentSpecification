@@ -147,6 +147,7 @@ export function renderHeader(ctx) {
   return `<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="${esc(onHome ? '#top' : home)}" aria-label="${esc(t(lang, 'siteName'))} — ${esc(t(lang, 'nav.home'))}">
+      <span class="brand-mark" aria-hidden="true">DS</span>
       <span class="brand-text">${esc(t(lang, 'siteName'))}</span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="${esc(t(lang, 'navLabel'))}">
@@ -357,7 +358,6 @@ function renderCertSection(ctx) {
 export function renderHomeMain(ctx) {
   const { lang, root, data, state } = ctx;
   const counts = countBy(data);
-  const featured = data.filter((p) => p.featured);
   const updates = data.slice().sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.id.localeCompare(b.id)).slice(0, 4);
   const results = renderResults(ctx);
   const oldest = data.slice().sort((a, b) => a.startedAt.localeCompare(b.startedAt))[0];
@@ -366,18 +366,14 @@ export function renderHomeMain(ctx) {
   return `<main id="main" tabindex="-1">
 <section class="hero" id="top" aria-labelledby="heroTitle">
   <div class="wrap">
-    <div class="hero-text">
-      <h1 class="hero-title" id="heroTitle">${esc(t(lang, 'siteName'))}</h1>
-      <p class="hero-lead">${esc(t(lang, 'heroLead'))}</p>
+    <div class="cover">
+      <div class="cover-text">
+        <h1 class="hero-title" id="heroTitle">${lang === 'en' ? 'EunYool’s<br>Portfolio' : '은율이의<br>포트폴리오'}</h1>
+        <p class="hero-lead">${esc(t(lang, 'heroLead'))}</p>
+        <ul class="cover-counts">${[['projectsTitle', data.length], ['cat.game', counts.game], ['cat.web', counts.web], ['cat.android', counts.android]].map(([k, n]) => `<li>${esc(t(lang, k))} <b>${n}</b></li>`).join('')}</ul>
+      </div>
+      <ul class="cover-icons">${data.map((p) => `<li><a href="${esc(urls.project(root, p.id))}" title="${esc(L(p.name, lang))}"><img src="${esc(urls.asset(root, p.icon))}" width="112" height="112" alt="${esc(L(p.name, lang))}"></a></li>`).join('')}</ul>
     </div>
-    <h2 class="sr-only">${esc(t(lang, 'heroFeatured'))}</h2>
-    <ul class="showcase">${featured.map((p, i) => {
-      const s = p.screenshots[0];
-      return `<li><a href="${esc(urls.project(root, p.id))}">
-        <span class="showcase-media"><img src="${esc(urls.asset(root, s.src + (i ? '-sm.webp' : '.webp')))}" width="${i ? 640 : s.w}" height="${i ? Math.round(640 * s.h / s.w) : s.h}" alt="${esc(L(s.alt, lang))}"${i ? '' : ' fetchpriority="high"'}></span>
-        <span class="showcase-cap"><img src="${esc(urls.asset(root, p.icon))}" width="40" height="40" alt=""><span><strong>${esc(L(p.name, lang))}</strong><small>${esc(L(p.kind, lang))}</small></span></span>
-      </a></li>`;
-    }).join('')}</ul>
     <div class="updates">
       <h2>${esc(t(lang, 'heroUpdates'))}</h2>
       <ol>${updates.map((p) => `<li><a href="${esc(urls.project(root, p.id))}#changelog"><strong>${esc(L(p.name, lang))}</strong><span>${p.version ? `<span class="mono">v${esc(p.version)}</span>` : ''}<time datetime="${esc(p.updatedAt)}">${esc(fmtDate(p.updatedAt, lang))}</time></span></a></li>`).join('')}</ol>
