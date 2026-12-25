@@ -29,7 +29,7 @@ p.sum { margin-top: 20px; font-size: 22px; line-height: 1.55; color: #374151; wo
 .mono { font-family: ui-monospace, Consolas, monospace; }
 .shot { height: 440px; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #f3f4f6; }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-.bar { position: absolute; left: 64px; bottom: 52px; width: 56px; height: 4px; border-radius: 2px; background: #2563eb; }
+.bar { position: absolute; left: 64px; bottom: 52px; width: 56px; height: 4px; border-radius: 2px; background: #e3aa2e; }
 .icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .icons img { width: 100%; aspect-ratio: 1; border-radius: 22%; border: 1px solid #e5e7eb; }
 `;
@@ -68,7 +68,7 @@ function homeHtml() {
 function iconHtml(size, rx) {
   // Full-bleed square (iOS rounds the corners itself), same marks as favicon.svg.
   return `<!doctype html><html><head><style>*{margin:0}html,body{background:transparent;width:${size}px;height:${size}px;overflow:hidden}</style></head><body>
-<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${rx}" fill="#111827"/><text x="32" y="42" text-anchor="middle" font-family="Consolas,ui-monospace,monospace" font-size="27" font-weight="700" letter-spacing="-1" fill="#ffffff">DS</text><rect x="14" y="48" width="12" height="3" rx="1.5" fill="#2563eb"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${rx}" fill="#1b1b1b"/><g transform="translate(7.7 6.5) scale(.76)"><circle cx="32" cy="19" r="9.5" fill="none" stroke="#e3aa2e" stroke-width="6.5"/><path d="M10 38h44M17 45v11.5h33" fill="none" stroke="#ffffff" stroke-width="6.5"/></g></svg>
 </body></html>`;
 }
 

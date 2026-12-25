@@ -73,6 +73,7 @@
 
 ## 문의
 
+- **이메일**: [eunyool100208@gmail.com](mailto:eunyool100208@gmail.com)
 - **잘못된 내용과 열리지 않는 링크**: [Issues](https://github.com/EunYool10/DevelopmentSpecification/issues)
 - **보안 문제**: [비공개로 신고하기](https://github.com/EunYool10/DevelopmentSpecification/security/advisories/new)
 

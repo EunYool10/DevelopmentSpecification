@@ -141,19 +141,14 @@ ul, ol { padding: 0; list-style: none; }
 /* ── 머리말 ── */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: var(--bg);
-  border-bottom: 1px solid transparent;
+  background: var(--band);
+  border-bottom: 1px solid var(--line);
   transition: border-color .2s;
 }
-.site-header.is-scrolled { border-bottom-color: var(--line); }
 .header-inner { display: flex; align-items: center; gap: 12px; height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; color: var(--text); }
 .brand:hover { color: var(--text); }
-.brand-mark {
-  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
-  background: var(--text); color: var(--bg);
-  font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: -.02em;
-}
+.brand-mark { flex: none; width: 29px; height: 32px; }
 .brand-text { font-size: 15px; font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
 .main-nav { margin-left: auto; }
 .main-nav ul { display: flex; align-items: center; gap: 2px; }
@@ -178,7 +173,7 @@ ul, ol { padding: 0; list-style: none; }
 .hero-lead { margin-top: 22px; font-size: 20px; color: var(--text-2); word-break: keep-all; }
 .cover-counts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; font-size: 16px; color: var(--text-3); }
 .cover-counts b { color: var(--text); font-weight: 700; }
-.cover-counts::after { content: ''; flex: 0 0 56px; height: 4px; margin: 34px calc(100% - 56px) 0 0; border-radius: 2px; background: var(--accent); }
+.cover-counts::after { content: ''; flex: 0 0 56px; height: 4px; margin: 34px calc(100% - 56px) 0 0; border-radius: 2px; background: #e3aa2e; }
 .cover-icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .cover-icons a { display: block; border-radius: 22%; }
 .cover-icons img { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1px solid var(--edge); border-radius: 22%; }
@@ -355,13 +350,14 @@ a.j-item:hover .j-title { text-decoration: underline; text-decoration-thickness:
 .about-facts > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .about-facts dt { font-size: 13px; color: var(--text-3); }
 .about-facts dd { font-weight: 600; }
+.about-facts dd a { text-decoration: underline; text-underline-offset: 3px; }
 .about-facts small { font-weight: 400; color: var(--text-3); margin-left: 6px; }
 
 /* ── 꼬리말 ── */
 .site-footer { background: var(--band); border-top: 1px solid var(--line); padding: 48px 0 28px; margin-top: 0; }
 .footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: 40px 56px; }
 .footer-brand p { margin-top: 12px; font-size: 14px; color: var(--text-2); max-width: 30em; }
-.brand-sm .brand-mark { width: 26px; height: 26px; font-size: 11px; }
+.brand-sm .brand-mark { width: 24px; height: 27px; }
 .brand-sm .brand-text { font-size: 14px; }
 .footer-nav h2 { font-size: 13px; font-weight: 600; color: var(--text-3); margin-bottom: 10px; }
 .footer-nav li { padding-bottom: 6px; break-inside: avoid; }

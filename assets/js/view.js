@@ -147,7 +147,7 @@ export function renderHeader(ctx) {
   return `<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="${esc(onHome ? '#top' : home)}" aria-label="${esc(t(lang, 'siteName'))} — ${esc(t(lang, 'nav.home'))}">
-      <span class="brand-mark" aria-hidden="true">DS</span>
+      <svg class="brand-mark" viewBox="6 4 52 58" aria-hidden="true"><circle cx="32" cy="19" r="9.5" fill="none" stroke="#e3aa2e" stroke-width="6.5"/><path d="M10 38h44M17 45v11.5h33" fill="none" stroke="currentColor" stroke-width="6.5"/></svg>
       <span class="brand-text">${esc(t(lang, 'siteName'))}</span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="${esc(t(lang, 'navLabel'))}">
@@ -167,7 +167,7 @@ export function renderFooter(ctx) {
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <a class="brand brand-sm" href="${esc(urls.home(root))}"><span class="brand-text">${esc(t(lang, 'siteName'))}</span></a>
+      <a class="brand brand-sm" href="${esc(urls.home(root))}"><svg class="brand-mark" viewBox="6 4 52 58" aria-hidden="true"><circle cx="32" cy="19" r="9.5" fill="none" stroke="#e3aa2e" stroke-width="6.5"/><path d="M10 38h44M17 45v11.5h33" fill="none" stroke="currentColor" stroke-width="6.5"/></svg><span class="brand-text">${esc(t(lang, 'siteName'))}</span></a>
       <p>${esc(t(lang, 'siteDesc'))}</p>
     </div>
     <nav class="footer-nav" aria-label="${esc(t(lang, 'breadcrumbAll'))}">
@@ -177,6 +177,7 @@ export function renderFooter(ctx) {
     <nav class="footer-nav" aria-label="${esc(t(lang, 'contactTitle'))}">
       <h2>${esc(t(lang, 'contactTitle'))}</h2>
       <ul>
+        <li><a href="mailto:eunyool100208@gmail.com">eunyool100208@gmail.com</a></li>
         <li>${ext('https://github.com/EunYool10/DevelopmentSpecification', '', esc(t(lang, 'footerRepo')))}</li>
         <li>${ext('https://github.com/EunYool10/DevelopmentSpecification/issues', '', esc(t(lang, 'contactIssues')))}</li>
         <li>${ext('https://github.com/EunYool10/DevelopmentSpecification/security/advisories/new', '', esc(t(lang, 'contactSecurity')))}</li>
@@ -429,6 +430,7 @@ ${renderCertSection(ctx)}
       <div><dt>${esc(t(lang, 'aboutFacts.first'))}</dt><dd>${esc(L(oldest.name, lang))} <small>${esc(fmtDate(oldest.startedAt, lang))}</small></dd></div>
       <div><dt>${esc(t(lang, 'aboutFacts.latest'))}</dt><dd>${esc(L(updates[0].name, lang))} <small>${esc(fmtDate(updates[0].updatedAt, lang))}</small></dd></div>
       <div><dt>${esc(t(lang, 'aboutFacts.maker'))}</dt><dd>${esc(t(lang, 'makerName'))}</dd></div>
+      <div><dt>${esc(t(lang, 'aboutFacts.email'))}</dt><dd><a href="mailto:eunyool100208@gmail.com">eunyool100208@gmail.com</a></dd></div>
     </dl>
   </div>
 </section>
