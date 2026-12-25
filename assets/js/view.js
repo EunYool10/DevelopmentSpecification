@@ -316,41 +316,26 @@ const JOURNEY_ICONS = {
   medal: '<path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5" fill="currentColor"/><circle cx="12" cy="8.5" r="6.5" fill="currentColor"/><path d="m12 5 1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="var(--tl-bg)" stroke="none"/>',
   code: '<rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor"/><path d="m9 9-3 3 3 3M15 9l3 3-3 3" stroke="var(--tl-bg)"/>',
   certificate: '<rect x="2" y="3" width="20" height="13" rx="1.5" fill="currentColor"/><path d="M6 7.5h8M6 11h5" stroke="var(--tl-bg)"/><path d="M14.5 16v6l2.5-1.8 2.5 1.8v-6" fill="currentColor"/><circle cx="17" cy="14" r="3.4" fill="currentColor" stroke="var(--tl-bg)"/>',
-  rocket: '<path d="M9 15 4.5 13.5C6 10 8 9 10 9c2.5-4.500 6.500-6.500 11-6 .5 4.500-1.500 8.500-6 11 0 2-1 4-4.500 5.500z" fill="currentColor"/><circle cx="15" cy="9" r="1.9" fill="var(--tl-bg)" stroke="none"/><path d="M7 16.500c-2 .5-3 2-3.500 4.500 2.500-.5 4-1.500 4.500-3.500" fill="currentColor"/>'
 };
 
 function renderJourneySection(ctx) {
-  const { lang, data } = ctx;
+  const { lang, root, data } = ctx;
   const steps = ctx.journey || [];
   if (!steps.length) return '';
-  const counts = countBy(data);
-  const facts = [
-    [data.length, 'journeyFacts.projects'],
-    [steps.filter((s) => s.award).length, 'journeyFacts.awards'],
-    [(ctx.certs || []).length, 'journeyFacts.certs'],
-    [counts.android, 'journeyFacts.android']
-  ];
-  return `<section class="section" id="journey" aria-labelledby="journeyTitle">
-  <div class="wrap">
-    <div class="journey">
-      <div class="journey-intro">
-        <h2 id="journeyTitle">${esc(t(lang, 'journeyTitle'))}</h2>
-        <p class="journey-sub">${esc(t(lang, 'journeySub'))}</p>
-        <p>${esc(t(lang, 'journeyLead'))}</p>
-        <svg class="journey-art" viewBox="0 0 300 200" aria-hidden="true">
-          <g class="art-far"><path d="M14 198v-84h38v84zM112 198V92h40v106zM206 198v-88h34v88z"/><path d="M196 46a11 11 0 0 1 11-11 15 15 0 0 1 28-3 12 12 0 0 1 9 23h-40a9 9 0 0 1-8-9z"/></g>
-          <g class="art-near"><path d="M44 198V44h22V24h4v20h22v154zM160 198V74h40v124zM244 198v-62h42v62z"/></g>
-          <g class="art-win"><path d="M52 60h32M52 76h32M52 92h32M52 108h32M52 124h32M52 140h32M52 156h32M168 90h24M168 106h24M168 122h24M168 138h24M168 154h24M252 150h26M252 164h26M120 108h24M120 124h24M120 140h24M120 156h24"/></g>
-          <path class="art-ground" d="M0 198h300"/>
-        </svg>
-      </div>
-      <ol class="journey-line">${steps.map((s) => `<li>
+  const step = (s) => {
+    const p = s.project && data.find((x) => x.id === s.project);
+    const node = p ? `<img src="${esc(urls.asset(root, p.icon))}" width="72" height="72" alt="" loading="lazy">` : `<svg viewBox="0 0 24 24">${JOURNEY_ICONS[s.icon] || ''}</svg>`;
+    const title = p ? `<a href="${esc(urls.project(root, p.id))}">${esc(L(p.name, lang))}</a>` : esc(L(s.title, lang));
+    return `<li>
         <span class="j-year">${esc(L(s.year, lang))}</span>
-        <span class="j-node" aria-hidden="true"><svg viewBox="0 0 24 24">${JOURNEY_ICONS[s.icon] || ''}</svg></span>
-        <div class="j-text"><h3>${esc(L(s.title, lang).replace('{n}', data.length))}</h3><p>${esc(L(s.text, lang))}</p></div>
-      </li>`).join('')}</ol>
-    </div>
-    <dl class="journey-facts">${facts.map(([n, key]) => `<div><dt>${esc(t(lang, key))}</dt><dd>${n}</dd></div>`).join('')}</dl>
+        <span class="j-node" aria-hidden="true">${node}</span>
+        <div class="j-text"><h3>${title}</h3><p>${esc(L(s.text, lang))}</p></div>
+      </li>`;
+  };
+  return `<section class="section" id="journey" aria-labelledby="journeyTitle">
+  <div class="wrap journey">
+    <h2 id="journeyTitle">${esc(t(lang, 'journeyTitle'))}</h2>
+    <ol class="journey-line">${steps.map(step).join('')}</ol>
   </div>
 </section>`;
 }
@@ -383,14 +368,8 @@ export function renderHomeMain(ctx) {
 <section class="hero" id="top" aria-labelledby="heroTitle">
   <div class="wrap">
     <div class="hero-text">
-      <h1 class="hero-title" id="heroTitle"><span>DEVELOPMENT</span> <span>SPECIFICATION</span></h1>
-      <div class="hero-side">
-        <p class="hero-lead">${esc(t(lang, 'heroLead'))}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#projects" data-cat="all">${esc(t(lang, 'heroBrowse'))}</a>
-          <a class="btn btn-lg" href="#android">${esc(t(lang, 'heroApps'))}</a>
-        </div>
-      </div>
+      <h1 class="hero-title" id="heroTitle">Development Specification</h1>
+      <p class="hero-lead">${esc(t(lang, 'heroLead'))}</p>
     </div>
     <h2 class="sr-only">${esc(t(lang, 'heroFeatured'))}</h2>
     <ul class="showcase">${featured.map((p, i) => {

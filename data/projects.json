@@ -1,12 +1,15 @@
 {
   "updated": "2026-12-25",
   "journey": [
-    { "year": "2024", "icon": "trophy", "title": { "ko": "KT 스마트 AI 공모전", "en": "KT Smart AI Contest" }, "text": { "ko": "입상했어요.", "en": "Prize winner." }, "award": true },
-    { "year": "2025", "icon": "tool", "title": { "ko": "제4회 청소년 메이커 경진대회", "en": "4th Youth Maker Competition" }, "text": { "ko": "장려상을 받았어요.", "en": "Received the Encouragement Award." }, "award": true },
-    { "year": "2026", "icon": "medal", "title": { "ko": "AI동행프로젝트", "en": "AI Donghaeng Project" }, "text": { "ko": "우수상을 받았어요.", "en": "Received the Excellence Award." }, "award": true },
-    { "year": { "ko": "2026. 6.", "en": "Jun 2026" }, "icon": "code", "title": { "ko": "COS Pro 3급 취득", "en": "COS Pro Level 3" }, "text": { "ko": "Python으로 코딩 자격을 땄어요. 상큼 과일 아케이드 존도 이달에 만들기 시작했어요.", "en": "Earned the coding certificate in Python, and started building Fruit Arcade the same month." } },
-    { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "icon": "certificate", "title": { "ko": "ITQ OA Master 취득", "en": "ITQ OA Master" }, "text": { "ko": "아래한글, 한글파워포인트, 인터넷 A등급으로 받았어요.", "en": "Earned with grade A in Hangul, PowerPoint and Internet." } },
-    { "year": { "ko": "현재", "en": "Now" }, "icon": "rocket", "title": { "ko": "작품 {n}개 공개", "en": "{n} public projects" }, "text": { "ko": "게임, 웹 서비스, 안드로이드 앱을 만들고 계속 고쳐 가고 있어요.", "en": "Building and improving games, web services and Android apps." } }
+    { "year": "2024", "icon": "trophy", "title": { "ko": "KT 스마트 AI 공모전", "en": "KT Smart AI Contest" }, "text": { "ko": "입상", "en": "Prize winner" } },
+    { "year": "2025", "icon": "tool", "title": { "ko": "제4회 청소년 메이커 경진대회", "en": "4th Youth Maker Competition" }, "text": { "ko": "장려상", "en": "Encouragement Award" } },
+    { "year": "2026", "icon": "medal", "title": { "ko": "AI동행프로젝트", "en": "AI Donghaeng Project" }, "text": { "ko": "우수상", "en": "Excellence Award" } },
+    { "year": { "ko": "2026. 6.", "en": "Jun 2026" }, "project": "fruitarcade", "text": { "ko": "만들기 시작", "en": "Started" } },
+    { "year": { "ko": "2026. 6.", "en": "Jun 2026" }, "icon": "code", "title": { "ko": "COS Pro 3급", "en": "COS Pro Level 3" }, "text": { "ko": "Python", "en": "Python" } },
+    { "year": { "ko": "2026. 9.", "en": "Sep 2026" }, "project": "schoolfix", "text": { "ko": "만들기 시작", "en": "Started" } },
+    { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "lastroom", "text": { "ko": "첫 공개", "en": "First release" } },
+    { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "golmokclaw", "text": { "ko": "첫 공개", "en": "First release" } },
+    { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "icon": "certificate", "title": { "ko": "ITQ OA Master", "en": "ITQ OA Master" }, "text": { "ko": "아래한글, 한글파워포인트, 인터넷 A등급", "en": "Grade A in Hangul, PowerPoint and Internet" } }
   ],
   "certificates": [
     { "name": { "ko": "ITQ OA Master", "en": "ITQ OA Master" }, "grade": { "ko": "Master", "en": "Master" }, "date": "2026-12-21", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" }, "note": { "ko": "아래한글 · 한글파워포인트 · 인터넷", "en": "Hangul, PowerPoint and Internet" } },
