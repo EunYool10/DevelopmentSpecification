@@ -20,7 +20,7 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.26.0",
+      "version": "1.26.1",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
       "updatedAt": "2026-12-25",
@@ -89,17 +89,29 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.26.0",
+      "specVersion": "v1.26.1",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.0/GolmokClaw-1.26.0.apk",
-        "size": 67751873,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.1/GolmokClaw-1.26.1.apk",
+        "size": 67854779,
         "minAndroid": "7.0",
-        "version": "1.26.0",
+        "version": "1.26.1",
         "updatedAt": "2026-12-25",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.26.1", "date": "2026-12-25",
+          "added": [
+            { "ko": "EPS실을 넓히고 장비 14가지: 배전반 · 자동 전환 개폐기 · 비상 발전기 · UPS · 통신 랙 · 배수 펌프 · 누전 경보기 · 비상 조명 등", "en": "Larger EPS room with 14 working devices: switchboard, transfer switch, standby generator, UPS, network rack, sump pump, leak alarm, emergency lights and more" },
+            { "ko": "정전 흐름: 배전반을 내리면 비상등 → 발전기 기동 → 발전 전원으로 전환", "en": "Power cut sequence: trip the breaker, emergency lights come on, the generator starts and the transfer switch moves to generator power" },
+            { "ko": "무대 감독 책상: 큐 등 여섯 줄 · GO 단추가 조명 · 음악 · 막 · 영상을 실제로 움직임, 초시계 · 호출 · 안내 방송 · 인터컴 · 대본 · 작업등", "en": "Stage manager desk: six cue lights and a GO button drive lighting, music, curtain and video; stopwatch, paging, announcements, intercom, script and work light" },
+            { "ko": "3층 상황실 가구: 장 문 12개 · 서랍 9개 · 구급함 · 달력 · 서류철 · 서명지 · 프린터 · 스탠드 에어컨", "en": "Floor 3 control room furniture: 12 cabinet doors, 9 drawers, first-aid box, calendar, binders, sign-in sheet, printer and stand air conditioner" }
+          ],
+          "improved": [
+            { "ko": "엘리베이터 안을 넓힘 (안쪽 1.4 × 1.5 m)", "en": "Wider elevator car (1.4 × 1.5 m inside)" }
+          ]
+        },
         {
           "version": "1.26.0", "date": "2026-12-25",
           "added": [
