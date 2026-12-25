@@ -26,14 +26,14 @@ const data = json.projects;
 const problems = [];
 const need = ['id', 'name', 'kind', 'summary', 'description', 'purpose', 'categories', 'status', 'startedAt', 'addedAt', 'updatedAt',
   'platforms', 'technologies', 'environment', 'highlights', 'features', 'details', 'stats', 'icon', 'screenshots', 'demoUrl',
-  'githubUrl', 'specificationUrl', 'changelog'];
+  'githubUrl', 'changelog'];
 const ids = new Set();
 for (const p of data) {
   need.forEach((k) => { if (p[k] == null) problems.push(`${p.id}: ${k} 없음`); });
   if (ids.has(p.id)) problems.push(`${p.id}: id 중복`);
   ids.add(p.id);
   if (!exists(p.icon)) problems.push(`${p.id}: 아이콘 파일 없음 ${p.icon}`);
-  if (!exists(p.specificationUrl.split('#')[0])) problems.push(`${p.id}: 명세서 파일 없음 ${p.specificationUrl}`);
+  if (p.specificationUrl && !exists(p.specificationUrl.split('#')[0])) problems.push(`${p.id}: 명세서 파일 없음 ${p.specificationUrl}`);
   if (p.historyUrl && !read(p.historyUrl.split('#')[0]).includes(`id="${p.historyUrl.split('#')[1]}"`)) problems.push(`${p.id}: 명세서에 ${p.historyUrl} 없음`);
   p.screenshots.forEach((s) => ['.webp', '-sm.webp'].forEach((suf) => { if (!exists(s.src + suf)) problems.push(`${p.id}: 사진 없음 ${s.src}${suf}`); }));
   if (p.apk && !/^https?:/.test(p.apk.url)) {
@@ -57,7 +57,7 @@ const build = crypto.createHash('sha1')
 const THEME_INIT = `(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('devspec:lang')||'null');if(l==='en'){d.lang='en';d.classList.add('lang-pending')}}catch(e){}})();`;
 
 function page({ file, pageType, root, lang = 'ko', main, project = null, canonical, ogImage, ogAlt, jsonld }) {
-  const ctx = { lang, root, page: pageType, data, project, state: { favs: [], recent: [], compare: [], q: '', cat: 'all', sort: 'added' } };
+  const ctx = { lang, root, page: pageType, data, certs: json.certificates || [], project, state: { favs: [], recent: [], compare: [], q: '', cat: 'all', sort: 'added' } };
   const meta = pageMeta(pageType, lang, data, project);
   const rel = root || './';
   const asset = (p) => `${rel}${p}?v=${build}`;
@@ -134,9 +134,9 @@ for (const p of data) {
     canonical: `${BASE_URL}projects/${p.id}/`, ogImage: og(p.id), ogAlt: `${p.name.ko} — ${p.kind.ko}`,
     jsonld: {
       '@context': 'https://schema.org',
-      '@type': p.categories.includes('game') ? 'VideoGame' : 'WebApplication',
+      '@type': p.categories.includes('game') ? 'VideoGame' : p.platforms.includes('web') ? 'WebApplication' : 'MobileApplication',
       name: p.name.ko, alternateName: p.name.en, description: p.summary.ko, url: p.demoUrl,
-      applicationCategory: p.categories.includes('game') ? 'GameApplication' : 'WebApplication',
+      applicationCategory: p.categories.includes('game') ? 'GameApplication' : p.platforms.includes('web') ? 'WebApplication' : 'UtilitiesApplication',
       operatingSystem: p.platforms.map((x) => os[x]).join(', '),
       ...(p.version ? { softwareVersion: p.version } : {}),
       dateModified: p.updatedAt,
@@ -161,7 +161,7 @@ page({
   canonical: null, ogImage: og('home'), ogAlt: 'Development Specification'
 });
 
-const specPages = data.map((p) => p.specificationUrl);
+const specPages = data.map((p) => p.specificationUrl).filter(Boolean);
 const urlsList = [
   [BASE_URL, data.map((p) => p.updatedAt).sort().pop()],
   ...data.map((p) => [`${BASE_URL}projects/${p.id}/`, p.updatedAt]),

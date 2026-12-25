@@ -1,5 +1,13 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
+  "certificates": [
+    { "name": { "ko": "ITQ OA Master", "en": "ITQ OA Master" }, "grade": { "ko": "Master", "en": "Master" }, "date": "2026-12-21", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" }, "note": { "ko": "아래한글 · 한글파워포인트 · 인터넷", "en": "Hangul, PowerPoint and Internet" } },
+    { "name": { "ko": "ITQ 아래한글", "en": "ITQ Hangul word processor" }, "grade": { "ko": "A등급", "en": "Grade A" }, "date": "2026-12-18", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" } },
+    { "name": { "ko": "ITQ 인터넷", "en": "ITQ Internet" }, "grade": { "ko": "A등급", "en": "Grade A" }, "date": "2026-12-03", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" } },
+    { "name": { "ko": "ITQ 한글엑셀", "en": "ITQ Excel" }, "grade": { "ko": "B등급", "en": "Grade B" }, "date": "2026-12-03", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" } },
+    { "name": { "ko": "ITQ 한글파워포인트", "en": "ITQ PowerPoint" }, "grade": { "ko": "A등급", "en": "Grade A" }, "date": "2026-07-30", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" } },
+    { "name": { "ko": "COS Pro (Python)", "en": "COS Pro (Python)" }, "grade": { "ko": "3급", "en": "Level 3" }, "date": "2026-06-19", "issuer": { "ko": "YBM IT", "en": "YBM IT" }, "note": { "ko": "Coding Specialist Professional", "en": "Coding Specialist Professional" } }
+  ],
   "projects": [
     {
       "id": "golmokclaw",
@@ -1254,6 +1262,690 @@
           "fixed": [],
           "improved": []
         }
+      ]
+    },
+    {
+      "id": "pulse",
+      "featured": false,
+      "name": { "ko": "펄스 (Pulse)", "en": "Pulse" },
+      "kind": { "ko": "아이돌 프라이빗 메시지 서비스", "en": "Private messaging for idols and fans" },
+      "summary": {
+        "ko": "아티스트가 정해진 만큼 소식을 보내지 않으면 구독료가 저절로 전액 환불되는, 잠수 없는 메시지 서비스예요.",
+        "en": "A fan messaging service where the subscription is refunded in full if the artist goes silent."
+      },
+      "description": {
+        "ko": "아티스트와 팬이 1:1 대화방처럼 메시지를 주고받는 서비스예요. 아티스트가 7일 동안 100자를 채우지 못하면 계정이 정지되고, 구독 중인 팬 모두에게 구독료가 환불돼요. 시연 버전에서는 가입하지 않고 팬과 아티스트 가운데 역할을 골라 둘러볼 수 있어요. 시연 속 아티스트와 대화는 예시이고 실제 돈은 오가지 않아요.",
+        "en": "Artists and fans exchange messages in what feels like a one-to-one chat. If an artist writes fewer than 100 characters in 7 days, the account is suspended and every subscriber is refunded. The demo lets you pick the fan or artist role without signing up; its artists and chats are samples and no real money moves."
+      },
+      "purpose": {
+        "ko": "구독만 받고 사라지는 ‘잠수’ 문제를 규칙과 자동 환불로 푸는 것. 주어진 주제의 문제를 해결하는 학교 과제로 만들었어요.",
+        "en": "To solve the problem of artists going silent after taking subscriptions, using clear rules and automatic refunds. Built as a school assignment."
+      },
+      "categories": [ "web" ],
+      "status": "live",
+      "version": null,
+      "startedAt": "2026-12-14",
+      "addedAt": "2026-12-25",
+      "updatedAt": "2026-12-24",
+      "platforms": [ "web" ],
+      "technologies": [ "Python", "JavaScript", "SQLite", "PostgreSQL", "Server-Sent Events", "Render" ],
+      "environment": [
+        { "ko": "서버는 Python으로 만들고 기능별 모듈로 나눴어요", "en": "A Python server split into modules by feature" },
+        { "ko": "데이터는 SQLite에 저장하고, 설정하면 PostgreSQL을 써요", "en": "Data lives in SQLite, or in PostgreSQL when configured" },
+        { "ko": "Render에 배포해요", "en": "Deployed on Render" }
+      ],
+      "highlights": [
+        { "ko": "7일 100자 잠수 방지 규칙", "en": "7-day, 100-character activity rule" },
+        { "ko": "자동 전액 환불", "en": "Automatic full refunds" },
+        { "ko": "가입 없는 시연 버전", "en": "Demo without sign-up" }
+      ],
+      "features": [
+        { "ko": "정지 48시간 전과 24시간 전에 아티스트에게 알림을 보내요", "en": "Artists are warned 48 and 24 hours before suspension" },
+        { "ko": "사진 · 영상 · 음성 메시지, 반응, 공지, 나만 보는 고정 목록", "en": "Photo, video and voice messages, reactions, notices and private pins" },
+        { "ko": "아티스트마다 내 닉네임을 정하면 메시지에서 그 이름으로 불러 줘요", "en": "Set a nickname per artist and messages address you by it" },
+        { "ko": "대화 검색, 사진과 링크를 모아 보는 서랍, 대화 내려받기", "en": "Chat search, a media drawer and chat export" },
+        { "ko": "나만의 이모티콘을 48개까지 그려요", "en": "Draw up to 48 custom emoticons" },
+        { "ko": "환불 내역과 정지 이유 보기, 이의제기", "en": "Refund details, suspension reasons and appeals" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "잠수를 막는 규칙", "en": "The activity rule" },
+          "body": {
+            "ko": "아티스트가 7일 동안 100자를 채우지 못하면 계정이 영구 정지되고 구독료를 전액 환불해요. 보냈다가 지운 메시지는 글자 수에서 빠져요. 소속사가 있으면 소속사와 같은 소속 아티스트도 함께 정지되고 환불돼요.",
+            "en": "Fewer than 100 characters in 7 days means permanent suspension and full refunds. Deleted messages do not count. If the artist belongs to an agency, the agency and its other artists are suspended and refunded too."
+          }
+        },
+        {
+          "title": { "ko": "팬의 답장", "en": "Fan replies" },
+          "body": {
+            "ko": "답장은 첫날 20자에서 시작해 하루에 2자씩 늘어 100자까지 쓸 수 있고, 아티스트 메시지 하나에 세 번까지 보내요. 팬의 답장은 그 아티스트만 봐요.",
+            "en": "Replies start at 20 characters and grow by 2 a day up to 100, with three replies per artist message. Only that artist can see them."
+          }
+        },
+        {
+          "title": { "ko": "구독", "en": "Subscriptions" },
+          "body": {
+            "ko": "구독은 30일이에요. 끝나기 7일 전부터 이어서 살 수 있고, 3일 전과 1일 전에 알림이 와요.",
+            "en": "A subscription lasts 30 days. You can extend it from 7 days before it ends, with reminders 3 days and 1 day before."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "7일", "valueEn": "7 days", "label": { "ko": "활동 확인 기간", "en": "Activity window" } },
+        { "value": "100", "label": { "ko": "채워야 할 글자 수", "en": "Characters required" } },
+        { "value": "30일", "valueEn": "30 days", "label": { "ko": "구독 기간", "en": "Subscription" } },
+        { "value": "48", "label": { "ko": "나만의 이모티콘", "en": "Custom emoticons" } }
+      ],
+      "icon": "assets/icons/pulse.webp",
+      "screenshots": [
+        {
+          "src": "assets/shots/pulse/pc",
+          "w": 1280,
+          "h": 800,
+          "alt": { "ko": "PC로 연 대화방. 대화 목록, 대화, 아티스트 정보가 함께 나와요 (예시 대화)", "en": "Desktop chat room with the list, conversation and artist info (sample chat)" }
+        },
+        { "src": "assets/shots/pulse/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 대화방 (예시 대화)", "en": "Chat room on a phone (sample chat)" } }
+      ],
+      "demoUrl": "https://pulse-4xco.onrender.com/demo",
+      "demoType": "web",
+      "embed": false,
+      "embedBlocked": true,
+      "githubUrl": "https://github.com/EunYool10/idol-bubble",
+      "apk": null,
+      "changelog": [
+        {
+          "version": null,
+          "date": "2026-12-24",
+          "added": [ { "ko": "이의제기와 환불 상세 화면", "en": "Appeals and refund details" } ],
+          "fixed": [ { "ko": "서버 잠금과 응답 문제", "en": "Server locking and response issues" } ],
+          "improved": [ { "ko": "화면 전면 개편: PC 3단 화면, 휴대폰 아래쪽 메뉴", "en": "Full redesign: three columns on desktop, bottom menu on phones" } ]
+        },
+        {
+          "version": null,
+          "date": "2026-12-14",
+          "added": [
+            { "ko": "첫 공개: 잠수 방지 규칙, 구독과 환불, 시연 모드", "en": "First release: activity rule, subscriptions, refunds and demo mode" },
+            { "ko": "욕설 가리기와 5시간 채팅 제한", "en": "Profanity masking and a 5-hour chat limit" }
+          ],
+          "fixed": [],
+          "improved": []
+        }
+      ]
+    },
+    {
+      "id": "lost-found",
+      "featured": false,
+      "name": { "ko": "창의경영고 분실물 센터", "en": "Changui High Lost & Found" },
+      "kind": { "ko": "학교 분실물 앱", "en": "School lost-and-found app" },
+      "summary": { "ko": "잃어버린 물건을 신고하고 주운 물건을 사진과 함께 올려, 주인과 주운 사람이 바로 채팅하는 앱이에요.", "en": "Report lost items, post found ones with photos, and chat directly to get them back." },
+      "description": {
+        "ko": "창의경영고 학생들이 잃어버린 물건을 신고하고, 주운 물건을 사진과 함께 올리는 앱이에요. 주인과 주운 사람은 앱 안에서 바로 채팅해서 돌려받을 장소와 시간을 정해요. 로그인하지 않아도 열자마자 쓸 수 있고, Android 앱과 웹에서 같은 글과 채팅이 보여요.",
+        "en": "An app for Changui High students to report lost items and post found ones with photos. Owners and finders chat in the app to agree on a time and place. It works without signing in, and the Android app and the web share the same posts and chats."
+      },
+      "purpose": { "ko": "학교에서 잃어버린 물건이 주인에게 빨리 돌아가게 하는 것.", "en": "To get things lost at school back to their owners quickly." },
+      "categories": [ "web", "android" ],
+      "status": "live",
+      "version": "2.2.2",
+      "startedAt": "2026-11-25",
+      "addedAt": "2026-12-25",
+      "updatedAt": "2026-12-24",
+      "platforms": [ "web", "android" ],
+      "technologies": [ "Java", "JavaScript", "Firebase Authentication", "Cloud Firestore", "Firebase Cloud Messaging", "PWA", "Node.js", "Render" ],
+      "environment": [
+        { "ko": "Android 앱은 Java로, 웹은 설치할 수 있는 PWA로 만들었어요", "en": "The Android app is written in Java; the web version is an installable PWA" },
+        { "ko": "글과 채팅은 Firebase에 저장하고, 이용 한도는 보안 규칙이 지켜요", "en": "Posts and chats are stored in Firebase, with limits enforced by security rules" },
+        { "ko": "알림과 계정 삭제는 Render에 올린 Node.js 서버가 맡아요", "en": "A Node.js server on Render handles notifications and account deletion" }
+      ],
+      "highlights": [
+        { "ko": "로그인 없이 바로 시작", "en": "Start without signing in" },
+        { "ko": "주인과 주운 사람 채팅", "en": "Owner and finder chat" },
+        { "ko": "비슷한 물건 알림", "en": "Similar-item alerts" }
+      ],
+      "features": [
+        { "ko": "사진, 종류, 장소, 날짜, 맡겨 둔 곳, 특징을 적어 올려요", "en": "Post with photo, type, place, date, drop-off point and details" },
+        { "ko": "종류와 검색으로 찾고, 비슷한 물건을 함께 봐요", "en": "Browse by type or search, with similar items shown together" },
+        { "ko": "채팅에서 사진을 보내고 만날 약속을 잡아요", "en": "Send photos and arrange a meeting in chat" },
+        { "ko": "새 메시지, 비슷한 물건, 문의 답변 알림", "en": "Alerts for messages, similar items and inquiry replies" },
+        { "ko": "상대 차단, 사진 신고, 욕설 자동 차단", "en": "Blocking, photo reports and automatic profanity filtering" },
+        { "ko": "이용 방법 탭에서 바로 계정 삭제", "en": "Delete your account from the guide tab" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "개인정보", "en": "Privacy" },
+          "body": {
+            "ko": "물건 글은 앱을 쓰는 사람 누구나 볼 수 있어요. 채팅은 대화하는 두 사람과 운영자가 볼 수 있고, 운영자는 괴롭힘이나 사기를 막기 위해 신고가 없어도 대화를 확인할 수 있어요. 사진 속 촬영 위치 정보는 올리기 전에 지워요.",
+            "en": "Item posts are visible to everyone using the app. Chats are visible to the two people and the operator, who may review them even without a report to prevent harassment and fraud. Location data is removed from photos before upload."
+          }
+        },
+        {
+          "title": { "ko": "이용 한도와 제재", "en": "Limits and sanctions" },
+          "body": {
+            "ko": "하루에 물건 글 10개, 새 대화 30개, 메시지 500개, 사진 30장까지예요. 규칙을 어기면 경고, 1일 제한, 7일 제한, 영구 추방 순서로 무거워져요.",
+            "en": "Daily limits are 10 posts, 30 new chats, 500 messages and 30 photos. Violations escalate from a warning to a 1-day limit, a 7-day limit and permanent expulsion."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "30", "label": { "ko": "하루 채팅 사진", "en": "Chat photos a day" } },
+        { "value": "500", "label": { "ko": "하루 메시지", "en": "Messages a day" } },
+        { "value": "4", "label": { "ko": "제재 단계", "en": "Sanction steps" } },
+        { "value": "6.0", "label": { "ko": "지원하는 최소 Android", "en": "Minimum Android" } }
+      ],
+      "icon": "assets/icons/lost-found.webp",
+      "screenshots": [
+        { "src": "assets/shots/lost-found/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 설치 페이지", "en": "Install page on desktop" } },
+        { "src": "assets/shots/lost-found/home", "w": 390, "h": 866, "kind": "mobile", "alt": { "ko": "앱 홈 화면", "en": "App home screen" } },
+        { "src": "assets/shots/lost-found/list", "w": 390, "h": 866, "kind": "mobile", "alt": { "ko": "습득물 목록 (예시 물건)", "en": "Found items list (sample items)" } },
+        { "src": "assets/shots/lost-found/chat", "w": 390, "h": 866, "kind": "mobile", "alt": { "ko": "주인과 주운 사람의 채팅 (예시 대화)", "en": "Owner and finder chat (sample chat)" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/changui-lost-found/",
+      "demoType": "download",
+      "embed": false,
+      "githubUrl": "https://github.com/EunYool10/changui-lost-found",
+      "apk": {
+        "url": "https://eunyool10.github.io/changui-lost-found/apk/changui-lostfound-2.2.2.apk",
+        "size": 2279237,
+        "minAndroid": "6.0",
+        "version": "2.2.2",
+        "updatedAt": "2026-12-23",
+        "type": "native"
+      },
+      "changelog": [
+        {
+          "version": null,
+          "date": "2026-12-24",
+          "added": [],
+          "fixed": [],
+          "improved": [ { "ko": "설치 페이지 전면 개편, PC용 QR 코드", "en": "Redesigned install page with a QR code on desktop" } ]
+        },
+        { "version": "2.2.2", "date": "2026-12-23", "added": [], "fixed": [], "improved": [ { "ko": "로그인을 Google과 이메일로 정리", "en": "Sign-in simplified to Google and email" } ] },
+        {
+          "version": "2.2.1",
+          "date": "2026-12-02",
+          "added": [ { "ko": "여러 대화를 골라 한 번에 정리", "en": "Leave several chats at once" }, { "ko": "영구 추방 번호와 이의신청", "en": "Expulsion case numbers and appeals" } ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "added": [ { "ko": "욕설 자동 차단, 채팅 사진 신고", "en": "Automatic profanity blocking and chat photo reports" } ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": "2.0.9",
+          "date": "2026-11-27",
+          "added": [ { "ko": "알림, 공지, 문의하기, 계정 삭제", "en": "Notifications, notices, inquiries and account deletion" } ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": null,
+          "date": "2026-11-25",
+          "added": [ { "ko": "첫 버전: 물건 글과 채팅, 웹 버전", "en": "First version: item posts, chat and the web version" } ],
+          "fixed": [],
+          "improved": []
+        }
+      ]
+    },
+    {
+      "id": "changui-calendar",
+      "featured": false,
+      "name": { "ko": "창의경영고 학사 달력", "en": "Changui High Academic Calendar" },
+      "kind": { "ko": "학사 일정과 급식 달력", "en": "School schedule and meal calendar" },
+      "summary": { "ko": "학사 일정과 급식을 로그인 없이 보고, 학년을 고르면 그 학년 일정만 모아 보는 달력이에요.", "en": "School events and meals without signing in, filtered to your grade." },
+      "description": {
+        "ko": "창의경영고등학교의 학사 일정과 급식을 보여 주는 달력이에요. 날짜를 누르면 그날 일정과 급식이 나오고, 다음 일정까지 남은 날도 보여 줘요. PC는 사이트, 안드로이드는 앱, iPhone은 앱과 같은 화면의 웹으로 봐요.",
+        "en": "A calendar of events and meals at Changui High School. Tap a date for its schedule and menu, and see the countdown to the next event. Use the site on a computer, the app on Android, or a matching web version on iPhone."
+      },
+      "purpose": { "ko": "흩어져 있는 학사 일정과 급식을 한 달력에서 바로 보게 하는 것.", "en": "To bring the school schedule and meals into one calendar." },
+      "categories": [ "web", "android" ],
+      "status": "live",
+      "version": null,
+      "startedAt": "2026-11-25",
+      "addedAt": "2026-12-25",
+      "updatedAt": "2026-12-14",
+      "platforms": [ "web", "android" ],
+      "technologies": [ "HTML", "CSS", "JavaScript", "Kotlin", "Jetpack Compose", "Firebase Authentication", "Cloud Firestore", "GitHub Actions", "GitHub Pages" ],
+      "environment": [
+        { "ko": "사이트는 빌드 없이 HTML · CSS · JavaScript로 만들고 GitHub Pages로 배포해요", "en": "The site is plain HTML, CSS and JavaScript on GitHub Pages" },
+        { "ko": "안드로이드 앱은 Kotlin과 Jetpack Compose로 만들었어요", "en": "The Android app is built with Kotlin and Jetpack Compose" },
+        { "ko": "급식은 나이스 교육정보 개방 포털에서 받아요", "en": "Meals come from the NEIS open education data portal" }
+      ],
+      "highlights": [
+        { "ko": "학년별 일정과 D-day", "en": "Events by grade with a D-day count" },
+        { "ko": "급식과 알레르기 번호", "en": "Meals with allergy numbers" },
+        { "ko": "캘린더 구독과 인쇄", "en": "Calendar subscription and printing" }
+      ],
+      "features": [
+        { "ko": "1년 일정을 목록으로 보고 이름이나 달로 찾아요", "en": "Browse the whole year as a list and search by name or month" },
+        { "ko": "바뀐 일정에는 7일 동안 변경 표시와 원래 날짜가 나와요", "en": "Changed events are marked for 7 days with the original date" },
+        { "ko": "구글 · 아이폰 · 맥 캘린더 구독, .ics 파일 받기", "en": "Subscribe from Google, iPhone or Mac calendars, or download an .ics file" },
+        { "ko": "A4 인쇄, 한 달 달력을 사진으로 저장", "en": "Print on A4 or save a month as a picture" },
+        { "ko": "안드로이드 앱의 급식 · 일정 위젯과 알림", "en": "Meal and event widgets and alerts in the Android app" },
+        { "ko": "인터넷이 끊기면 마지막으로 받은 일정을 보여 줘요", "en": "Shows the last saved schedule when offline" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "일정 관리", "en": "Managing events" },
+          "body": {
+            "ko": "학교가 발급한 관리자 계정으로 로그인한 교직원만 일정을 넣고 고쳐요. 표를 붙여넣거나 나이스 일정을 불러올 수 있고, 지운 일정은 30일 동안 휴지통에 남아요.",
+            "en": "Only staff with a school-issued admin account can edit events. They can paste a table or import from NEIS, and deleted events stay in the trash for 30 days."
+          }
+        },
+        {
+          "title": { "ko": "개인정보", "en": "Privacy" },
+          "body": {
+            "ko": "일정을 보는 사람의 정보를 모으지 않아요. 고른 학년과 마지막으로 받은 일정은 쓰고 있는 기기에만 남아요.",
+            "en": "No visitor information is collected. Your grade and the last downloaded schedule stay on your device."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "3", "label": { "ko": "학년별 보기", "en": "Grades" } },
+        { "value": "12", "label": { "ko": "인쇄하는 달력 장수", "en": "Printable months" } },
+        { "value": "7일", "valueEn": "7 days", "label": { "ko": "변경 표시 기간", "en": "Change marks" } },
+        { "value": "30일", "valueEn": "30 days", "label": { "ko": "휴지통 보관", "en": "Trash period" } }
+      ],
+      "icon": "assets/icons/changui-calendar.webp",
+      "screenshots": [
+        { "src": "assets/shots/changui-calendar/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 달력", "en": "Calendar on desktop" } },
+        { "src": "assets/shots/changui-calendar/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "iPhone으로 연 달력", "en": "Calendar on iPhone" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/changui-academic-calendar/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/changui-academic-calendar",
+      "apk": { "url": "apk/changuicalendar.apk", "size": 2787431, "minAndroid": "7.0", "version": "2.0.0", "updatedAt": "2026-12-14", "type": "native" },
+      "changelog": [
+        {
+          "version": null,
+          "date": "2026-12-14",
+          "added": [
+            { "ko": "안드로이드 앱 2.0.0: 홈 화면 위젯과 알림", "en": "Android app 2.0.0 with widgets and alerts" },
+            { "ko": "앱과 같은 iPhone 화면, iPhone 위젯", "en": "A matching iPhone interface and widget" }
+          ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": null,
+          "date": "2026-12-07",
+          "added": [
+            { "ko": "캘린더 구독, 날짜 링크, 휴지통, 수정 기록, 이미지 저장", "en": "Calendar subscription, date links, trash, change log and image export" },
+            { "ko": "새 학년도 일정과 공휴일 자동 등록", "en": "Automatic import of new school years and holidays" }
+          ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": null,
+          "date": "2026-11-27",
+          "added": [ { "ko": "급식, 일정 메모, 변경 표시, 목록 검색", "en": "Meals, event memos, change marks and list search" } ],
+          "fixed": [],
+          "improved": []
+        },
+        {
+          "version": null,
+          "date": "2026-11-25",
+          "added": [ { "ko": "첫 공개: 학사 달력과 교직원 로그인", "en": "First release: the calendar and staff sign-in" } ],
+          "fixed": [],
+          "improved": []
+        }
+      ]
+    },
+    {
+      "id": "shock-alert",
+      "featured": false,
+      "name": { "ko": "AI 충격 감지 경보 앱", "en": "Shock Detection Alert" },
+      "kind": { "ko": "안전 앱", "en": "Safety app" },
+      "summary": {
+        "ko": "넘어지거나 큰 충격을 받으면 괜찮은지 묻고, 응답이 없으면 보호자에게 위치를 문자로 보내는 앱이에요.",
+        "en": "Detects a fall or hard impact, asks if you are okay, and texts your location to a guardian if you do not respond."
+      },
+      "description": {
+        "ko": "휴대폰을 지니고 있다가 넘어지거나 큰 충격을 받으면, 먼저 괜찮은지 묻고 응답이 없을 때 보호자에게 지금 있는 곳을 문자로 보내는 안드로이드 앱이에요. 판단은 휴대폰 안에서 해서 인터넷이 없어도 동작하고, 화면이 꺼져 있어도 감지해요.",
+        "en": "An Android app that notices a fall or hard impact, checks whether you are okay, and texts your location to a guardian if there is no answer. Detection runs on the phone, so it works offline and with the screen off."
+      },
+      "purpose": { "ko": "혼자 있다가 넘어졌을 때 보호자가 빨리 알 수 있게 하는 것.", "en": "To let a guardian know quickly when someone falls while alone." },
+      "categories": [ "android" ],
+      "status": "released",
+      "version": "2.3.0",
+      "startedAt": "2026-07-13",
+      "addedAt": "2026-12-25",
+      "updatedAt": "2026-11-29",
+      "platforms": [ "android" ],
+      "technologies": [ "Kotlin", "Jetpack Compose", "Material 3", "Room" ],
+      "environment": [
+        { "ko": "Kotlin과 Jetpack Compose로 만들고 기록은 Room에 저장해요", "en": "Built with Kotlin and Jetpack Compose, with logs stored in Room" },
+        { "ko": "설치 파일은 GitHub 릴리스로 배포해요", "en": "Builds are published as GitHub releases" }
+      ],
+      "highlights": [
+        { "ko": "화면이 꺼져 있어도 감지", "en": "Works with the screen off" },
+        { "ko": "보호자에게 위치 문자", "en": "Location text to a guardian" },
+        { "ko": "인터넷 없이 판단", "en": "Offline detection" }
+      ],
+      "features": [
+        { "ko": "떨어지는 움직임과 충격 크기, 충격 뒤의 자세를 봐요", "en": "Looks at the fall, the impact and the posture afterwards" },
+        { "ko": "경보음, 진동, 음성으로 묻고 \"괜찮아\"라고 말하면 꺼져요", "en": "Asks by sound, vibration and voice, and stops when you say you are okay" },
+        { "ko": "묻는 시간은 15초 · 30초 · 60초 가운데 골라요", "en": "Choose a 15, 30 or 60 second countdown" },
+        { "ko": "민감도를 고르거나 평소 움직임을 재서 맞춰요", "en": "Pick a sensitivity or calibrate it to your movement" },
+        { "ko": "문자를 보내지 않는 경보 테스트", "en": "Test alerts without sending a text" },
+        { "ko": "날짜별 충격 기록과 새 버전 알림", "en": "Impact history by date and update notices" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "119 · 112", "en": "Emergency numbers" },
+          "body": {
+            "ko": "자동 문자는 보호자와 추가 연락처에만 가요. 119나 112로는 저절로 연락하지 않고, 도움 요청을 눌렀을 때 전화 화면을 열어 줘요. 이 앱은 응급 구조 서비스를 대신하지 않아요.",
+            "en": "Automatic texts go only to your guardian and extra contacts. The app never contacts emergency services by itself; it opens the dialer when you ask for help. It does not replace emergency services."
+          }
+        },
+        {
+          "title": { "ko": "개인정보", "en": "Privacy" },
+          "body": { "ko": "이름, 연락처, 충격 기록은 휴대폰 안에만 저장돼요. 인터넷은 새 버전을 확인할 때만 써요.", "en": "Names, contacts and logs stay on the phone. The internet is used only to check for new versions." }
+        }
+      ],
+      "stats": [
+        { "value": "3", "label": { "ko": "묻는 시간 선택", "en": "Countdown options" } },
+        { "value": "3", "label": { "ko": "민감도 단계", "en": "Sensitivity levels" } },
+        { "value": "7.0", "label": { "ko": "지원하는 최소 Android", "en": "Minimum Android" } },
+        { "value": "0", "label": { "ko": "서버로 보내는 센서 값", "en": "Sensor data sent" } }
+      ],
+      "icon": "assets/icons/shock-alert.webp",
+      "screenshots": [
+        { "src": "assets/shots/shock-alert/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 설치 페이지", "en": "Install page on desktop" } },
+        {
+          "src": "assets/shots/shock-alert/home",
+          "w": 390,
+          "h": 868,
+          "kind": "mobile",
+          "alt": { "ko": "감지 중인 홈 화면 (예시 정보)", "en": "Home screen while monitoring (sample data)" }
+        },
+        { "src": "assets/shots/shock-alert/alert", "w": 390, "h": 868, "kind": "mobile", "alt": { "ko": "괜찮은지 묻는 경보 화면", "en": "Alert asking if you are okay" } },
+        {
+          "src": "assets/shots/shock-alert/sent",
+          "w": 390,
+          "h": 868,
+          "kind": "mobile",
+          "alt": { "ko": "보호자에게 문자를 보낸 결과 (예시 정보)", "en": "Result after texting a guardian (sample data)" }
+        }
+      ],
+      "demoUrl": "https://eunyool10.github.io/KTAIContest-Submission/",
+      "demoType": "download",
+      "embed": false,
+      "githubUrl": "https://github.com/EunYool10/KTAIContest-Submission",
+      "releasesUrl": "https://github.com/EunYool10/KTAIContest-Submission/releases",
+      "apk": {
+        "url": "https://github.com/EunYool10/KTAIContest-Submission/releases/download/v2.3.0/ai-shock-alert.apk",
+        "size": 11702154,
+        "minAndroid": "7.0",
+        "version": "2.3.0",
+        "updatedAt": "2026-11-29",
+        "type": "native"
+      },
+      "changelog": [
+        {
+          "version": "2.3.0",
+          "date": "2026-11-29",
+          "added": [ { "ko": "새 버전 알림", "en": "New version notices" } ],
+          "fixed": [ { "ko": "오래된 위치가 계속 보이던 문제", "en": "Outdated location staying on screen" } ],
+          "improved": [ { "ko": "경보 테스트 결과에서는 전화 버튼을 숨김", "en": "Call button hidden in test results" } ]
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-11-08",
+          "added": [],
+          "fixed": [ { "ko": "문자 전송 문제", "en": "Text sending issues" } ],
+          "improved": [ { "ko": "휴대폰 안에서만 판단", "en": "Detection runs entirely on the phone" } ]
+        },
+        { "version": "2.1.0", "date": "2026-11-08", "added": [], "fixed": [], "improved": [ { "ko": "화면 전체를 목록형 디자인으로 정리", "en": "All screens reworked into a list layout" } ] },
+        { "version": "2.0.0", "date": "2026-11-08", "added": [ { "ko": "첫 설치 파일과 설치 페이지", "en": "First installable build and install page" } ], "fixed": [], "improved": [] }
+      ]
+    },
+    {
+      "id": "new-year-countdown",
+      "featured": false,
+      "name": { "ko": "새해 카운트다운", "en": "New Year Countdown" },
+      "kind": { "ko": "새해 카운트다운 웹", "en": "New Year countdown page" },
+      "summary": { "ko": "새해 첫날 0시까지 남은 시간을 서울 시간으로 세고, 해마다 띠 동물과 색이 바뀌는 웹이에요.", "en": "Counts down to the New Year in Seoul time, with a new zodiac animal and colour every year." },
+      "description": {
+        "ko": "새해 첫날 0시까지 남은 시간을 서울 시간으로 세는 웹이에요. 직접 그린 겨울 강 풍경 위로 지금 서울의 해와 달이 움직이고, 새해가 되면 불꽃이 터진 뒤 다음 해를 세기 시작해요. 띠 동물 눈사람과 색, 도시 모습은 2050년까지 해마다 달라요.",
+        "en": "A countdown to midnight on New Year's Day in Seoul. The sun and moon follow the real Seoul sky over a hand-drawn winter river, fireworks mark midnight, and the count starts again. The snow zodiac animal, colours and city change every year until 2050."
+      },
+      "purpose": { "ko": "새해를 맞는 순간을 어느 기기에서나 같은 시각에 함께 보는 것.", "en": "To share the moment of the New Year at the same instant on any device." },
+      "categories": [ "web" ],
+      "status": "live",
+      "version": null,
+      "startedAt": "2026-12-20",
+      "addedAt": "2026-12-25",
+      "updatedAt": "2026-12-20",
+      "platforms": [ "web" ],
+      "technologies": [ "HTML", "CSS", "JavaScript", "Canvas", "Firebase Realtime Database", "GitHub Pages" ],
+      "environment": [
+        { "ko": "빌드 없이 HTML · CSS · JavaScript로 만들고 GitHub Pages로 배포해요", "en": "Plain HTML, CSS and JavaScript on GitHub Pages" },
+        { "ko": "풍경과 불꽃은 Canvas에 코드로 그려요", "en": "The scene and fireworks are drawn in code on a canvas" }
+      ],
+      "highlights": [
+        { "ko": "서울 시간 1/100초", "en": "Seoul time to 1/100 second" },
+        { "ko": "2050년까지 해마다 다른 화면", "en": "A new look each year to 2050" },
+        { "ko": "실시간 댓글", "en": "Live comments" }
+      ],
+      "features": [
+        { "ko": "기기 시계가 틀려도 실제 시각에 맞춰 세요", "en": "Follows the real time even if the device clock is wrong" },
+        { "ko": "마지막 10초에는 도시의 불이 차례로 꺼져요", "en": "City lights go out one by one in the last 10 seconds" },
+        { "ko": "지금 서울의 해와 달, 달 모양을 따라가는 하늘", "en": "A sky that follows the real sun, moon and moon phase in Seoul" },
+        { "ko": "로그인 없이 남기는 댓글과 답글", "en": "Comments and replies without signing in" },
+        { "ko": "2050년까지의 새해 목록과 다른 나라의 새해", "en": "New Years through 2050 and in other countries" },
+        { "ko": "0시에 화면에 나오는 새해 다짐", "en": "A resolution that appears at midnight" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "0시의 화면", "en": "At midnight" },
+          "body": {
+            "ko": "불이 모두 켜지고 불꽃과 함께 Happy New Year가 나와요. 1월 1일 하루 동안 볼 수 있고, 2일부터는 다음 새해를 세요.",
+            "en": "All the lights come on with fireworks and “Happy New Year”. It stays for January 1, and the next countdown starts on the 2nd."
+          }
+        },
+        {
+          "title": { "ko": "개인정보", "en": "Privacy" },
+          "body": {
+            "ko": "카운트다운은 로그인 없이 봐요. 댓글을 남기면 별명, 글, 쓴 시각이 누구에게나 보이고, IP 주소와 위치는 저장하지 않아요.",
+            "en": "No sign-in is needed. Comments show the nickname, text and time to everyone; IP addresses and locations are not stored."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "1/100초", "valueEn": "1/100 s", "label": { "ko": "표시 단위", "en": "Precision" } },
+        { "value": "2050", "label": { "ko": "띠 동물이 바뀌는 해까지", "en": "Yearly looks until" } },
+        { "value": "200", "label": { "ko": "댓글 글자 수", "en": "Characters per comment" } },
+        { "value": "10초", "valueEn": "10 s", "label": { "ko": "마지막 카운트", "en": "Final count" } }
+      ],
+      "icon": "assets/icons/new-year-countdown.webp",
+      "screenshots": [
+        { "src": "assets/shots/new-year-countdown/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 카운트다운", "en": "Countdown on desktop" } },
+        { "src": "assets/shots/new-year-countdown/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 카운트다운", "en": "Countdown on a phone" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/new-year-countdown/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/new-year-countdown",
+      "apk": null,
+      "changelog": [
+        {
+          "version": null,
+          "date": "2026-12-20",
+          "added": [
+            { "ko": "첫 공개: 서울 시간 카운트다운과 새해 화면", "en": "First release: Seoul-time countdown and New Year scene" },
+            { "ko": "직접 그린 겨울 강 풍경, 2050년까지 해마다 다른 띠 동물", "en": "Hand-drawn winter river and a different zodiac animal each year to 2050" },
+            { "ko": "실시간 댓글", "en": "Live comments" }
+          ],
+          "fixed": [],
+          "improved": []
+        }
+      ]
+    },
+    {
+      "id": "gangchon",
+      "featured": false,
+      "name": { "ko": "강촌, 다시 떠나는 여행", "en": "Gangchon, Travel Again" },
+      "kind": { "ko": "여행지 소개 누리집", "en": "Travel guide site" },
+      "summary": {
+        "ko": "북한강 물가 마을 강촌의 명소와 지도를 보고, 레일바이크를 타 보고, 나만의 코스를 만드는 누리집이에요.",
+        "en": "Explore the riverside village of Gangchon: sights, a map, a virtual rail bike and your own course."
+      },
+      "description": {
+        "ko": "강원특별자치도 춘천시 남산면의 강촌을 소개하는 여행 누리집이에요. 명소 아홉 곳의 사진과 시간, 요금, 주차를 보고, 지도에서 편의 시설을 찾고, 들를 곳과 순서를 정해 나만의 여행을 만들어요. 춘천시 공식 누리집은 아니에요.",
+        "en": "A travel site about Gangchon in Chuncheon, Gangwon. See photos, hours, prices and parking for nine places, find facilities on the map, and plan your own trip. It is not an official Chuncheon city site."
+      },
+      "purpose": {
+        "ko": "강촌을 확인된 사실로 소개하고, 다시 가 보고 싶게 하는 것. 학교 과제로 만들었어요.",
+        "en": "To introduce Gangchon with verified facts and make people want to return. Built as a school assignment."
+      },
+      "categories": [ "web" ],
+      "status": "live",
+      "version": null,
+      "startedAt": "2026-11-27",
+      "addedAt": "2026-12-25",
+      "updatedAt": "2026-12-21",
+      "platforms": [ "web" ],
+      "technologies": [ "HTML", "CSS", "JavaScript", "Canvas", "Leaflet", "OpenStreetMap", "GitHub Pages" ],
+      "environment": [
+        { "ko": "빌드 없이 HTML · CSS · JavaScript로 만들고 GitHub Pages로 배포해요", "en": "Plain HTML, CSS and JavaScript on GitHub Pages" },
+        { "ko": "지도는 Leaflet과 OpenStreetMap을 써요", "en": "Maps use Leaflet and OpenStreetMap" }
+      ],
+      "highlights": [
+        { "ko": "명소 아홉 곳과 관광 지도", "en": "Nine places and a visitor map" },
+        { "ko": "흔들어서 타는 레일바이크", "en": "Shake-to-ride rail bike" },
+        { "ko": "코스 만들기와 스탬프", "en": "Course maker and stamps" }
+      ],
+      "features": [
+        { "ko": "휴대폰을 흔들면 레일바이크 페달이 돌아가요", "en": "Shake your phone to pedal the rail bike" },
+        { "ko": "들를 곳과 머무는 시간을 정하면 이동 거리와 시간을 계산해요", "en": "Pick stops and durations to get distances and travel times" },
+        { "ko": "가까이 가면 찍히는 스탬프 투어", "en": "A stamp tour that works when you are nearby" },
+        { "ko": "카메라 위에 1984년 강촌역 사진을 겹쳐 보는 옛 강촌역 AR 안내", "en": "An AR guide that overlays a 1984 photo of the old station" },
+        { "ko": "여행 취향 찾기, 엽서 만들기, 강촌 퀴즈", "en": "A travel-style finder, postcard maker and quiz" },
+        { "ko": "레일바이크의 다음 출발 시각", "en": "Next rail bike departures" }
+      ],
+      "details": [
+        {
+          "title": { "ko": "출처", "en": "Sources" },
+          "body": {
+            "ko": "춘천시 관광 포털, 강촌레일파크, 한국관광공사, 언론 기사 등에서 확인한 사실만 담았어요. 요금과 시간은 2026년 12월 20일에 확인했어요. 첫 화면 사진은 Konarail(CC BY-SA 4.0)이에요.",
+            "en": "Only facts verified with sources such as the Chuncheon tourism portal, Gangchon Rail Park, the Korea Tourism Organization and news articles. Prices and hours were checked on 20 December 2026. The opening photo is by Konarail (CC BY-SA 4.0)."
+          }
+        },
+        {
+          "title": { "ko": "개인정보", "en": "Privacy" },
+          "body": {
+            "ko": "로그인이 없어요. 만든 코스와 도장은 브라우저에만 저장되고, 위치와 카메라, 움직임 센서는 밖으로 보내지 않아요.",
+            "en": "No sign-in. Courses and stamps stay in the browser, and location, camera and motion data never leave the page."
+          }
+        }
+      ],
+      "stats": [
+        { "value": "9", "label": { "ko": "명소", "en": "Places" } },
+        { "value": "8", "label": { "ko": "포토 스팟", "en": "Photo spots" } },
+        { "value": "10", "label": { "ko": "퀴즈 문제", "en": "Quiz questions" } },
+        { "value": "5", "label": { "ko": "취향 질문", "en": "Style questions" } }
+      ],
+      "icon": "assets/icons/gangchon.webp",
+      "screenshots": [
+        {
+          "src": "assets/shots/gangchon/pc",
+          "w": 1280,
+          "h": 800,
+          "alt": { "ko": "첫 화면. 1984년 옛 강촌역 앞을 지나는 기차 사진 (Konarail, CC BY-SA 4.0)", "en": "Home with a 1984 photo of a train at the old Gangchon station (Konarail, CC BY-SA 4.0)" }
+        },
+        { "src": "assets/shots/gangchon/map", "w": 1280, "h": 800, "alt": { "ko": "관광 지도 (© OpenStreetMap 기여자)", "en": "Visitor map (© OpenStreetMap contributors)" } },
+        { "src": "assets/shots/gangchon/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 첫 화면", "en": "Home on a phone" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/gangchon/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/gangchon",
+      "apk": null,
+      "changelog": [
+        {
+          "version": null,
+          "date": "2026-12-21",
+          "added": [ { "ko": "관광 지도, 나만의 여행, 스탬프 투어, 흔들어서 타는 레일바이크", "en": "Visitor map, trip planner, stamp tour and shake-to-ride rail bike" } ],
+          "fixed": [],
+          "improved": [ { "ko": "누리집 전체를 새로 만듦", "en": "The whole site rebuilt" } ]
+        },
+        {
+          "version": null,
+          "date": "2026-11-29",
+          "added": [ { "ko": "옛 강촌역 AR 안내 체험판", "en": "AR guide demo for the old station" }, { "ko": "레일바이크 다음 출발 시각, 사진 크게 보기", "en": "Next rail bike departures and larger photos" } ],
+          "fixed": [],
+          "improved": []
+        },
+        { "version": null, "date": "2026-11-27", "added": [ { "ko": "첫 공개", "en": "First release" } ], "fixed": [], "improved": [] }
+      ]
+    },
+    {
+      "id": "link-collection",
+      "featured": false,
+      "name": { "ko": "링크 모아보기", "en": "Link Collection" },
+      "kind": { "ko": "프로필 링크 페이지", "en": "Profile link page" },
+      "summary": { "ko": "은율의 소식과 만든 것들로 가는 링크를 한 화면에 모아 둔 프로필 웹이에요.", "en": "A profile page that gathers links to EunYool's news and projects." },
+      "description": {
+        "ko": "은율의 소식과 만든 것들로 가는 링크를 한 화면에 모아 둔 프로필 웹이에요. 인스타그램과 디스코드는 본계정과 부계정 가운데 골라 열고, 깃허브에서 만든 작품의 저장소를 봐요.",
+        "en": "One page with links to EunYool's news and work. Instagram and Discord let you choose between the main and second account, and GitHub opens the list of project repositories."
+      },
+      "purpose": { "ko": "여러 곳에 흩어진 링크를 주소 하나로 나누는 것.", "en": "To share scattered links through a single address." },
+      "categories": [ "web", "android" ],
+      "status": "live",
+      "version": null,
+      "startedAt": "2026-11-16",
+      "addedAt": "2026-12-25",
+      "updatedAt": "2026-12-13",
+      "platforms": [ "web", "android" ],
+      "technologies": [ "HTML", "CSS", "JavaScript", "GitHub Pages" ],
+      "environment": [ { "ko": "HTML 파일 하나로 만들고 GitHub Pages로 배포해요", "en": "A single HTML file deployed on GitHub Pages" } ],
+      "highlights": [ { "ko": "계정 골라 열기", "en": "Account picker" }, { "ko": "링크 복사와 공유", "en": "Copy and share" }, { "ko": "자동 다크 모드", "en": "Automatic dark mode" } ],
+      "features": [
+        { "ko": "인스타그램 · 디스코드 본계정과 부계정 고르기", "en": "Choose the main or second Instagram and Discord account" },
+        { "ko": "디스코드 아이디 복사", "en": "Copy a Discord ID" },
+        { "ko": "PC에서는 링크 복사, 휴대폰에서는 공유 창", "en": "Copy the link on a computer or open the share sheet on a phone" },
+        { "ko": "기기의 밝은 화면과 어두운 화면 설정을 따라가요", "en": "Follows the device's light or dark setting" }
+      ],
+      "details": [
+        { "title": { "ko": "개인정보", "en": "Privacy" }, "body": { "ko": "로그인이 없고, 방문한 사람의 정보를 모으지 않아요.", "en": "There is no sign-in and no visitor information is collected." } }
+      ],
+      "stats": [
+        { "value": "3", "label": { "ko": "링크 카드", "en": "Link cards" } },
+        { "value": "2", "label": { "ko": "고를 수 있는 계정", "en": "Accounts to choose from" } },
+        { "value": "1", "label": { "ko": "HTML 파일", "en": "HTML file" } },
+        { "value": "0", "label": { "ko": "모으는 방문자 정보", "en": "Visitor data collected" } }
+      ],
+      "icon": "assets/icons/link-collection.webp",
+      "screenshots": [
+        { "src": "assets/shots/link-collection/pc", "w": 1280, "h": 800, "alt": { "ko": "PC로 연 화면", "en": "Desktop view" } },
+        { "src": "assets/shots/link-collection/mobile", "w": 390, "h": 844, "kind": "mobile", "alt": { "ko": "휴대폰으로 연 화면", "en": "Mobile view" } }
+      ],
+      "demoUrl": "https://eunyool10.github.io/link-collection/",
+      "demoType": "web",
+      "embed": true,
+      "githubUrl": "https://github.com/EunYool10/link-collection",
+      "apk": { "url": "apk/linkcollection.apk", "size": 262628, "minAndroid": "7.0", "version": "1.0.0", "updatedAt": "2026-12-13", "type": "webview" },
+      "changelog": [
+        {
+          "version": null,
+          "date": "2026-12-13",
+          "added": [ { "ko": "안드로이드 앱", "en": "Android app" }, { "ko": "휴대폰에서 공유 창 열기", "en": "Share sheet on phones" } ],
+          "fixed": [],
+          "improved": [ { "ko": "글자 대비와 가로 화면", "en": "Text contrast and landscape layout" } ]
+        },
+        {
+          "version": null,
+          "date": "2026-11-27",
+          "added": [ { "ko": "계정 고르기, 디스코드 아이디 복사, 다크 모드", "en": "Account picker, Discord ID copy and dark mode" } ],
+          "fixed": [],
+          "improved": []
+        },
+        { "version": null, "date": "2026-11-16", "added": [ { "ko": "첫 공개", "en": "First release" } ], "fixed": [], "improved": [] }
       ]
     }
   ]

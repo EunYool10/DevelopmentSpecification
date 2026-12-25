@@ -46,7 +46,7 @@ function projectHtml(p) {
   <p class="sum">${esc(ko(p.summary))}</p>
   <p class="meta"><span>${esc(cats)}</span>${ver}</p>
 </div>
-<div class="shot"><img src="${fileUrl(shot.src + '.webp')}" alt="" style="object-position: ${p.demoType === 'download' ? 'center' : 'left top'}"></div>
+<div class="shot"><img src="${fileUrl(shot.src + '.webp')}" alt="" style="object-position: ${p.categories.includes('game') && p.demoType === 'download' ? 'center' : 'left top'}"></div>
 <div class="bar"></div>
 </body></html>`;
 }

@@ -144,6 +144,7 @@ export function renderHeader(ctx) {
     ['web', navHref('projects', 'web'), 'web'],
     ['ai', navHref('projects', 'ai'), 'ai'],
     ['android', navHref('android'), ''],
+    ['certs', navHref('certs'), ''],
     ['about', navHref('about'), '']
   ];
   return `<header class="site-header" id="siteHeader">
@@ -224,7 +225,7 @@ export function renderCard(p, ctx) {
     </dl>
     <div class="card-actions">
       ${ext(p.demoUrl, 'btn btn-sm btn-primary', `${esc(t(lang, 'run'))}${icon('external')}`, ` aria-label="${esc(runLabel(p, lang))}: ${esc(name)}"`)}
-      <a class="btn btn-sm" href="${esc(urls.asset(root, p.specificationUrl))}" aria-label="${esc(t(lang, 'specFull'))}: ${esc(name)}">${icon('doc')}${esc(t(lang, 'spec'))}</a>
+      ${p.specificationUrl ? `<a class="btn btn-sm" href="${esc(urls.asset(root, p.specificationUrl))}" aria-label="${esc(t(lang, 'specFull'))}: ${esc(name)}">${icon('doc')}${esc(t(lang, 'spec'))}</a>` : `<a class="btn btn-sm" href="${esc(urls.project(root, p.id))}" aria-label="${esc(t(lang, 'details'))}: ${esc(name)}">${esc(t(lang, 'details'))}</a>`}
       <button class="btn btn-sm btn-quiet cmp-btn" type="button" data-action="compare" data-id="${esc(p.id)}" aria-pressed="${cmp}" aria-label="${esc(t(lang, cmp ? 'cmpRemove' : 'cmpAdd'))}: ${esc(name)}" title="${esc(t(lang, cmp ? 'cmpRemove' : 'cmpAdd'))}">${icon('compare')}<span class="cmp-label">${esc(t(lang, 'cmpGo'))}</span></button>
     </div>
   </div>
@@ -268,16 +269,18 @@ function renderRecent(ctx) {
   </div>`;
 }
 
+const APK_TYPE = { game: 'apkTypeGame', native: 'apkTypeNative', webview: 'apkTypeWeb' };
+const APK_DESC = { game: 'apkGroupGameDesc', native: 'apkGroupNativeDesc', webview: 'apkGroupWebDesc' };
+
 export function renderApkRow(p, ctx, opts = {}) {
   const { lang, root } = ctx;
   const a = p.apk;
-  const game = a.type === 'game';
   const name = L(p.name, lang);
   return `<li class="apk-row">
     <img class="apk-icon" src="${esc(urls.asset(root, p.icon))}" width="48" height="48" alt="" loading="lazy">
     <div class="apk-main">
       <p class="apk-name">${opts.link === false ? esc(name) : `<a href="${esc(urls.project(root, p.id))}">${esc(name)}</a>`}</p>
-      <p class="apk-type">${esc(t(lang, game ? 'apkTypeGame' : 'apkTypeWeb'))}${a.beta ? ` · ${esc(t(lang, 'apkBeta'))}` : ''}</p>
+      <p class="apk-type">${esc(t(lang, APK_TYPE[a.type]))}${a.beta ? ` · ${esc(t(lang, 'apkBeta'))}` : ''}</p>
     </div>
     <dl class="apk-facts">
       <div><dt>${esc(t(lang, 'apkVersion'))}</dt><dd class="mono">${esc(a.version)}</dd></div>
@@ -300,7 +303,8 @@ function renderAndroidSection(ctx) {
   const { lang, data } = ctx;
   const apps = data.filter((p) => p.apk);
   const games = apps.filter((p) => p.apk.type === 'game');
-  const webs = apps.filter((p) => p.apk.type !== 'game');
+  const natives = apps.filter((p) => p.apk.type === 'native');
+  const webs = apps.filter((p) => p.apk.type === 'webview');
   const group = (title, desc, list) => `<div class="apk-group">
       <h3>${esc(title)}</h3>
       <p class="apk-group-desc">${esc(desc)}</p>
@@ -313,8 +317,24 @@ function renderAndroidSection(ctx) {
       <p>${esc(t(lang, 'androidLead'))}</p>
     </div>
     ${group(t(lang, 'apkGroupGame'), t(lang, 'apkGroupGameDesc'), games)}
+    ${group(t(lang, 'apkGroupNative'), t(lang, 'apkGroupNativeDesc'), natives)}
     ${group(t(lang, 'apkGroupWeb'), t(lang, 'apkGroupWebDesc'), webs)}
     ${renderInstallSteps(lang)}
+  </div>
+</section>`;
+}
+
+function renderCertSection(ctx) {
+  const { lang } = ctx;
+  const certs = ctx.certs || [];
+  if (!certs.length) return '';
+  return `<section class="section" id="certs" aria-labelledby="certsTitle">
+  <div class="wrap">
+    <div class="section-head"><h2 id="certsTitle">${esc(t(lang, 'certsTitle'))} <span class="count">${certs.length}</span></h2></div>
+    <table class="cert-table">
+      <thead><tr>${['name', 'grade', 'issuer', 'date'].map((k) => `<th scope="col">${esc(t(lang, `certCols.${k}`))}</th>`).join('')}</tr></thead>
+      <tbody>${certs.map((c) => `<tr><th scope="row">${esc(L(c.name, lang))}${c.note ? `<small>${esc(L(c.note, lang))}</small>` : ''}</th><td>${esc(L(c.grade, lang))}</td><td class="cert-issuer">${esc(L(c.issuer, lang))}</td><td><time datetime="${esc(c.date)}">${esc(fmtDate(c.date, lang))}</time></td></tr>`).join('')}</tbody>
+    </table>
   </div>
 </section>`;
 }
@@ -396,7 +416,9 @@ export function renderHomeMain(ctx) {
 
 ${renderAndroidSection(ctx)}
 
-<section class="section" id="about" aria-labelledby="aboutTitle">
+${renderCertSection(ctx)}
+
+<section class="section band" id="about" aria-labelledby="aboutTitle">
   <div class="wrap about">
     <div class="about-text">
       <h2 id="aboutTitle">${esc(t(lang, 'aboutTitle'))}</h2>
@@ -466,7 +488,7 @@ function renderLab(p, ctx) {
       </div>
     </div>`;
   } else {
-    preview = `<div class="preview preview-off"><p>${esc(t(lang, p.embedBlocked ? 'labPreviewBlocked' : 'labPreviewGame'))}</p><p class="preview-off-actions">${ext(p.demoUrl, 'btn btn-sm btn-primary', `${esc(runLabel(p, lang))}${icon('external')}`)}${p.playUrl ? ext(p.playUrl, 'btn btn-sm', `${esc(t(lang, 'runPlayWeb'))}${icon('external')}`) : ''}</p></div>`;
+    preview = `<div class="preview preview-off"><p>${esc(t(lang, p.embedBlocked ? 'labPreviewBlocked' : p.categories.includes('game') ? 'labPreviewGame' : 'labPreviewApp'))}</p><p class="preview-off-actions">${ext(p.demoUrl, 'btn btn-sm btn-primary', `${esc(runLabel(p, lang))}${icon('external')}`)}${p.playUrl ? ext(p.playUrl, 'btn btn-sm', `${esc(t(lang, 'runPlayWeb'))}${icon('external')}`) : ''}</p></div>`;
   }
   return `<h3 class="sub-title">${esc(t(lang, 'labGallery'))} <span class="count">${shots.length}</span></h3>
     ${gallery}
@@ -497,7 +519,7 @@ export function renderProjectMain(ctx) {
   const next = data[(idx + 1) % data.length];
   const secs = [['overview', 'sec.overview'], ['features', 'sec.features'], ['details', 'sec.details'], ['lab', 'sec.lab'], ['tech', 'sec.tech'], ['changelog', 'sec.changelog']];
   if (p.apk) secs.push(['android-app', 'sec.android']);
-  secs.push(['spec', 'sec.spec']);
+  if (p.specificationUrl) secs.push(['spec', 'sec.spec']);
   const infoRows = [
     ['kind', esc(L(p.kind, lang))],
     ['category', esc(categoriesText(p, lang))],
@@ -526,7 +548,7 @@ export function renderProjectMain(ctx) {
       <div class="p-actions">
         <div class="p-actions-main">
           ${ext(p.demoUrl, 'btn btn-primary', `${esc(runLabel(p, lang))}${icon('external')}`)}
-          <a class="btn" href="${esc(urls.asset(root, p.specificationUrl))}">${icon('doc')}${esc(t(lang, 'specFull'))}</a>
+          ${p.specificationUrl ? `<a class="btn" href="${esc(urls.asset(root, p.specificationUrl))}">${icon('doc')}${esc(t(lang, 'specFull'))}</a>` : ''}
           ${ext(p.githubUrl, 'btn', `${icon('github')}GitHub`, ` aria-label="${esc(t(lang, 'linkGithub'))}"`)}
           ${p.apk ? `<a class="btn" href="#android-app">${icon('download')}APK</a>` : ''}
         </div>
@@ -584,19 +606,19 @@ export function renderProjectMain(ctx) {
 
       ${p.apk ? `<section class="p-sec" id="android-app" aria-labelledby="h-android">
         <h2 id="h-android">${esc(t(lang, 'sec.android'))}</h2>
-        <p class="muted">${esc(t(lang, p.apk.type === 'game' ? 'apkGroupGameDesc' : 'apkGroupWebDesc'))}</p>
+        <p class="muted">${esc(t(lang, APK_DESC[p.apk.type]))}</p>
         <ul class="apk-list">${renderApkRow(p, ctx, { link: false })}</ul>
         ${renderInstallSteps(lang)}
       </section>` : ''}
 
-      <section class="p-sec" id="spec" aria-labelledby="h-spec">
+      ${p.specificationUrl ? `<section class="p-sec" id="spec" aria-labelledby="h-spec">
         <h2 id="h-spec">${esc(t(lang, 'sec.spec'))}</h2>
         <a class="spec-card" href="${esc(urls.asset(root, p.specificationUrl))}">
           ${icon('doc', 'spec-card-icon')}
           <span class="spec-card-text"><strong>${esc(name)} ${esc(t(lang, 'sec.spec'))}</strong><span>${esc(t(lang, 'specCardBody'))}</span><small>${esc(p.specVersion ? t(lang, 'specBasis', { v: p.specVersion }) : t(lang, 'specBasisNone'))}</small></span>
           ${icon('arrowRight', 'spec-card-arrow')}
         </a>
-      </section>
+      </section>` : ''}
     </div>
 
     <aside class="p-aside" aria-labelledby="h-info">
@@ -606,7 +628,7 @@ export function renderProjectMain(ctx) {
         <ul class="info-links">
           <li>${ext(p.demoUrl, '', `${icon('external')}${esc(runLabel(p, lang))}`)}</li>
           ${p.playUrl ? `<li>${ext(p.playUrl, '', `${icon('play')}${esc(t(lang, 'runPlayWeb'))}`)}</li>` : ''}
-          <li><a href="${esc(urls.asset(root, p.specificationUrl))}">${icon('doc')}${esc(t(lang, 'specFull'))}</a></li>
+          ${p.specificationUrl ? `<li><a href="${esc(urls.asset(root, p.specificationUrl))}">${icon('doc')}${esc(t(lang, 'specFull'))}</a></li>` : ''}
           <li>${ext(p.githubUrl, '', `${icon('github')}${esc(t(lang, 'linkGithub'))}`)}</li>
           ${p.apk ? `<li><a href="${esc(urls.asset(root, p.apk.url))}"${/^https?:/.test(p.apk.url) ? '' : ' download'}>${icon('download')}APK · ${esc(fmtBytes(p.apk.size))}</a></li>` : ''}
         </ul>
@@ -661,8 +683,8 @@ export function renderCompareResult(ctx, a, b) {
       ${row('tech', techCell)}
       ${row('features', (p) => `<ul class="plain-list">${p.features.map((f) => `<li>${esc(L(f, lang))}</li>`).join('')}</ul>`)}
       ${row('stats', (p) => `<ul class="mini-stats">${p.stats.map((s) => `<li><strong>${esc(lang === 'en' && s.valueEn ? s.valueEn : s.value)}</strong> ${esc(L(s.label, lang))}</li>`).join('')}</ul>`)}
-      ${row('apk', (p) => (p.apk ? `${esc(t(lang, p.apk.type === 'game' ? 'apkTypeGame' : 'apkTypeWeb'))} · ${esc(fmtBytes(p.apk.size))}` : `<span class="muted">${esc(t(lang, 'apkNone'))}</span>`))}
-      ${row('links', (p) => `<p class="link-col">${ext(p.demoUrl, '', `${esc(runLabel(p, lang))}${icon('external')}`)}<a href="${esc(urls.asset(root, p.specificationUrl))}">${esc(t(lang, 'specFull'))}</a>${ext(p.githubUrl, '', `GitHub${icon('external')}`)}</p>`)}
+      ${row('apk', (p) => (p.apk ? `${esc(t(lang, APK_TYPE[p.apk.type]))} · ${esc(fmtBytes(p.apk.size))}` : `<span class="muted">${esc(t(lang, 'apkNone'))}</span>`))}
+      ${row('links', (p) => `<p class="link-col">${ext(p.demoUrl, '', `${esc(runLabel(p, lang))}${icon('external')}`)}${p.specificationUrl ? `<a href="${esc(urls.asset(root, p.specificationUrl))}">${esc(t(lang, 'specFull'))}</a>` : ''}${ext(p.githubUrl, '', `GitHub${icon('external')}`)}</p>`)}
     </tbody>
   </table></div>
   <p class="muted small compare-legend"><span class="tag tag-shared">${esc(t(lang, 'compareCommon'))}</span> ${esc(t(lang, 'compareRows.tech'))}</p>`;

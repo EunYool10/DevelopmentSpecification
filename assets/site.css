@@ -351,6 +351,14 @@ main { animation: page-in .24s ease-out both; }
 .install-steps li::before { content: counter(step); position: absolute; left: 0; top: 8px; width: 20px; font-family: var(--mono); font-weight: 700; color: var(--text-3); }
 
 /* ── 소개 ── */
+.cert-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); font-size: 15px; }
+.cert-table th, .cert-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; }
+.cert-table th:first-child { padding-left: 0; }
+.cert-table thead th { font-size: 13px; font-weight: 600; color: var(--text-3); }
+.cert-table tbody th { font-weight: 600; }
+.cert-table small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--text-3); }
+.cert-table td { color: var(--text-2); }
+.cert-table td:last-child { white-space: nowrap; }
 .about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; }
 .about-text h2 { font-size: 28px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 16px; }
 .about-text p { color: var(--text-2); max-width: 40em; }
@@ -572,7 +580,7 @@ body.has-tray .toast { bottom: 96px; }
   #android-app .apk-facts { grid-column: 2; grid-row: 1; }
   .p-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1080px) {
   .menu-btn { display: inline-flex; }
   .main-nav {
     position: absolute; top: 100%; left: 0; right: 0; margin: 0;
@@ -657,6 +665,9 @@ body.has-tray .toast { bottom: 96px; }
   body.has-tray { padding-bottom: 128px; }
   body.has-tray .to-top { bottom: 136px; }
   body.has-tray .toast { bottom: 140px; }
+  .cert-table { font-size: 14px; }
+  .cert-table th, .cert-table td { padding: 12px 6px; }
+  .cert-table .cert-issuer, .cert-table thead th:nth-child(3) { display: none; }
   .about-facts > div { grid-template-columns: 8em minmax(0, 1fr); }
   .lightbox-inner { padding: 12px; }
 }

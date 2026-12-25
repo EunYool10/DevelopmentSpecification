@@ -29,13 +29,32 @@
 | [계란이의 모험](https://eunyool10.github.io/Egggame/) | 세 시대를 여행하는 선택형 이야기 게임 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/egggame/) | [보기](https://eunyool10.github.io/DevelopmentSpecification/egggame.html) |
 | [논리 미궁](https://eunyool10.github.io/LogicMaze/) | 명제의 대우를 골라 탈출하는 논리 퀴즈 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/logicmaze/) | [보기](https://eunyool10.github.io/DevelopmentSpecification/logicmaze.html) |
 | [한 해 뒤의 나에게](https://eunyool10.github.io/one-year-diary/) | 오늘 쓴 문장을 1년 뒤에 읽는 일기 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/one-year-diary/) | [보기](https://eunyool10.github.io/DevelopmentSpecification/one-year-diary-spec.html) |
+| [펄스 (Pulse)](https://pulse-4xco.onrender.com/demo) | 아티스트가 정해진 만큼 소식을 보내지 않으면 구독료가 저절로 전액 환불되는, 잠수 없는 메시지 서비스 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/pulse/) | |
+| [창의경영고 분실물 센터](https://eunyool10.github.io/changui-lost-found/) | 잃어버린 물건을 신고하고 주운 물건을 사진과 함께 올려, 주인과 주운 사람이 바로 채팅하는 앱 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/lost-found/) | |
+| [창의경영고 학사 달력](https://eunyool10.github.io/changui-academic-calendar/) | 학사 일정과 급식을 로그인 없이 보고, 학년을 고르면 그 학년 일정만 모아 보는 달력 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/changui-calendar/) | |
+| [AI 충격 감지 경보 앱](https://eunyool10.github.io/KTAIContest-Submission/) | 넘어지거나 큰 충격을 받으면 괜찮은지 묻고, 응답이 없으면 보호자에게 위치를 문자로 보내는 앱 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/shock-alert/) | |
+| [새해 카운트다운](https://eunyool10.github.io/new-year-countdown/) | 새해 첫날 0시까지 남은 시간을 서울 시간으로 세고, 해마다 띠 동물과 색이 바뀌는 웹 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/new-year-countdown/) | |
+| [강촌, 다시 떠나는 여행](https://eunyool10.github.io/gangchon/) | 북한강 물가 마을 강촌의 명소와 지도를 보고, 레일바이크를 타 보고, 나만의 코스를 만드는 누리집 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/gangchon/) | |
+| [링크 모아보기](https://eunyool10.github.io/link-collection/) | 은율의 소식과 만든 것들로 가는 링크를 한 화면에 모아 둔 프로필 웹 | [보기](https://eunyool10.github.io/DevelopmentSpecification/projects/link-collection/) | |
 
 ## 안드로이드 앱
 
 [첫 화면의 Android 앱 칸](https://eunyool10.github.io/DevelopmentSpecification/#android)과 각 프로젝트 페이지에서 APK 파일을 받아요. 앱 버전, 파일 크기, 업데이트 날짜가 함께 나와요. 안드로이드 7.0 이상에서 설치할 수 있고, 처음 설치할 때는 휴대폰이 묻는 **출처를 알 수 없는 앱** 설치를 허용해요.
 
 - **게임 설치**: 골목 뽑기방과 마지막 방은 게임 전체가 휴대폰에 설치되고, 새 버전이 나오면 게임 안에서 알려 줘요.
+- **안드로이드 앱**: 분실물 센터, 학사 달력, 충격 감지 경보 앱은 안드로이드용으로 따로 만든 앱이에요. 새 버전이 나오면 앱에서 알려 줘요.
 - **웹 앱**: 나머지는 사이트의 최신 버전을 앱 화면으로 열어서, 사이트가 바뀌면 앱에서도 바로 바뀌어요.
+
+## 자격증
+
+| 자격 | 등급 | 발급 기관 | 취득일 |
+|---|---|---|---|
+| ITQ OA Master | Master | 한국생산성본부 | 2026-12-21 |
+| ITQ 아래한글 | A등급 | 한국생산성본부 | 2026-12-18 |
+| ITQ 인터넷 | A등급 | 한국생산성본부 | 2026-12-03 |
+| ITQ 한글엑셀 | B등급 | 한국생산성본부 | 2026-12-03 |
+| ITQ 한글파워포인트 | A등급 | 한국생산성본부 | 2026-07-30 |
+| COS Pro (Python) | 3급 | YBM IT | 2026-06-19 |
 
 ## 문의
 
