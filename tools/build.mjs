@@ -87,9 +87,9 @@ ${canonical ? `<meta property="og:url" content="${esc(canonical)}">\n` : ''}<met
 <meta name="twitter:title" content="${esc(meta.title)}">
 <meta name="twitter:description" content="${esc(meta.description)}">
 <meta name="twitter:image" content="${esc(ogImage)}">
-<link rel="icon" href="${root}assets/favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="${root}assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png?v=2">
+<link rel="icon" href="${root}assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="${root}assets/favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="${asset('assets/site.css')}">

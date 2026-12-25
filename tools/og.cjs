@@ -68,7 +68,7 @@ function homeHtml() {
 function iconHtml(size, rx) {
   // Full-bleed square (iOS rounds the corners itself), same marks as favicon.svg.
   return `<!doctype html><html><head><style>*{margin:0}html,body{background:transparent;width:${size}px;height:${size}px;overflow:hidden}</style></head><body>
-<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${rx}" fill="#1b1b1b"/><g transform="translate(7.7 6.5) scale(.76)"><circle cx="32" cy="19" r="9.5" fill="none" stroke="#e3aa2e" stroke-width="6.5"/><path d="M10 38h44M17 45v11.5h33" fill="none" stroke="#ffffff" stroke-width="6.5"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${rx}" fill="#1b1b1b"/><path d="M10 13h14l14 22v17H26V37z" fill="#ffffff"/><path d="M40 13h14L41 33l-7-11z" fill="#e3aa2e"/></svg>
 </body></html>`;
 }
 

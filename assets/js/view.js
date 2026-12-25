@@ -138,16 +138,16 @@ export function renderHeader(ctx) {
   const onHome = page === 'home';
   const navHref = (hash, cat) => (cat ? `${onHome ? '' : home}?cat=${cat}#projects` : `${onHome ? '' : home}#${hash}`);
   const items = [
-    ['all', navHref('projects', 'all'), 'all'],
-    ['android', navHref('android'), ''],
+    ['about', navHref('about'), ''],
     ['journey', navHref('journey'), ''],
     ['certs', navHref('certs'), ''],
-    ['about', navHref('about'), '']
+    ['android', navHref('android'), ''],
+    ['all', navHref('projects', 'all'), 'all']
   ];
   return `<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="${esc(onHome ? '#top' : home)}" aria-label="${esc(t(lang, 'siteName'))} — ${esc(t(lang, 'nav.home'))}">
-      <svg class="brand-mark" viewBox="6 4 52 58" aria-hidden="true"><circle cx="32" cy="19" r="9.5" fill="none" stroke="#e3aa2e" stroke-width="6.5"/><path d="M10 38h44M17 45v11.5h33" fill="none" stroke="currentColor" stroke-width="6.5"/></svg>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="0" fill="#1b1b1b"/><path d="M10 13h14l14 22v17H26V37z" fill="#ffffff"/><path d="M40 13h14L41 33l-7-11z" fill="#e3aa2e"/></svg>
       <span class="brand-text">${esc(t(lang, 'siteName'))}</span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="${esc(t(lang, 'navLabel'))}">
@@ -167,7 +167,7 @@ export function renderFooter(ctx) {
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <a class="brand brand-sm" href="${esc(urls.home(root))}"><svg class="brand-mark" viewBox="6 4 52 58" aria-hidden="true"><circle cx="32" cy="19" r="9.5" fill="none" stroke="#e3aa2e" stroke-width="6.5"/><path d="M10 38h44M17 45v11.5h33" fill="none" stroke="currentColor" stroke-width="6.5"/></svg><span class="brand-text">${esc(t(lang, 'siteName'))}</span></a>
+      <a class="brand brand-sm" href="${esc(urls.home(root))}"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="0" fill="#1b1b1b"/><path d="M10 13h14l14 22v17H26V37z" fill="#ffffff"/><path d="M40 13h14L41 33l-7-11z" fill="#e3aa2e"/></svg><span class="brand-text">${esc(t(lang, 'siteName'))}</span></a>
       <p>${esc(t(lang, 'siteDesc'))}</p>
     </div>
     <nav class="footer-nav" aria-label="${esc(t(lang, 'breadcrumbAll'))}">
@@ -335,7 +335,7 @@ function renderJourneySection(ctx) {
         <span class="j-text"><span class="j-year">${esc(L(s.year, lang))}</span><strong class="j-title">${esc(L(p ? p.name : s.title, lang))}</strong><span class="j-note">${esc(note)}</span></span>`;
     return `<li class="k-${esc(kind)}" style="--i:${i + 1}">${p ? `<a class="j-item" href="${esc(urls.project(root, p.id))}">${body}</a>` : `<div class="j-item">${body}</div>`}</li>`;
   };
-  return `<section class="section" id="journey" aria-labelledby="journeyTitle">
+  return `<section class="section band" id="journey" aria-labelledby="journeyTitle">
   <div class="wrap journey">
     <h2 id="journeyTitle">${esc(t(lang, 'journeyTitle'))}</h2>
     <ol class="journey-line">${steps.map(step).join('')}</ol>
@@ -347,7 +347,7 @@ function renderCertSection(ctx) {
   const { lang } = ctx;
   const certs = ctx.certs || [];
   if (!certs.length) return '';
-  return `<section class="section band" id="certs" aria-labelledby="certsTitle">
+  return `<section class="section" id="certs" aria-labelledby="certsTitle">
   <div class="wrap">
     <div class="section-head"><h2 id="certsTitle">${esc(t(lang, 'certsTitle'))} <span class="count">${certs.length}</span></h2></div>
     <table class="cert-table">
@@ -386,6 +386,28 @@ export function renderHomeMain(ctx) {
   </div></div>
 </section>
 
+<section class="section" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap about">
+    <div class="about-text">
+      <h2 id="aboutTitle">${esc(t(lang, 'aboutTitle'))}</h2>
+      ${t(lang, 'aboutBody').map((s) => `<p>${esc(s)}</p>`).join('')}
+    </div>
+    <dl class="about-facts">
+      <div><dt>${esc(t(lang, 'aboutFacts.projects'))}</dt><dd>${data.length}</dd></div>
+      <div><dt>${esc(t(lang, 'aboutFacts.first'))}</dt><dd>${esc(L(oldest.name, lang))} <small>${esc(fmtDate(oldest.startedAt, lang))}</small></dd></div>
+      <div><dt>${esc(t(lang, 'aboutFacts.latest'))}</dt><dd>${esc(L(updates[0].name, lang))} <small>${esc(fmtDate(updates[0].updatedAt, lang))}</small></dd></div>
+      <div><dt>${esc(t(lang, 'aboutFacts.maker'))}</dt><dd>${esc(t(lang, 'makerName'))}</dd></div>
+      <div><dt>${esc(t(lang, 'aboutFacts.email'))}</dt><dd><a href="mailto:eunyool100208@gmail.com">eunyool100208@gmail.com</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+${renderJourneySection(ctx)}
+
+${renderCertSection(ctx)}
+
+${renderAndroidSection(ctx)}
+
 <section class="section" id="projects" aria-labelledby="projectsTitle">
   <div class="wrap">
     <div class="section-head">
@@ -411,27 +433,6 @@ export function renderHomeMain(ctx) {
       </label>
     </div>
     <div id="results" class="results">${results.body}</div>
-  </div>
-</section>
-
-${renderAndroidSection(ctx)}
-
-${renderJourneySection(ctx)}
-${renderCertSection(ctx)}
-
-<section class="section" id="about" aria-labelledby="aboutTitle">
-  <div class="wrap about">
-    <div class="about-text">
-      <h2 id="aboutTitle">${esc(t(lang, 'aboutTitle'))}</h2>
-      ${t(lang, 'aboutBody').map((s) => `<p>${esc(s)}</p>`).join('')}
-    </div>
-    <dl class="about-facts">
-      <div><dt>${esc(t(lang, 'aboutFacts.projects'))}</dt><dd>${data.length}</dd></div>
-      <div><dt>${esc(t(lang, 'aboutFacts.first'))}</dt><dd>${esc(L(oldest.name, lang))} <small>${esc(fmtDate(oldest.startedAt, lang))}</small></dd></div>
-      <div><dt>${esc(t(lang, 'aboutFacts.latest'))}</dt><dd>${esc(L(updates[0].name, lang))} <small>${esc(fmtDate(updates[0].updatedAt, lang))}</small></dd></div>
-      <div><dt>${esc(t(lang, 'aboutFacts.maker'))}</dt><dd>${esc(t(lang, 'makerName'))}</dd></div>
-      <div><dt>${esc(t(lang, 'aboutFacts.email'))}</dt><dd><a href="mailto:eunyool100208@gmail.com">eunyool100208@gmail.com</a></dd></div>
-    </dl>
   </div>
 </section>
 </main>
