@@ -1,14 +1,14 @@
 {
   "updated": "2026-12-25",
   "journey": [
-    { "year": "2024", "icon": "trophy", "title": { "ko": "KT 스마트 AI 공모전", "en": "KT Smart AI Contest" }, "text": { "ko": "입상", "en": "Prize winner" } },
-    { "year": "2025", "icon": "tool", "title": { "ko": "제4회 청소년 메이커 경진대회", "en": "4th Youth Maker Competition" }, "text": { "ko": "장려상", "en": "Encouragement Award" } },
-    { "year": "2026", "icon": "medal", "title": { "ko": "AI동행프로젝트", "en": "AI Donghaeng Project" }, "text": { "ko": "우수상", "en": "Excellence Award" } },
-    { "year": { "ko": "2026. 5.", "en": "May 2026" }, "icon": "certificate", "title": { "ko": "AWS 클라우드 실무 기초", "en": "AWS Cloud Practical Basics" }, "text": { "ko": "경기 AI·로보틱스 미래인재 아카데미 수료", "en": "Completed at the Gyeonggi AI & Robotics Future Talent Academy" } },
+    { "year": "2024", "kind": "award", "mark": { "ko": "입상", "en": "Prize" }, "icon": "trophy", "title": { "ko": "KT 스마트 AI 공모전", "en": "KT Smart AI Contest" }, "text": { "ko": "입상", "en": "Prize winner" } },
+    { "year": "2025", "kind": "award", "mark": { "ko": "장려상", "en": "Encouragement" }, "icon": "tool", "title": { "ko": "제4회 청소년 메이커 경진대회", "en": "4th Youth Maker Competition" }, "text": { "ko": "장려상", "en": "Encouragement Award" } },
+    { "year": "2026", "kind": "award", "mark": { "ko": "우수상", "en": "Excellence" }, "icon": "medal", "title": { "ko": "AI동행프로젝트", "en": "AI Donghaeng Project" }, "text": { "ko": "우수상", "en": "Excellence Award" } },
+    { "year": { "ko": "2026. 5.", "en": "May 2026" }, "kind": "edu", "mark": { "ko": "수료", "en": "Completed" }, "icon": "certificate", "title": { "ko": "AWS 클라우드 실무 기초", "en": "AWS Cloud Practical Basics" }, "text": { "ko": "경기 AI·로보틱스 미래인재 아카데미 수료", "en": "Completed at the Gyeonggi AI & Robotics Future Talent Academy" } },
     { "year": { "ko": "2026. 6.", "en": "Jun 2026" }, "project": "fruitarcade", "text": { "ko": "만들기 시작", "en": "Started" } },
-    { "year": { "ko": "2026. 6.", "en": "Jun 2026" }, "icon": "code", "title": { "ko": "COS Pro 3급", "en": "COS Pro Level 3" }, "text": { "ko": "Python", "en": "Python" } },
+    { "year": { "ko": "2026. 6.", "en": "Jun 2026" }, "kind": "cert", "mark": { "ko": "3급", "en": "Level 3" }, "icon": "code", "title": { "ko": "COS Pro 3급", "en": "COS Pro Level 3" }, "text": { "ko": "Python", "en": "Python" } },
     { "year": { "ko": "2026. 7.", "en": "Jul 2026" }, "project": "shock-alert", "text": { "ko": "만들기 시작", "en": "Started" } },
-    { "year": { "ko": "2026. 8.", "en": "Aug 2026" }, "icon": "medal", "title": { "ko": "하이미디어 아카데미", "en": "HiMedia Academy" }, "text": { "ko": "수료, 모범상", "en": "Completed, Model Student Award" } },
+    { "year": { "ko": "2026. 8.", "en": "Aug 2026" }, "kind": "edu", "mark": { "ko": "수료 및 모범상", "en": "Completed, Model Student Award" }, "icon": "medal", "title": { "ko": "하이미디어 아카데미", "en": "HiMedia Academy" }, "text": { "ko": "수료 및 모범상", "en": "Completed, Model Student Award" } },
     { "year": { "ko": "2026. 8.", "en": "Aug 2026" }, "project": "aihub", "text": { "ko": "만들기 시작", "en": "Started" } },
     { "year": { "ko": "2026. 9.", "en": "Sep 2026" }, "project": "schoolfix", "text": { "ko": "만들기 시작", "en": "Started" } },
     { "year": { "ko": "2026. 10.", "en": "Oct 2026" }, "project": "egggame", "text": { "ko": "만들기 시작", "en": "Started" } },
@@ -22,7 +22,7 @@
     { "year": { "ko": "2026. 11.", "en": "Nov 2026" }, "project": "golmokclaw", "text": { "ko": "첫 공개", "en": "First release" } },
     { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "project": "pulse", "text": { "ko": "첫 공개", "en": "First release" } },
     { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "project": "new-year-countdown", "text": { "ko": "첫 공개", "en": "First release" } },
-    { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "icon": "certificate", "title": { "ko": "ITQ OA Master", "en": "ITQ OA Master" }, "text": { "ko": "아래한글, 한글파워포인트, 인터넷 A등급", "en": "Grade A in Hangul, PowerPoint and Internet" } }
+    { "year": { "ko": "2026. 12.", "en": "Dec 2026" }, "kind": "cert", "mark": { "ko": "Master", "en": "Master" }, "icon": "certificate", "title": { "ko": "ITQ OA Master", "en": "ITQ OA Master" }, "text": { "ko": "아래한글, 한글파워포인트, 인터넷 A등급", "en": "Grade A in Hangul, PowerPoint and Internet" } }
   ],
   "certificates": [
     { "name": { "ko": "ITQ OA Master", "en": "ITQ OA Master" }, "grade": { "ko": "Master", "en": "Master" }, "date": "2026-12-21", "issuer": { "ko": "한국생산성본부", "en": "Korea Productivity Center" }, "note": { "ko": "아래한글 · 한글파워포인트 · 인터넷", "en": "Hangul, PowerPoint and Internet" } },

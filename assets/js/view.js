@@ -322,15 +322,17 @@ function renderJourneySection(ctx) {
   const { lang, root, data } = ctx;
   const steps = ctx.journey || [];
   if (!steps.length) return '';
-  const step = (s) => {
+  const step = (s, i) => {
     const p = s.project && data.find((x) => x.id === s.project);
-    const node = p ? `<img src="${esc(urls.asset(root, p.icon))}" width="72" height="72" alt="" loading="lazy">` : `<svg viewBox="0 0 24 24">${JOURNEY_ICONS[s.icon] || ''}</svg>`;
-    const title = p ? `<a href="${esc(urls.project(root, p.id))}">${esc(L(p.name, lang))}</a>` : esc(L(s.title, lang));
-    return `<li>
-        <span class="j-year">${esc(L(s.year, lang))}</span>
-        <span class="j-node" aria-hidden="true">${node}</span>
-        <div class="j-text"><h3>${title}</h3><p>${esc(L(s.text, lang))}</p></div>
-      </li>`;
+    const kind = p ? 'project' : s.kind;
+    const text = L(s.text, lang);
+    const note = [t(lang, `journeyKind.${kind}`), !p && L(s.mark, lang) === text ? '' : text].filter(Boolean).join(' · ');
+    const pic = p
+      ? `<img src="${esc(urls.asset(root, p.screenshots[0].src + '-sm.webp'))}" width="640" height="400" alt="" loading="lazy">`
+      : `<svg viewBox="0 0 24 24">${JOURNEY_ICONS[s.icon] || ''}</svg><strong${L(s.mark, lang).length > 6 ? ' class="long"' : ''}>${esc(L(s.mark, lang))}</strong>`;
+    const body = `<span class="j-pic${p ? '' : ' j-plaque'}" aria-hidden="true">${pic}</span>
+        <span class="j-text"><span class="j-year">${esc(L(s.year, lang))}</span><strong class="j-title">${esc(L(p ? p.name : s.title, lang))}</strong><span class="j-note">${esc(note)}</span></span>`;
+    return `<li class="k-${esc(kind)}" style="--i:${i + 1}">${p ? `<a class="j-item" href="${esc(urls.project(root, p.id))}">${body}</a>` : `<div class="j-item">${body}</div>`}</li>`;
   };
   return `<section class="section" id="journey" aria-labelledby="journeyTitle">
   <div class="wrap journey">
@@ -344,7 +346,7 @@ function renderCertSection(ctx) {
   const { lang } = ctx;
   const certs = ctx.certs || [];
   if (!certs.length) return '';
-  return `<section class="section" id="certs" aria-labelledby="certsTitle">
+  return `<section class="section band" id="certs" aria-labelledby="certsTitle">
   <div class="wrap">
     <div class="section-head"><h2 id="certsTitle">${esc(t(lang, 'certsTitle'))} <span class="count">${certs.length}</span></h2></div>
     <table class="cert-table">
@@ -374,11 +376,13 @@ export function renderHomeMain(ctx) {
       </div>
       <ul class="cover-icons">${data.map((p) => `<li><a href="${esc(urls.project(root, p.id))}" title="${esc(L(p.name, lang))}"><img src="${esc(urls.asset(root, p.icon))}" width="112" height="112" alt="${esc(L(p.name, lang))}"></a></li>`).join('')}</ul>
     </div>
+  </div>
+  <div class="updates-band"><div class="wrap">
     <div class="updates">
       <h2>${esc(t(lang, 'heroUpdates'))}</h2>
       <ol>${updates.map((p) => `<li><a href="${esc(urls.project(root, p.id))}#changelog"><strong>${esc(L(p.name, lang))}</strong><span>${p.version ? `<span class="mono">v${esc(p.version)}</span>` : ''}<time datetime="${esc(p.updatedAt)}">${esc(fmtDate(p.updatedAt, lang))}</time></span></a></li>`).join('')}</ol>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="section" id="projects" aria-labelledby="projectsTitle">
@@ -414,7 +418,7 @@ ${renderAndroidSection(ctx)}
 ${renderJourneySection(ctx)}
 ${renderCertSection(ctx)}
 
-<section class="section band" id="about" aria-labelledby="aboutTitle">
+<section class="section" id="about" aria-labelledby="aboutTitle">
   <div class="wrap about">
     <div class="about-text">
       <h2 id="aboutTitle">${esc(t(lang, 'aboutTitle'))}</h2>
