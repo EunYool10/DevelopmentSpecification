@@ -43,7 +43,7 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.26.2",
+      "version": "1.26.3",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
       "updatedAt": "2026-12-25",
@@ -112,17 +112,35 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.26.2",
+      "specVersion": "v1.26.3",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.2/GolmokClaw-1.26.2.apk",
-        "size": 67883671,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.3/GolmokClaw-1.26.3.apk",
+        "size": 69452940,
         "minAndroid": "7.0",
-        "version": "1.26.2",
+        "version": "1.26.3",
         "updatedAt": "2026-12-25",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.26.3", "date": "2026-12-25",
+          "added": [
+            { "ko": "부조종실 콘솔 '바로 시작하기': 시간이 아니어도 대강당 · 소강당 공연을 곧 시작하고 손님이 서둘러 들어옴", "en": "Start now on the booth console: both halls start a show right away and guests hurry in" },
+            { "ko": "대강당 연주곡 파헬벨 캐논 D장조 (피아노 독주 · 현악 사중주, 음 단위 합성)", "en": "Main hall plays Pachelbel's Canon in D (solo piano and string quartet, synthesized note by note)" },
+            { "ko": "대강당 막 조작반, 소강당 무대 조작반 (바로 시작 · 객석 등 · 슬라이드 · 스크린 · 목소리)", "en": "Main stage curtain panel and small hall stage panel (start, house lights, slides, screen, voice)" },
+            { "ko": "소강당 이야기 마당 주제 셋과 새 그림 슬라이드, 한국어 목소리로 읽기", "en": "Three small hall talk topics with new illustrated slides, read aloud with a Korean voice" }
+          ],
+          "improved": [
+            { "ko": "강연자가 무대 가운데에서 말하고 무대를 오가거나 소파에 앉음, 자막은 강연자 앞 아래쪽", "en": "The speaker talks from centre stage, moves around and sits on the sofa; captions sit low in front" },
+            { "ko": "문화회관 안에서는 골목 배경 음악이 멈춤", "en": "Alley background music pauses inside the arts centre" },
+            { "ko": "'공연 중' 표시등과 소화전함을 새로 만듦", "en": "Rebuilt 'show in progress' signs and fire hose cabinets" }
+          ],
+          "fixed": [
+            { "ko": "부조종실 문이 저절로 다시 열리던 문제, 천장 무늬와 틀 어긋남", "en": "Booth door reopening by itself and the ceiling tiles not lining up with the grid" },
+            { "ko": "큰길 빈 가게 입구 아래 틈, EPS실 기록 화면 첫 줄 잘림, 소화기 표지와 점검표 겹침", "en": "Gap under the vacant shop entrance, cut-off first line on the EPS log screen, extinguisher sign overlapping the check sheet" }
+          ]
+        },
         {
           "version": "1.26.2", "date": "2026-12-25",
           "added": [
