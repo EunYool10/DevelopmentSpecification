@@ -3,9 +3,9 @@ export const LANGS = ['ko', 'en'];
 
 export const STRINGS = {
   ko: {
-    siteName: 'Development Specification',
-    siteShort: '개발 명세서',
-    siteDesc: '은율이 만든 게임, 웹 서비스, 안드로이드 앱의 개발 명세서와 업데이트 기록을 모은 프로젝트 포트폴리오',
+    siteName: '은율이의 포트폴리오',
+    siteShort: '은율이의 포트폴리오',
+    siteDesc: '은율이 만든 게임, 웹 서비스, 안드로이드 앱과 걸어온 길, 자격증을 모은 포트폴리오',
     skip: '본문으로 건너뛰기',
     nav: { home: '홈', all: '프로젝트', game: '게임', web: '웹 서비스', ai: 'AI 프로젝트', android: 'Android 앱', journey: '걸어온 길', certs: '자격증', about: '소개' },
     navLabel: '주 메뉴',
@@ -112,7 +112,7 @@ export const STRINGS = {
     contactSecurity: '보안 문제 비공개 신고',
     footerRepo: 'GitHub 저장소',
     footerSecurity: '보안 정책',
-    footerCopy: '© 2026 은율 · Development Specification',
+    footerCopy: '© 2026 은율',
     toTop: '맨 위로',
     breadcrumbHome: '홈',
     breadcrumbAll: '전체 프로젝트',
@@ -191,9 +191,9 @@ export const STRINGS = {
     copied: '복사했어요'
   },
   en: {
-    siteName: 'Development Specification',
-    siteShort: 'Development Specification',
-    siteDesc: 'A project portfolio of games, web services and Android apps by EunYool, with specifications and update history.',
+    siteName: 'EunYool’s Portfolio',
+    siteShort: 'EunYool’s Portfolio',
+    siteDesc: 'Games, web services and Android apps by EunYool, with awards, courses and certificates.',
     skip: 'Skip to content',
     nav: { home: 'Home', all: 'Projects', game: 'Games', web: 'Web services', ai: 'AI projects', android: 'Android apps', journey: 'Journey', certs: 'Certificates', about: 'About' },
     navLabel: 'Main menu',
@@ -300,7 +300,7 @@ export const STRINGS = {
     contactSecurity: 'Report a security issue privately',
     footerRepo: 'GitHub repository',
     footerSecurity: 'Security policy',
-    footerCopy: '© 2026 EunYool · Development Specification',
+    footerCopy: '© 2026 EunYool',
     toTop: 'Back to top',
     breadcrumbHome: 'Home',
     breadcrumbAll: 'All projects',

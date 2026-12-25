@@ -75,7 +75,7 @@ function page({ file, pageType, root, lang = 'ko', main, project = null, canonic
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}${pageType === '404' ? '<meta name="robots" content="noindex">\n' : ''}<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${project ? 'article' : 'website'}">
-<meta property="og:site_name" content="Development Specification">
+<meta property="og:site_name" content="은율이의 포트폴리오">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
@@ -118,9 +118,9 @@ console.log(`build ${build}`);
 
 page({
   file: 'index.html', pageType: 'home', root: '', main: renderHomeMain,
-  canonical: BASE_URL, ogImage: og('home'), ogAlt: 'Development Specification — 프로젝트 포트폴리오',
+  canonical: BASE_URL, ogImage: og('home'), ogAlt: '은율이의 포트폴리오',
   jsonld: {
-    '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Development Specification', url: BASE_URL,
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: '은율이의 포트폴리오', url: BASE_URL,
     description: t('ko', 'siteDesc'), inLanguage: ['ko', 'en'],
     author: { '@type': 'Person', name: '은율', url: 'https://github.com/EunYool10' },
     mainEntity: { '@type': 'ItemList', itemListElement: data.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${BASE_URL}projects/${p.id}/`, name: p.name.ko })) }
@@ -149,7 +149,7 @@ for (const p of data) {
 
 page({
   file: 'compare.html', pageType: 'compare', root: '', canonical: `${BASE_URL}compare.html`,
-  ogImage: og('home'), ogAlt: 'Development Specification — 프로젝트 비교',
+  ogImage: og('home'), ogAlt: '은율이의 포트폴리오 — 프로젝트 비교',
   main: (ctx) => {
     const featured = data.filter((p) => p.featured);
     return renderCompareMain(ctx, featured[0], featured[1]);
@@ -158,7 +158,7 @@ page({
 
 page({
   file: '404.html', pageType: '404', root: '/DevelopmentSpecification/', main: renderNotFoundMain,
-  canonical: null, ogImage: og('home'), ogAlt: 'Development Specification'
+  canonical: null, ogImage: og('home'), ogAlt: '은율이의 포트폴리오'
 });
 
 const specPages = data.map((p) => p.specificationUrl).filter(Boolean);

@@ -39,7 +39,7 @@ function projectHtml(p) {
   const cats = p.categories.map((c) => CAT[c]).join(' · ');
   const ver = p.version ? `<span class="mono"><b>v${esc(p.version)}</b></span>` : '';
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${css}</style></head><body>
-<div class="brand"><img src="${fileUrl('assets/favicon.svg')}" alt="">Development Specification</div>
+<div class="brand"><img src="${fileUrl('assets/favicon.svg')}" alt="">은율이의 포트폴리오</div>
 <div class="left">
   <p class="kind">${esc(ko(p.kind))}</p>
   <h1>${esc(ko(p.name))}</h1>
@@ -54,10 +54,10 @@ function projectHtml(p) {
 function homeHtml() {
   const n = (c) => projects.filter((p) => p.categories.includes(c)).length;
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${css}</style></head><body>
-<div class="brand"><img src="${fileUrl('assets/favicon.svg')}" alt="">Development Specification</div>
+<div class="brand"><img src="${fileUrl('assets/favicon.svg')}" alt="">은율이의 포트폴리오</div>
 <div class="left">
-  <h1 class="big">DEVELOPMENT<br>SPECIFICATION</h1>
-  <p class="sum">직접 만든 게임 · 웹 서비스 · Android 앱의 기능, 기술, 변경 이력, 개발 명세서를 한곳에.</p>
+  <h1 class="big">은율이의<br>포트폴리오</h1>
+  <p class="sum">직접 만든 게임, 웹 서비스, 안드로이드 앱을 모았어요.</p>
   <p class="meta"><span>프로젝트 <b>${projects.length}</b></span><span>게임 <b>${n('game')}</b></span><span>웹 서비스 <b>${n('web')}</b></span><span>Android 앱 <b>${n('android')}</b></span></p>
 </div>
 <div class="icons">${projects.map((p) => `<img src="${fileUrl(p.icon)}" alt="">`).join('')}</div>

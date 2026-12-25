@@ -147,8 +147,7 @@ export function renderHeader(ctx) {
   return `<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="${esc(onHome ? '#top' : home)}" aria-label="${esc(t(lang, 'siteName'))} — ${esc(t(lang, 'nav.home'))}">
-      <span class="brand-mark" aria-hidden="true">DS</span>
-      <span class="brand-text">Development<span class="brand-break"> </span>Specification</span>
+      <span class="brand-text">${esc(t(lang, 'siteName'))}</span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="${esc(t(lang, 'navLabel'))}">
       <ul>${items.map(([key, href, cat]) => `<li><a href="${esc(href)}" data-nav="${key}"${cat ? ` data-cat="${cat}"` : ''}>${esc(t(lang, `nav.${key}`))}</a></li>`).join('')}</ul>
@@ -167,7 +166,7 @@ export function renderFooter(ctx) {
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <a class="brand brand-sm" href="${esc(urls.home(root))}"><span class="brand-mark" aria-hidden="true">DS</span><span class="brand-text">Development Specification</span></a>
+      <a class="brand brand-sm" href="${esc(urls.home(root))}"><span class="brand-text">${esc(t(lang, 'siteName'))}</span></a>
       <p>${esc(t(lang, 'siteDesc'))}</p>
     </div>
     <nav class="footer-nav" aria-label="${esc(t(lang, 'breadcrumbAll'))}">
@@ -368,7 +367,7 @@ export function renderHomeMain(ctx) {
 <section class="hero" id="top" aria-labelledby="heroTitle">
   <div class="wrap">
     <div class="hero-text">
-      <h1 class="hero-title" id="heroTitle">Development Specification</h1>
+      <h1 class="hero-title" id="heroTitle">${esc(t(lang, 'siteName'))}</h1>
       <p class="hero-lead">${esc(t(lang, 'heroLead'))}</p>
     </div>
     <h2 class="sr-only">${esc(t(lang, 'heroFeatured'))}</h2>
@@ -740,5 +739,5 @@ export function pageMeta(page, lang, data, project) {
   }
   if (page === 'compare') return { title: `${t(lang, 'compareTitle')} | ${site}`, description: t(lang, 'compareLead') };
   if (page === '404') return { title: `${t(lang, 'notFoundTitle')} | ${site}`, description: t(lang, 'siteDesc') };
-  return { title: lang === 'en' ? `${site} — Projects by EunYool` : `${site} — 은율의 프로젝트 포트폴리오`, description: t(lang, 'siteDesc') };
+  return { title: site, description: t(lang, 'siteDesc') };
 }

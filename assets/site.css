@@ -317,15 +317,15 @@ ul, ol { padding: 0; list-style: none; }
 .journey { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px 72px; }
 .journey h2 { font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
 .journey-line { position: relative; padding: 22px 0; }
-.journey-line::before { content: ''; position: absolute; left: 150px; top: 8px; bottom: 8px; width: 4px; margin-left: -2px; background: var(--navy); }
-.journey-line::after { content: ''; position: absolute; left: 150px; top: 0; bottom: 0; width: 14px; margin-left: -7px; background: linear-gradient(var(--navy), var(--navy)) top / 100% 12px no-repeat, linear-gradient(var(--navy), var(--navy)) bottom / 100% 12px no-repeat; clip-path: polygon(50% 0, 100% 12px, 0 12px, 0 calc(100% - 12px), 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px), 0 12px); }
-.journey-line li { position: relative; z-index: 1; display: grid; grid-template-columns: 114px 72px minmax(0, 1fr); align-items: center; }
-.journey-line li + li { margin-top: 22px; }
+.journey-line::before { content: ''; position: absolute; left: 142px; top: 8px; bottom: 8px; width: 4px; margin-left: -2px; background: var(--navy); }
+.journey-line::after { content: ''; position: absolute; left: 142px; top: 0; bottom: 0; width: 14px; margin-left: -7px; background: linear-gradient(var(--navy), var(--navy)) top / 100% 12px no-repeat, linear-gradient(var(--navy), var(--navy)) bottom / 100% 12px no-repeat; clip-path: polygon(50% 0, 100% 12px, 0 12px, 0 calc(100% - 12px), 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px), 0 12px); }
+.journey-line li { position: relative; z-index: 1; display: grid; grid-template-columns: 114px 56px minmax(0, 1fr); align-items: center; }
+.journey-line li + li { margin-top: 16px; }
 .j-year { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--navy); white-space: nowrap; font-feature-settings: 'tnum'; }
 .j-year::after { content: ''; width: 22px; height: 7px; flex: none; background: radial-gradient(circle at 3.5px 50%, var(--navy-line) 3px, transparent 3.5px), linear-gradient(var(--navy-line), var(--navy-line)) 3px 50% / 100% 1.5px no-repeat; }
-.j-node { display: grid; place-items: center; width: 72px; height: 72px; border: 2px solid var(--navy); border-radius: 50%; background: var(--bg); color: var(--navy); overflow: hidden; }
+.j-node { display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid var(--navy); border-radius: 50%; background: var(--bg); color: var(--navy); overflow: hidden; }
 .j-node img { width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.2); }
-.j-node svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.j-node svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .j-text { position: relative; padding-left: 56px; }
 .j-text::before { content: ''; position: absolute; left: 0; top: 50%; width: 42px; height: 1.5px; background: var(--navy-line); }
 .j-text h3 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; }
@@ -660,7 +660,7 @@ body.has-tray .toast { bottom: 96px; }
   body.has-tray .toast { bottom: 140px; }
   .journey-line::before, .journey-line::after { left: 26px; }
   .journey-line li { grid-template-columns: 52px minmax(0, 1fr); }
-  .journey-line li + li { margin-top: 26px; }
+  .journey-line li + li { margin-top: 18px; }
   .j-node { grid-column: 1; grid-row: 1 / 3; width: 52px; height: 52px; }
   .j-node svg { width: 25px; height: 25px; }
   .j-year { grid-column: 2; justify-content: flex-start; padding-left: 16px; font-size: 15px; line-height: 1.4; }
