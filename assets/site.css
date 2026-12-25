@@ -319,12 +319,38 @@ main { animation: page-in .24s ease-out both; }
 .install-steps li::before { content: counter(step); position: absolute; left: 0; top: 8px; width: 20px; font-family: var(--mono); font-weight: 700; color: var(--text-3); }
 
 /* ── 소개 ── */
-.award-list { border-top: 1px solid var(--line); }
-.award-list li { display: grid; grid-template-columns: 5em minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.award-list strong { font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
-.award-year { font-size: 15px; color: var(--text-3); font-feature-settings: 'tnum'; }
-.award-prize { font-size: 16px; font-weight: 700; color: var(--accent-text); }
-#awards + #certs { padding-top: 0; }
+#journey { --navy: #12357a; --navy-line: #2f63ad; --tl-bg: var(--bg); }
+:root[data-theme='dark'] #journey { --navy: #9dbdf5; --navy-line: #56789f; }
+#journey + #certs { padding-top: 0; }
+.journey { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px 72px; }
+.journey-intro { display: flex; flex-direction: column; }
+.journey-intro h2 { font-size: clamp(32px, 4vw, 46px); font-weight: 800; letter-spacing: -.04em; line-height: 1.15; color: var(--navy); }
+.journey-intro h2::after { content: ''; display: block; width: 64px; height: 3px; margin: 18px 0; background: var(--navy-line); }
+.journey-intro p { color: var(--text-2); }
+.journey-intro .journey-sub { margin-bottom: 14px; font-size: 18px; font-weight: 600; color: var(--text); }
+.journey-art { width: 100%; margin-top: auto; padding-top: 32px; }
+.art-far { fill: var(--navy); opacity: .07; }
+.art-near { fill: var(--navy); opacity: .16; }
+.art-win { stroke: var(--bg); stroke-width: 5; stroke-dasharray: 5 4; opacity: .75; }
+.art-ground { stroke: var(--navy); stroke-width: 3; opacity: .22; }
+.journey-line { position: relative; padding: 22px 0; }
+.journey-line::before { content: ''; position: absolute; left: 150px; top: 8px; bottom: 8px; width: 4px; margin-left: -2px; background: var(--navy); }
+.journey-line::after { content: ''; position: absolute; left: 150px; top: 0; bottom: 0; width: 14px; margin-left: -7px; background: linear-gradient(var(--navy), var(--navy)) top / 100% 12px no-repeat, linear-gradient(var(--navy), var(--navy)) bottom / 100% 12px no-repeat; clip-path: polygon(50% 0, 100% 12px, 0 12px, 0 calc(100% - 12px), 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px), 0 12px); }
+.journey-line li { position: relative; z-index: 1; display: grid; grid-template-columns: 114px 72px minmax(0, 1fr); align-items: center; }
+.journey-line li + li { margin-top: 22px; }
+.j-year { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--navy); white-space: nowrap; font-feature-settings: 'tnum'; }
+.j-year::after { content: ''; width: 22px; height: 7px; flex: none; background: radial-gradient(circle at 3.5px 50%, var(--navy-line) 3px, transparent 3.5px), linear-gradient(var(--navy-line), var(--navy-line)) 3px 50% / 100% 1.5px no-repeat; }
+.j-node { display: grid; place-items: center; width: 72px; height: 72px; border: 2px solid var(--navy); border-radius: 50%; background: var(--bg); color: var(--navy); }
+.j-node svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.j-text { position: relative; padding-left: 56px; }
+.j-text::before { content: ''; position: absolute; left: 0; top: 50%; width: 42px; height: 1.5px; background: var(--navy-line); }
+.j-text h3 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; color: var(--navy); }
+.j-text p { margin-top: 2px; color: var(--text-2); }
+.journey-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; padding: 24px 0; border-radius: var(--radius); background: #12357a; color: #fff; }
+.journey-facts > div { display: flex; flex-direction: column-reverse; padding: 0 28px; }
+.journey-facts > div + div { border-left: 1px solid rgba(255, 255, 255, .25); }
+.journey-facts dt { font-size: 14px; color: #d5e0f5; }
+.journey-facts dd { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .cert-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); font-size: 15px; }
 .cert-table th, .cert-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; }
 .cert-table th:first-child { padding-left: 0; }
@@ -569,6 +595,8 @@ body.has-tray .toast { bottom: 96px; }
 }
 @media (max-width: 900px) {
   .hero-text { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .journey { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .journey-art { display: none; }
   .apk-group { grid-template-columns: minmax(0, 1fr); }
   .updates { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .toolbar { flex-direction: column; align-items: stretch; gap: 0; }
@@ -653,8 +681,18 @@ body.has-tray .toast { bottom: 96px; }
   body.has-tray { padding-bottom: 128px; }
   body.has-tray .to-top { bottom: 136px; }
   body.has-tray .toast { bottom: 140px; }
-  .award-list li { grid-template-columns: 2.8em minmax(0, 1fr) auto; gap: 10px; padding: 15px 0; }
-  .award-list strong, .award-prize { font-size: 15px; }
+  .journey-line::before, .journey-line::after { left: 26px; }
+  .journey-line li { grid-template-columns: 52px minmax(0, 1fr); }
+  .journey-line li + li { margin-top: 26px; }
+  .j-node { grid-column: 1; grid-row: 1 / 3; width: 52px; height: 52px; }
+  .j-node svg { width: 25px; height: 25px; }
+  .j-year { grid-column: 2; justify-content: flex-start; padding-left: 16px; font-size: 15px; line-height: 1.4; }
+  .j-year::after, .j-text::before { display: none; }
+  .j-text { grid-column: 2; padding-left: 16px; }
+  .j-text h3 { font-size: 17px; }
+  .journey-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; margin-top: 32px; }
+  .journey-facts > div { padding: 0 20px; }
+  .journey-facts > div:nth-child(3) { border-left: 0; }
   .cert-table { font-size: 14px; }
   .cert-table th, .cert-table td { padding: 12px 6px; }
   .cert-table .cert-issuer, .cert-table thead th:nth-child(3) { display: none; }

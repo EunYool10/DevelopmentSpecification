@@ -91,7 +91,7 @@ async function copyText(text) {
 
 /* ── 렌더링 ── */
 const ctx = () => ({
-  lang: state.lang, root, page, data: state.data, awards: state.awards, certs: state.certs,
+  lang: state.lang, root, page, data: state.data, journey: state.journey, certs: state.certs,
   project: state.data && projectId ? state.data.find((p) => p.id === projectId) : null,
   state
 });
@@ -479,7 +479,7 @@ async function boot() {
     if (!res.ok) throw new Error(res.status);
     const json = await res.json();
     state.data = json.projects;
-    state.awards = json.awards || [];
+    state.journey = json.journey || [];
     state.certs = json.certificates || [];
   } catch (err) {
     doc.classList.remove('lang-pending');

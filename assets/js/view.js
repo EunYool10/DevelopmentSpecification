@@ -140,7 +140,7 @@ export function renderHeader(ctx) {
   const items = [
     ['all', navHref('projects', 'all'), 'all'],
     ['android', navHref('android'), ''],
-    ['awards', navHref('awards'), ''],
+    ['journey', navHref('journey'), ''],
     ['certs', navHref('certs'), ''],
     ['about', navHref('about'), '']
   ];
@@ -310,14 +310,47 @@ function renderAndroidSection(ctx) {
 </section>`;
 }
 
-function renderAwardSection(ctx) {
-  const { lang } = ctx;
-  const awards = ctx.awards || [];
-  if (!awards.length) return '';
-  return `<section class="section" id="awards" aria-labelledby="awardsTitle">
+const JOURNEY_ICONS = {
+  trophy: '<path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H3.5v1.5A3.5 3.5 0 0 0 7 10M17 5h3.5v1.5A3.5 3.5 0 0 1 17 10M12 14v4"/><path d="M8 18h8v3H8z" fill="currentColor"/>',
+  tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z" fill="currentColor"/>',
+  medal: '<path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5" fill="currentColor"/><circle cx="12" cy="8.5" r="6.5" fill="currentColor"/><path d="m12 5 1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="var(--tl-bg)" stroke="none"/>',
+  code: '<rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor"/><path d="m9 9-3 3 3 3M15 9l3 3-3 3" stroke="var(--tl-bg)"/>',
+  certificate: '<rect x="2" y="3" width="20" height="13" rx="1.5" fill="currentColor"/><path d="M6 7.5h8M6 11h5" stroke="var(--tl-bg)"/><path d="M14.5 16v6l2.5-1.8 2.5 1.8v-6" fill="currentColor"/><circle cx="17" cy="14" r="3.4" fill="currentColor" stroke="var(--tl-bg)"/>',
+  rocket: '<path d="M9 15 4.5 13.5C6 10 8 9 10 9c2.5-4.500 6.500-6.500 11-6 .5 4.500-1.500 8.500-6 11 0 2-1 4-4.500 5.500z" fill="currentColor"/><circle cx="15" cy="9" r="1.9" fill="var(--tl-bg)" stroke="none"/><path d="M7 16.500c-2 .5-3 2-3.500 4.500 2.500-.5 4-1.500 4.500-3.500" fill="currentColor"/>'
+};
+
+function renderJourneySection(ctx) {
+  const { lang, data } = ctx;
+  const steps = ctx.journey || [];
+  if (!steps.length) return '';
+  const counts = countBy(data);
+  const facts = [
+    [data.length, 'journeyFacts.projects'],
+    [steps.filter((s) => s.award).length, 'journeyFacts.awards'],
+    [(ctx.certs || []).length, 'journeyFacts.certs'],
+    [counts.android, 'journeyFacts.android']
+  ];
+  return `<section class="section" id="journey" aria-labelledby="journeyTitle">
   <div class="wrap">
-    <div class="section-head"><h2 id="awardsTitle">${esc(t(lang, 'awardsTitle'))} <span class="count">${awards.length}</span></h2></div>
-    <ol class="award-list">${awards.map((a) => `<li><span class="award-year">${esc(a.year)}</span><strong>${esc(L(a.name, lang))}</strong><span class="award-prize">${esc(L(a.prize, lang))}</span></li>`).join('')}</ol>
+    <div class="journey">
+      <div class="journey-intro">
+        <h2 id="journeyTitle">${esc(t(lang, 'journeyTitle'))}</h2>
+        <p class="journey-sub">${esc(t(lang, 'journeySub'))}</p>
+        <p>${esc(t(lang, 'journeyLead'))}</p>
+        <svg class="journey-art" viewBox="0 0 300 200" aria-hidden="true">
+          <g class="art-far"><path d="M14 198v-84h38v84zM112 198V92h40v106zM206 198v-88h34v88z"/><path d="M196 46a11 11 0 0 1 11-11 15 15 0 0 1 28-3 12 12 0 0 1 9 23h-40a9 9 0 0 1-8-9z"/></g>
+          <g class="art-near"><path d="M44 198V44h22V24h4v20h22v154zM160 198V74h40v124zM244 198v-62h42v62z"/></g>
+          <g class="art-win"><path d="M52 60h32M52 76h32M52 92h32M52 108h32M52 124h32M52 140h32M52 156h32M168 90h24M168 106h24M168 122h24M168 138h24M168 154h24M252 150h26M252 164h26M120 108h24M120 124h24M120 140h24M120 156h24"/></g>
+          <path class="art-ground" d="M0 198h300"/>
+        </svg>
+      </div>
+      <ol class="journey-line">${steps.map((s) => `<li>
+        <span class="j-year">${esc(L(s.year, lang))}</span>
+        <span class="j-node" aria-hidden="true"><svg viewBox="0 0 24 24">${JOURNEY_ICONS[s.icon] || ''}</svg></span>
+        <div class="j-text"><h3>${esc(L(s.title, lang).replace('{n}', data.length))}</h3><p>${esc(L(s.text, lang))}</p></div>
+      </li>`).join('')}</ol>
+    </div>
+    <dl class="journey-facts">${facts.map(([n, key]) => `<div><dt>${esc(t(lang, key))}</dt><dd>${n}</dd></div>`).join('')}</dl>
   </div>
 </section>`;
 }
@@ -404,7 +437,7 @@ export function renderHomeMain(ctx) {
 
 ${renderAndroidSection(ctx)}
 
-${renderAwardSection(ctx)}
+${renderJourneySection(ctx)}
 ${renderCertSection(ctx)}
 
 <section class="section band" id="about" aria-labelledby="aboutTitle">

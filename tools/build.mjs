@@ -57,7 +57,7 @@ const build = crypto.createHash('sha1')
 const THEME_INIT = `(function(){try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('devspec:theme')||'null');d.dataset.theme=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('devspec:lang')||'null');if(l==='en'){d.lang='en';d.classList.add('lang-pending')}}catch(e){}})();`;
 
 function page({ file, pageType, root, lang = 'ko', main, project = null, canonical, ogImage, ogAlt, jsonld }) {
-  const ctx = { lang, root, page: pageType, data, awards: json.awards || [], certs: json.certificates || [], project, state: { favs: [], recent: [], compare: [], q: '', cat: 'all', sort: 'updated' } };
+  const ctx = { lang, root, page: pageType, data, journey: json.journey || [], certs: json.certificates || [], project, state: { favs: [], recent: [], compare: [], q: '', cat: 'all', sort: 'updated' } };
   const meta = pageMeta(pageType, lang, data, project);
   const rel = root || './';
   const asset = (p) => `${rel}${p}?v=${build}`;
