@@ -20,7 +20,7 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.25.1",
+      "version": "1.26.0",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
       "updatedAt": "2026-12-25",
@@ -89,17 +89,33 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.25.1",
+      "specVersion": "v1.26.0",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.25.1/GolmokClaw-1.25.1.apk",
-        "size": 67781121,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.0/GolmokClaw-1.26.0.apk",
+        "size": 67751873,
         "minAndroid": "7.0",
-        "version": "1.25.1",
+        "version": "1.26.0",
         "updatedAt": "2026-12-25",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.26.0", "date": "2026-12-25",
+          "added": [
+            { "ko": "3.5층 회의 구역 새로 지음: 높은 천장, 긴 복도 양쪽 방 13곳 (회의실 · 세미나실 · 프로젝트실 · 대회의실 · 창고)", "en": "Floor 3.5 meeting wing rebuilt: higher ceiling and 13 rooms along a long corridor (meeting rooms, seminar room, project room, boardroom, storeroom)" },
+            { "ko": "탕비실: 커피 머신 · 전자레인지 · 전기 주전자 · 개수대 · 냉장고 · 찬장", "en": "Pantry with coffee machine, microwave, kettle, sink, fridge and cupboards" },
+            { "ko": "회의실 문 열고 닫기, 불 스위치, TV 화면 바꾸기, 프로젝터와 내리고 올리는 스크린", "en": "Openable meeting room doors, light switches, switchable TVs, projectors with roll-down screens" },
+            { "ko": "회의실마다 CCTV (모두 48대), 태블릿 지도 · 바로 가기에 새 방", "en": "A CCTV camera in every meeting room (48 in all); new rooms on the tablet map and shortcuts" }
+          ],
+          "improved": [
+            { "ko": "창고를 서재처럼: 호두나무 서가 · 밀어 옮기는 사다리 · 유리 진열장 · 서랍장", "en": "Storeroom refitted like a library: walnut shelves, rolling ladder, glass vitrine, drawer chest" },
+            { "ko": "3층 홀 천장도 함께 높임", "en": "Floor 3 hall ceiling raised as well" }
+          ],
+          "fixed": [
+            { "ko": "회의실 5 안락의자가 문을 막던 것", "en": "Armchair blocking the door of meeting room 5" }
+          ]
+        },
         {
           "version": "1.25.1", "date": "2026-12-25",
           "improved": [
