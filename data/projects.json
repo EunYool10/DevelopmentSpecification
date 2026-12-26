@@ -43,10 +43,10 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.26.3",
+      "version": "1.26.4",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
       "platforms": ["windows", "android"],
       "technologies": ["Godot 4.7", "GDScript", "Node.js", "WebSocket", "Render"],
       "environment": [
@@ -112,17 +112,46 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.26.3",
+      "specVersion": "v1.26.4",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.3/GolmokClaw-1.26.3.apk",
-        "size": 69452940,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.4/GolmokClaw-1.26.4.apk",
+        "size": 69498678,
         "minAndroid": "7.0",
-        "version": "1.26.3",
-        "updatedAt": "2026-12-25",
+        "version": "1.26.4",
+        "updatedAt": "2026-12-26",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.26.4",
+          "date": "2026-12-26",
+          "added": [
+            {
+              "ko": "대강당 카메라 기사 8명과 카메라 11대",
+              "en": "Eight camera operators and eleven cameras in the main hall"
+            },
+            {
+              "ko": "부조종실 오토 모드와 이동 조명·번쩍이 조명",
+              "en": "Automatic booth direction and moving and flashing stage lights"
+            },
+            {
+              "ko": "안내 데스크 모니터의 예매·일정·분실물·좌석·공연장 화면",
+              "en": "Information desk monitors for bookings, schedules, lost property, seats and hall status"
+            },
+            {
+              "ko": "문화회관 안내 데스크와 부조종실 내선 014·015",
+              "en": "Culture Hall information desk and booth extensions 014 and 015"
+            }
+          ],
+          "improved": [],
+          "fixed": [
+            {
+              "ko": "안내 데스크 화면을 가리던 붙임쪽지 위치 수정",
+              "en": "Moved notes that obscured the information desk monitors"
+            }
+          ]
+        },
         {
           "version": "1.26.3", "date": "2026-12-25",
           "added": [

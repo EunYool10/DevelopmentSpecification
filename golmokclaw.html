@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="골목 뽑기방 v1.26.3 — 늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 기계에서 인형을 뽑는 3D 게임의 개발 명세서">
+<meta name="description" content="골목 뽑기방 v1.26.4 — 늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 기계에서 인형을 뽑는 3D 게임의 개발 명세서">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <title>골목 뽑기방 개발 명세서</title>
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="은율이의 포트폴리오">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="골목 뽑기방 개발 명세서">
-<meta property="og:description" content="골목 뽑기방 v1.26.3 — 늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 기계에서 인형을 뽑는 3D 게임의 개발 명세서">
+<meta property="og:description" content="골목 뽑기방 v1.26.4 — 늦은 밤 골목의 인형뽑기 가게를 걸어 다니며 다섯 대의 기계에서 인형을 뽑는 3D 게임의 개발 명세서">
 <meta property="og:url" content="https://eunyool10.github.io/DevelopmentSpecification/golmokclaw.html">
 <meta property="og:image" content="https://eunyool10.github.io/DevelopmentSpecification/assets/og/golmokclaw.jpg">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,7 @@
 <!-- ═══════ PAGE HEADER ═══════ -->
 <section class="landing" id="top" aria-labelledby="pageTitle">
  <div class="landing-inner">
-  <p class="eyebrow">개발 명세서 · v1.26.3</p>
+  <p class="eyebrow">개발 명세서 · v1.26.4</p>
   <h1 class="landing-title" id="pageTitle">골목 뽑기방</h1>
   <p class="landing-sub">늦은 밤 골목의 작은 인형뽑기 가게를 <strong>1인칭으로 걸어 다니며</strong> 다섯 대의 뽑기 기계에서 인형을 뽑는 3D 게임. 집게는 실제처럼 흔들리고 미끄러지며, 뽑은 인형은 가게 선반과 에그 도감에 모이고, 마음에 드는 장면은 사진으로 남깁니다. 도감을 모을수록 STAFF 문 너머 2층 · 지하 창고 · 개발자 방이 하나씩 열립니다.</p>
   <div class="stat-row">
@@ -84,11 +84,11 @@
   <div class="ext-links">
     <a class="ext-link" href="https://eunyool10.github.io/GolmokClaw/" target="_blank" rel="noopener">웹사이트 바로가기
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-    <a class="ext-link ext-link-sub" href="https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.3/GolmokClaw-1.26.3.apk">APK 다운로드
+    <a class="ext-link ext-link-sub" href="https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.4/GolmokClaw-1.26.4.apk">APK 다운로드
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
   </div>
-  <p class="ext-note">APK: 안드로이드 7.0 이상 · 69,452,940바이트 (66.2MiB) · 1.26.3 · 게임 전체가 휴대폰에 설치되고, 새 버전이 나오면 게임에서 알려 줍니다.</p>
-  <p class="doc-meta">기준: v1.26.3 (2026-12-25) · 작성 2026-12-02</p>
+  <p class="ext-note">APK: 안드로이드 7.0 이상 · 69,498,678바이트 (66.3MiB) · 1.26.4 · 게임 전체가 휴대폰에 설치되고, 새 버전이 나오면 게임에서 알려 줍니다.</p>
+  <p class="doc-meta">기준: v1.26.4 (2026-12-26) · 작성 2026-12-02</p>
   <p class="landing-hint"><kbd>/</kbd> 키를 눌러 목차와 내용을 바로 검색할 수 있습니다.</p>
  </div>
 </section>
@@ -401,9 +401,9 @@
       <table>
         <thead><tr><th scope="col">기기</th><th scope="col">파일</th><th scope="col" class="num">크기 (바이트)</th></tr></thead>
         <tbody>
-          <tr><td>Windows 설치 프로그램</td><td class="nowrap">GolmokClaw-Setup-1.26.3.exe</td><td class="num">68,221,571</td></tr>
-          <tr><td>Windows 압축 파일</td><td class="nowrap">GolmokClaw-1.26.3-windows.zip</td><td class="num">79,689,245</td></tr>
-          <tr><td>안드로이드 앱</td><td class="nowrap">GolmokClaw-1.26.3.apk</td><td class="num">69,452,940</td></tr>
+          <tr><td>Windows 설치 프로그램</td><td class="nowrap">GolmokClaw-Setup-1.26.4.exe</td><td class="num">68,269,447</td></tr>
+          <tr><td>Windows 압축 파일</td><td class="nowrap">GolmokClaw-1.26.4-windows.zip</td><td class="num">79,736,027</td></tr>
+          <tr><td>안드로이드 앱</td><td class="nowrap">GolmokClaw-1.26.4.apk</td><td class="num">69,498,678</td></tr>
         </tbody>
       </table>
     </div>
@@ -419,6 +419,7 @@
       <table>
         <thead><tr><th scope="col">버전</th><th scope="col">날짜</th><th scope="col">내용</th></tr></thead>
         <tbody>
+          <tr><td class="nowrap">v1.26.4</td><td class="nowrap">2026. 12. 26.</td><td>aud_crew.gd가 카메라 기사와 부조종실 직원, 이동 조명과 번쩍이 조명, 공연 단계별 자동 화면 전환을 관리해요. aud_desk.gd는 두 안내 데스크 모니터를 그려요. tel.gd와 talk.gd에 문화회관 내선과 직원 응답을 연결했어요.</td></tr>
           <tr><td class="nowrap">v1.26.3</td><td class="nowrap">2026. 12. 25.</td><td>aud_show.gd의 forced(강당마다 당긴 공연)와 QUICK 단계로 start_now가 오늘의 다음 공연을 복사해 45초 뒤 시작으로 세우고, 그동안 손님은 한 틱에 남은 수의 1/6씩 1.9배 빠르기로 들어옵니다. 이야기 마당은 TOPICS(주제 셋 × 여덟 장: 그림 키 · 요점 · 말)와 talk_at(경과 초 → 장 · 말)으로 진행되고, 강연자는 SPOTS 다섯 곳을 오가는 상태 기계로 움직이며 말마다 DisplayServer.tts_speak로 읽습니다. 캐논은 배음 · 비브라토 · 해머 소리 · 잔향을 음 단위로 합성한 22 kHz WAV이고 auditorium.set_piece가 공연 종류에 따라 바꿉니다. 두 조작반은 Floors.fx["shw"]의 fx_prompt · fx_use로 막 · 객석 등 · 슬라이드 · 스크린 · 목소리를 다루고, Sfx.hall이 문화회관 안에서 배경 음악을 멈춥니다.</td></tr>
           <tr><td class="nowrap">v1.26.2</td><td class="nowrap">2026. 12. 25.</td><td>scripts/alarms.gd가 Floors의 eps2 · eps · wc · fx["w35"] · 기계 상태를 읽어 지금의 이상 목록(id · 곳 · 내용 · 원격 처리 · 낱말)을 만들고, Comms.rd_type과 Mind.first가 물은 말에 맞는 것만 골라 대답합니다. "꺼 줘" · "응"은 방금 알린 것만 _do로 원격 처리하고 상황실 기록에 남깁니다. Comms._process는 3초마다 watch()로 새 큰 경보를 무전으로 먼저 알립니다. wing35.gd는 방마다 스위치 옆 회의 표시 제어기(fx:w35:occ:<방>)와 문 밖 표시를 두고, 안내판은 SubViewport에 층 지도를 그려 방 상태가 바뀔 때만 다시 그립니다. Mk.box는 크기가 음수인 상자를 바로잡아 면이 뒤집히지 않게 합니다.</td></tr>
           <tr><td class="nowrap">v1.26.1</td><td class="nowrap">2026. 12. 25.</td><td>scripts/eps2.gd가 넓힌 EPS실(지하 OB 기준 x 3.1..9.55)과 장비 14가지를 짓고, ACB를 내리면 EpsRoom.set_feed로 건물 회로가 끊긴 뒤 발전기 기동 · ATS 전환을 _process에서 차례로 돌립니다. scripts/smdesk.gd는 무대 감독 책상과 날개 큐 등을 만들고 auditorium.gd의 go_cue · curtain_go · play_bgm · cut_to · announce · set_air를 부릅니다. scripts/f3fx.gd는 3층 상황실의 속이 빈 낮은 장 셋 · 서랍장 · 구급함 · 달력 · 서명지를 만듭니다. 쓰는 곳은 모두 "fx:<이름>:<할 일>:<대상>"으로 Floors.fx가 넘깁니다. 엘리베이터 칸은 Elevator.HW · BZ로 크기를 정하고(안쪽 1.4 × 1.5 m), main.ZONE_X 첫 경계를 -29.5로 옮겨 넓힌 EPS실이 지하 구역에 듭니다.</td></tr>
