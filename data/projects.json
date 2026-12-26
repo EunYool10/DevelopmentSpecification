@@ -43,7 +43,7 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.26.5",
+      "version": "1.26.9",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
       "updatedAt": "2026-12-26",
@@ -95,7 +95,7 @@
         { "value": "5", "label": { "ko": "뽑기 기계", "en": "Claw machines" } },
         { "value": "302", "label": { "ko": "에그 종류", "en": "Egg designs" } },
         { "value": "5", "label": { "ko": "층 (지하~3.5층)", "en": "Floors (B1–3.5F)" } },
-        { "value": "41", "label": { "ko": "GitHub 릴리스", "en": "GitHub releases" } }
+        { "value": "56", "label": { "ko": "GitHub 릴리스", "en": "GitHub releases" } }
       ],
       "icon": "assets/icons/golmokclaw.webp",
       "screenshots": [
@@ -112,17 +112,55 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.26.5",
+      "specVersion": "v1.26.9",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.5/GolmokClaw-1.26.5.apk",
-        "size": 72722733,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.9/GolmokClaw-1.26.9.apk",
+        "size": 87735931,
         "minAndroid": "7.0",
-        "version": "1.26.5",
+        "version": "1.26.9",
         "updatedAt": "2026-12-26",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.26.9",
+          "date": "2026-12-26",
+          "added": [
+            {
+              "ko": "대강당 2층 관계자 대기실 · 의상실 · 준비실 · 회의 공간",
+              "en": "2F main hall performer lounge, costume room, staff prep room and briefing room"
+            },
+            {
+              "ko": "내선 전화 연결 대기음",
+              "en": "Telephone ringback tone"
+            }
+          ],
+          "improved": [
+            {
+              "ko": "화면 크기에 맞는 모바일 터치 조작과 조이스틱",
+              "en": "Responsive mobile touch controls and joystick"
+            },
+            {
+              "ko": "골목 도로 노면 · 차선 · 배수 표현과 무대 뒤 장비 배치",
+              "en": "Alley road surface, lane markings and drainage; backstage equipment spacing"
+            }
+          ],
+          "fixed": [
+            {
+              "ko": "홀의 돌출 조작판 제거, 전력 화면을 메인 콘솔로 이동",
+              "en": "Removed protruding hall control panels and moved the power display to the main console"
+            },
+            {
+              "ko": "로비 소화전 설비와 무대 뒤 장비 케이스 겹침",
+              "en": "Overlaps between lobby fire equipment and backstage cases"
+            },
+            {
+              "ko": "통제구역 표지를 철문 앞에 배치하고 무전기 효과음 연결",
+              "en": "Placed the restricted-area sign at the iron door and connected the radio effect"
+            }
+          ]
+        },
         {
           "version": "1.26.5",
           "date": "2026-12-26",
