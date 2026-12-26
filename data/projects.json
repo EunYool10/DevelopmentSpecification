@@ -43,7 +43,7 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.26.4",
+      "version": "1.26.5",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
       "updatedAt": "2026-12-26",
@@ -112,17 +112,29 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.26.4",
+      "specVersion": "v1.26.5",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.4/GolmokClaw-1.26.4.apk",
-        "size": 69498678,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.5/GolmokClaw-1.26.5.apk",
+        "size": 72722733,
         "minAndroid": "7.0",
-        "version": "1.26.4",
+        "version": "1.26.5",
         "updatedAt": "2026-12-26",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.26.5",
+          "date": "2026-12-26",
+          "added": [
+            { "ko": "엘리제를 위하여와 작은 밤의 음악 1악장", "en": "Für Elise and Eine kleine Nachtmusik, first movement" }
+          ],
+          "improved": [],
+          "fixed": [
+            { "ko": "무대와 객석에서 캐논이 잘 들리도록 음량 조정", "en": "Adjusted Canon playback volume across the hall" },
+            { "ko": "공연 중 객석 손님이 보이도록 조명과 표시 수정", "en": "Restored audience visibility during performances" }
+          ]
+        },
         {
           "version": "1.26.4",
           "date": "2026-12-26",
