@@ -34,8 +34,8 @@
         "en": "Walk around a late-night alley claw shop, win plushies, and use your collection to unlock the building floor by floor."
       },
       "description": {
-        "ko": "늦은 밤 골목의 작은 인형뽑기 가게를 1인칭으로 걸어 다니는 게임이에요. 다섯 대의 뽑기 기계에서 인형을 뽑고, 도감이 늘면 STAFF 문 너머 지하 창고와 2층 놀이방, 3층 상황실, 3.5층 회의실이 차례로 열려요. 가게 문을 나서면 포장마차와 슈퍼가 있는 골목, 차가 다니는 큰길과 골목 문화회관까지 이어져요.",
-        "en": "A first-person walk through a small claw-machine shop in a late-night alley. Win plushies from five machines; as your collection grows, the basement storage, the second-floor playroom, the third-floor control room and the 3.5-floor meeting rooms open one by one. Step outside and the alley continues to food stalls, a corner store, a main road and the Golmok Culture Hall."
+        "ko": "늦은 밤 골목의 작은 인형뽑기 가게를 1인칭으로 걸어 다니는 게임이에요. 다섯 대의 뽑기 기계에서 인형을 뽑고, 도감이 늘면 STAFF 문 너머 지하 창고와 2층 놀이방, 3층 상황실, 3.5층 회의실이 차례로 열려요. 가게 문을 나서면 포장마차와 슈퍼가 있는 골목, 차가 다니는 큰길과 골목 문화회관까지 이어져요. 문화회관 대강당 2층에는 전면 유리와 모니터 네 대가 있는 통합 부조정실이 있고, 외벽과 정문 바깥에는 감시 카메라가 설치되어 있어요.",
+        "en": "A first-person walk through a small claw-machine shop in a late-night alley. Win plushies from five machines; as your collection grows, the basement storage, the second-floor playroom, the third-floor control room and the 3.5-floor meeting rooms open one by one. Step outside and the alley continues to food stalls, a corner store, a main road and the Golmok Culture Hall. Its main auditorium has a second-floor control room with a full glass front and four large monitors, plus cameras on the exterior walls and outside the entrance."
       },
       "purpose": {
         "ko": "인형뽑기 가게 한 곳을 실제로 걸어 다니는 공간으로 만들고, 뽑은 인형이 다음 공간을 여는 열쇠가 되게 하는 것.",
@@ -43,7 +43,7 @@
       },
       "categories": ["game", "android"],
       "status": "released",
-      "version": "1.26.9",
+      "version": "1.27.0",
       "startedAt": "2026-11-29",
       "addedAt": "2026-11-30",
       "updatedAt": "2026-12-26",
@@ -66,7 +66,8 @@
         { "ko": "2층 쉼터 · 놀이방 · 골목 네컷 · 경품 교환소 · 펀치와 박자 맞추기", "en": "2F lounge, playroom, photo booth, prize counter, punch and rhythm games" },
         { "ko": "3층 상황실에서 CCTV · 냉난방 · 날씨 12가지 · 비상 방송 · 무전기를 다뤄요", "en": "Run CCTV, climate, 12 weather types, emergency broadcasts and radios from the 3F control room" },
         { "ko": "골목 포장마차 · 슈퍼 · 세탁소와 큰길의 빵집 · 화원 · 모퉁이 국수, 문화회관 공연", "en": "Alley food stall, store and laundry; bakery, florist and noodle shop on the main road; shows at the culture hall" },
-        { "ko": "같이 놀기 방에서 채팅 · 음성 · 같은 날씨를 함께 봐요", "en": "Shared rooms with chat, voice and the same weather" }
+        { "ko": "같이 놀기 방에서 채팅 · 음성 · 같은 날씨를 함께 봐요", "en": "Shared rooms with chat, voice and the same weather" },
+        { "ko": "문화회관 대강당 2층 통합 부조정실 · 대형 모니터 네 대 · 외부 카메라 네 대", "en": "A full-floor 2F main-hall control room, four large monitors and four exterior cameras at the culture hall" }
       ],
       "details": [
         {
@@ -74,6 +75,13 @@
           "body": {
             "ko": "처음에는 1층 가게와 골목만 열려 있어요. 지하 창고(도감 15종, 안쪽 문은 40종), 2층 한정 기계와 쉼터 · 놀이방, 3층 상황실과 서버실, 3.5층 회의실 · 프로젝트실이 도감 수에 따라 열리고, 열린 층은 1층 안쪽 엘리베이터로 오가요.",
             "en": "Only the 1F shop and the alley are open at first. The basement (15 kinds; the inner door at 40), the 2F limited machine, lounge and playroom, the 3F control room and server room, and the 3.5F meeting rooms open as your collection grows. Unlocked floors connect through the elevator."
+          }
+        },
+        {
+          "title": { "ko": "골목 문화회관", "en": "Golmok Culture Hall" },
+          "body": {
+            "ko": "대강당 카메라 45대를 고르고 조명 · 막 · 안내 방송 · 배경 음악을 다뤄요. 2층 전체가 전면 유리와 멀티뷰 · PGM · PVW · 조명 화면 네 대가 있는 통합 부조정실이에요. 좌우 외벽과 정문 바깥에 카메라 네 대가 추가되어 있어요. 무대 앞쪽을 늘리고 계단과 난간 위치를 맞췄어요. 무전기 송신 시작음과 종료음이 서로 다른 소리로 나요.",
+            "en": "Select from 45 main-auditorium cameras and operate lighting, curtains, announcements and background music. The entire second floor is a control room with a full glass front and four large displays for multiview, PGM, PVW and lighting. Four additional cameras cover the side walls and entrance outside. The stage front was extended with its steps and rails repositioned. Radio transmit start and end use different tones."
           }
         },
         {
@@ -95,7 +103,7 @@
         { "value": "5", "label": { "ko": "뽑기 기계", "en": "Claw machines" } },
         { "value": "302", "label": { "ko": "에그 종류", "en": "Egg designs" } },
         { "value": "5", "label": { "ko": "층 (지하~3.5층)", "en": "Floors (B1–3.5F)" } },
-        { "value": "56", "label": { "ko": "GitHub 릴리스", "en": "GitHub releases" } }
+        { "value": "57", "label": { "ko": "GitHub 릴리스", "en": "GitHub releases" } }
       ],
       "icon": "assets/icons/golmokclaw.webp",
       "screenshots": [
@@ -112,17 +120,32 @@
       "githubUrl": "https://github.com/EunYool10/GolmokClaw",
       "releasesUrl": "https://github.com/EunYool10/GolmokClaw/releases",
       "specificationUrl": "golmokclaw.html",
-      "specVersion": "v1.26.9",
+      "specVersion": "v1.27.0",
       "historyUrl": "golmokclaw.html#gc-history",
       "apk": {
-        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.26.9/GolmokClaw-1.26.9.apk",
-        "size": 87735931,
+        "url": "https://github.com/EunYool10/GolmokClaw/releases/download/v1.27.0/GolmokClaw-1.27.0.apk",
+        "size": 87740100,
         "minAndroid": "7.0",
-        "version": "1.26.9",
+        "version": "1.27.0",
         "updatedAt": "2026-12-26",
         "type": "game"
       },
       "changelog": [
+        {
+          "version": "1.27.0",
+          "date": "2026-12-26",
+          "added": [
+            { "ko": "대강당 2층 전체 통합 부조정실 · 전면 유리 · 대형 모니터 네 대", "en": "Full-floor 2F main-auditorium control room with front glass and four large monitors" },
+            { "ko": "대강당 외벽과 정문 바깥 감시 카메라 네 대", "en": "Four exterior cameras on the auditorium side walls and outside its entrance" }
+          ],
+          "improved": [
+            { "ko": "무대 앞쪽을 0.9m 연장하고 계단 · 손잡이 · 안전 표시 재배치", "en": "Stage extended 0.9 m with steps, handrails and safety markings repositioned" },
+            { "ko": "부조정실 기존 작업대와 장비 위치 재정리", "en": "Reorganized existing control-room workstations and equipment" }
+          ],
+          "fixed": [
+            { "ko": "무전기 송신 시작음과 종료음이 같은 소리로 들리던 문제", "en": "Radio transmit start and end sounds being indistinguishable" }
+          ]
+        },
         {
           "version": "1.26.9",
           "date": "2026-12-26",
